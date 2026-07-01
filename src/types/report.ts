@@ -45,6 +45,27 @@ export interface BugHunterReportArtifacts {
   screenshots: string[];
 }
 
+export type SmokeRouteStatus = 'passed' | 'failed' | 'skipped';
+
+export interface SmokeRouteResult {
+  route: string;
+  url: string;
+  status: SmokeRouteStatus;
+  httpStatus?: number;
+  errorMessage?: string;
+  screenshot?: string;
+  skipReason?: string;
+  issueCount: number;
+}
+
+export interface SmokeReportSummary {
+  routes: SmokeRouteResult[];
+  passed: number;
+  failed: number;
+  skipped: number;
+  issueCount: number;
+}
+
 export interface BugHunterReport {
   runId: string;
   startUrl: string;
@@ -52,9 +73,11 @@ export interface BugHunterReport {
   endedAt: string;
   config: BugHunterRunConfig;
   summary: BugHunterReportSummary;
+  visitedPages: string[];
   actions: ActionStep[];
   issues: CapturedIssue[];
   events: RawCapturedEvent[];
   networkEvents: NetworkEvent[];
+  smoke?: SmokeReportSummary;
   artifacts: BugHunterReportArtifacts;
 }

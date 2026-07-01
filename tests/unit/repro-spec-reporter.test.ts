@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { renderReproSpec } from '../../src/reporters/repro-spec.js';
+import { renderReproSpec } from '../../src/report/repro_spec.js';
 import type { ActionStep } from '../../src/types/action.js';
 import type { BugHunterReport, CapturedIssue } from '../../src/types/report.js';
 
@@ -74,6 +74,25 @@ describe('renderReproSpec', () => {
     expect(spec).toContain('expect(pageErrors).toHaveLength(0);');
   });
 
+  test('renders manual verification steps for unsupported issue assertions', () => {
+    const spec = renderReproSpec(
+      reportFixture({
+        issues: [
+          issue({
+            id: 'issue-1',
+            type: 'action_failed',
+            title: 'Action failed',
+            message: 'locator timeout'
+          })
+        ]
+      })
+    );
+
+    expect(spec).toContain("await test.step('manual verification for issue-1 action_failed'");
+    expect(spec).toContain('// Bug Hunter Replay captured: Action failed - locator timeout');
+    expect(spec).not.toContain('toBeGreaterThanOrEqual(0)');
+  });
+
   test('escapes string literals in generated Playwright actions and assertions', () => {
     const spec = renderReproSpec(
       reportFixture({
@@ -127,6 +146,7 @@ function reportFixture(overrides: Partial<BugHunterReport> = {}): BugHunterRepor
       issuesFound: overrides.issues?.length ?? 0,
       networkEventsCaptured: 0
     },
+    visitedPages: ['https://example.com'],
     actions: [action({ id: 'action-1', label: 'Open menu', selector: 'text="Open menu"', status: 'passed' })],
     issues: [],
     events: [],

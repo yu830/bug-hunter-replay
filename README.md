@@ -1,18 +1,64 @@
 # Bug Hunter Replay
 
-Bug Hunter Replay is a local-first Playwright CLI that performs bounded web page exploration, captures browser/runtime/network signals, and writes shareable bug evidence reports.
+[简体中文](README.zh-CN.md)
 
-## Features
+![Node.js >=20](https://img.shields.io/badge/node-%3E%3D20-339933)
+![pnpm 10.24.0](https://img.shields.io/badge/pnpm-10.24.0-F69220)
+![Local-first CLI](https://img.shields.io/badge/runtime-local--first-2f6f4f)
 
-- Runs from the command line against a URL you own or are authorized to test.
-- Performs queue-based bounded BFS exploration with `maxDepth`, `maxActions`, and same-origin guardrails.
-- Captures console errors, page errors, failed requests, HTTP errors, slow requests, and blank-page states.
-- Executes safe discovered actions such as same-origin links, buttons, fills, and selects.
-- Skips destructive-looking actions, unknown form submits, password inputs, and file inputs by default.
-- Saves screenshots for the initial page and action steps.
-- Optionally records a Playwright trace at `traces/trace.zip`; use `--no-trace` to disable it.
-- Generates local `report.json`, `report.md`, `report.html`, and issue-aware `repro.spec.ts` artifacts.
-- Includes a built-in demo site for deterministic local showcase runs.
+Bug Hunter Replay is a local-first Playwright CLI for checking authorized local or owned web apps. It performs bounded same-origin exploration, captures browser/runtime/network evidence, writes shareable reports, generates editable repro specs, runs route smoke checks, and compares saved runs offline.
+
+In 30 seconds: point it at a local demo or owned app, let it explore within explicit safety limits, and get a reviewable evidence package: `report.json`, `report.md`, `report.html`, screenshots, optional trace, `repro.spec.ts`, and diff summaries between runs. It is not a hosted scanner, security product, exploit tool, or public crawling service.
+
+## Why This Project Exists
+
+AI-generated pages and fast-moving demos often fail in small but costly ways: console errors, blank pages, broken routes, slow endpoints, failed network calls, or UI actions that regress after a prompt or code change. Bug Hunter Replay turns those failures into local, auditable artifacts that can be reviewed by a developer, interviewer, or project owner.
+
+The project is designed to show practical engineering signals:
+
+- browser automation with Playwright;
+- bounded crawl design and same-origin safety;
+- action filtering for destructive or risky UI elements;
+- browser/page/network evidence capture;
+- report generation in machine-readable and human-readable formats;
+- reproducible Playwright specs;
+- smoke testing for key routes;
+- offline diffing between saved report JSON files;
+- Vitest coverage and staged project documentation.
+
+## What It Can Do
+
+| Capability | What it proves | Output |
+| --- | --- | --- |
+| `run` / `scan` | Bounded same-origin exploration with safe action execution | JSON, Markdown, HTML, screenshots, repro spec |
+| Safety filters | Skips external origins, hash loops, destructive actions, password/file inputs, and unknown risky submits | Action timeline with skip reasons |
+| Evidence capture | Console errors, page errors, request failures, HTTP 4xx/5xx, slow requests, blank pages | Normalized issues and screenshots |
+| `smoke` | Fast route health checks without clicking discovered actions | Same report format plus smoke summary |
+| `diff` | Offline comparison of two saved runs | New, resolved, persistent issue groups |
+| Demo site | Deterministic local showcase routes | Reproducible sample reports |
+
+## Portfolio Evidence
+
+Verified local evidence is committed in this repository:
+
+- [Sample HTML report](examples/reports/sample-report.html)
+- [Sample Markdown report](examples/reports/sample-report.md)
+- [Sample JSON report](examples/reports/sample-report.json)
+- [Generated Playwright repro spec](examples/reports/repro.spec.ts)
+- [Diff baseline JSON](examples/reports/diff-baseline-report.json)
+- [Sample diff JSON](examples/reports/diff-report.json)
+- [Sample diff Markdown](examples/reports/diff-report.md)
+- [Report overview screenshot](docs/images/report-overview.png)
+- [Architecture notes](docs/architecture.md)
+- [Report format notes](docs/report-format.md)
+- [Safety boundary](docs/safety-boundary.md)
+- [Repository audit](docs/repository-audit.md)
+
+These are local-first examples committed in the repository. This project does not currently claim an npm release, hosted public demo, GitHub Pages, Vercel, Cloudflare deployment, or a verified passing remote CI badge.
+
+## Report Preview
+
+![Bug Hunter Replay report overview](docs/images/report-overview.png)
 
 ## Tech Stack
 
@@ -26,25 +72,21 @@ Bug Hunter Replay is a local-first Playwright CLI that performs bounded web page
 
 ## Quick Start
 
+Install dependencies and build:
+
 ```bash
 corepack pnpm install
 corepack pnpm exec playwright install chromium --only-shell
 corepack pnpm build
 ```
 
-Run the built-in demo site in one terminal:
+Start the deterministic demo site in one terminal:
 
 ```bash
 corepack pnpm demo-site -- --port 4173
 ```
 
-Generate a v0.1.0 demo report from another terminal:
-
-```bash
-corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100
-```
-
-Disable Playwright trace collection when you only need lightweight reports:
+Run bounded exploration from another terminal:
 
 ```bash
 corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100 --no-trace
@@ -52,9 +94,52 @@ corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 -
 
 The CLI prints the generated `report.json` path under `reports/<run-id>/`.
 
-## Report Preview
+## Command Reference
 
-![Bug Hunter Replay report overview](docs/images/report-overview.png)
+### `run` / `scan`
+
+`run` explores a target URL with bounded same-origin crawl and safe action execution. `scan` is an alias for authorized local validation.
+
+```bash
+corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100 --no-trace
+corepack pnpm dev -- scan http://127.0.0.1:4173/ --max-depth 1 --max-actions 2 --slow-threshold 100 --no-trace
+```
+
+Common options:
+
+- `--max-depth`: limits crawl depth.
+- `--max-actions`: limits executed safe actions.
+- `--same-origin`: keeps exploration on the target origin by default.
+- `--slow-threshold`: marks slow requests.
+- `--output`: chooses the report output root.
+- `--no-trace`: disables Playwright trace collection for lightweight runs.
+
+### `smoke`
+
+`smoke` opens explicit routes and captures passive browser/page/network evidence. It does not click discovered page actions.
+
+```bash
+corepack pnpm dev -- smoke http://127.0.0.1:4173/ --routes /,/console-error,/page-error --slow-threshold 100 --no-trace
+```
+
+Route input accepts `/` paths, full same-origin URLs, repeated routes, and empty entries. Repeated and empty routes are normalized. Cross-origin routes are skipped by default and recorded in the smoke summary.
+
+### `diff`
+
+`diff` compares two saved Bug Hunter Replay JSON reports without opening a browser.
+
+```bash
+corepack pnpm dev -- diff examples/reports/diff-baseline-report.json examples/reports/sample-report.json --output reports/diff-check
+```
+
+Diff mode reads local JSON reports only. It reports:
+
+- new issues in the current report;
+- resolved issues that existed only in the baseline;
+- persistent issues that appear in both reports;
+- summary deltas for issue count, visited pages, executed actions, and smoke route status when available.
+
+Issue matching uses a stable key derived from issue type, canonical URL, and normalized signal signature. It does not compare issues by array index or report-local id.
 
 ## Demo Site
 
@@ -98,11 +183,21 @@ reports/<run-id>/
 Artifact roles:
 
 - `report.json` - structured run data for tools or deeper inspection.
-- `report.md` - readable Markdown summary.
-- `report.html` - offline single-file HTML report with inline CSS and relative screenshots.
-- `repro.spec.ts` - Playwright spec that replays the relevant action path and asserts the captured issue signal.
-- `screenshots/` - initial and step screenshots captured during the run.
-- `traces/trace.zip` - Playwright trace for timeline-level debugging.
+- `report.md` - readable Markdown summary for GitHub issues, PR notes, or review handoff.
+- `report.html` - offline HTML report with inline CSS and relative screenshot links.
+- `repro.spec.ts` - editable Playwright spec with assertions for supported captured signals and `test.step` notes for unstable signals.
+- `screenshots/` - initial and before/after step screenshots.
+- `traces/trace.zip` - Playwright trace for timeline-level debugging when enabled.
+
+## Repro Spec
+
+Each scan and smoke run writes `repro.spec.ts` beside the reports. The generated spec uses Playwright Test and can be run while the target app is reachable at the same URL:
+
+```bash
+corepack pnpm exec playwright test reports/<run-id>/repro.spec.ts
+```
+
+The generator creates assertions for supported captured signals: console errors, page errors, failed requests, HTTP 4xx/5xx, slow requests, and blank pages. For issue types that are not stable enough for generated assertions, it writes a `test.step` note instead of a false passing assertion.
 
 ## Safety Boundary
 
@@ -113,16 +208,23 @@ This project is not a security scanner, vulnerability exploitation tool, attack 
 Default safety behavior:
 
 - Same-origin exploration is enabled by default.
+- External origins are skipped by default and are not executed by the integrated explorer.
+- `mailto:`, `tel:`, `javascript:`, `data:`, `blob:`, and other non-HTTP(S) URLs are skipped.
+- Hash-only links are skipped to avoid same-document crawl loops.
 - Dangerous English and Chinese keywords are skipped.
 - Destructive-looking `href`, form action, button text, `aria-label`, `name`, and `id` values are treated as risk signals.
 - `input[type=submit]`, `button[type=submit]`, default submit buttons inside forms, password inputs, and file inputs are skipped by default.
 - Unknown form submission is not performed.
+
+See [docs/safety-boundary.md](docs/safety-boundary.md) for the detailed safety boundary.
 
 ## Architecture
 
 ```mermaid
 flowchart TD
   CLI[CLI: bug-hunter run] --> Config[Run config]
+  Smoke[CLI: bug-hunter smoke] --> Config
+  Diff[CLI: bug-hunter diff] --> Saved[Saved report.json files]
   Config --> Browser[Playwright browser context]
   Browser --> Trace[Optional trace.zip]
   Browser --> Explorer[Queue-based bounded BFS explorer]
@@ -137,7 +239,30 @@ flowchart TD
   Analyzer --> Reports[JSON, Markdown, HTML, repro.spec.ts]
   Screenshots --> Reports
   Trace --> Reports
+  Saved --> DiffReports[diff-report.json and diff-report.md]
   Demo[Built-in demo site] --> CLI
+```
+
+See [docs/architecture.md](docs/architecture.md) for the full module map and data flow.
+
+## Quick Verification Flow
+
+```bash
+corepack pnpm install --frozen-lockfile
+corepack pnpm build
+corepack pnpm test
+corepack pnpm lint
+corepack pnpm typecheck
+corepack pnpm dev -- --help
+corepack pnpm dev -- diff examples/reports/diff-baseline-report.json examples/reports/sample-report.json --output reports/diff-check
+```
+
+For browser-backed verification, start the demo site and run `run` or `smoke` from another terminal:
+
+```bash
+corepack pnpm demo-site -- --port 4173
+corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100 --no-trace
+corepack pnpm dev -- smoke http://127.0.0.1:4173/ --routes /,/console-error,/page-error --slow-threshold 100 --no-trace
 ```
 
 ## Development Checks
@@ -147,4 +272,9 @@ corepack pnpm build
 corepack pnpm test
 corepack pnpm lint
 corepack pnpm typecheck
+corepack pnpm audit
 ```
+
+## Project Status
+
+The final accepted development branch is `codex/bug-hunter-final-acceptance-fix`. It includes the Phase 1 audit documents and the Phase 2-5 implementation chain. The project is ready for review as a local-first portfolio project. It has not been merged, published to npm, or deployed.

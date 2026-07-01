@@ -115,7 +115,12 @@ function renderIssueAssertion(report: BugHunterReport, issue: CapturedIssue): st
     ];
   }
 
-  return ['  expect(consoleErrors.length + pageErrors.length + failedRequests.length).toBeGreaterThanOrEqual(0);'];
+  return [
+    `  await test.step(${stringLiteral(`manual verification for ${issue.id} ${issue.type}`)}, async () => {`,
+    `    // Bug Hunter Replay captured: ${commentText(issue.title)} - ${commentText(issue.message)}`,
+    '    // This issue type is recorded in the report but does not have a stable generated assertion yet.',
+    '  });'
+  ];
 }
 
 function actionsForIssue(report: BugHunterReport, issue: CapturedIssue): ActionStep[] {
@@ -220,6 +225,10 @@ function stringLiteral(value: string): string {
 
 function assertionMessage(message: string): string {
   return message.replace(/\s+/g, ' ').trim().slice(0, 120);
+}
+
+function commentText(value: string): string {
+  return value.replace(/\s+/g, ' ').trim().replace(/\*\//g, '* /').slice(0, 160);
 }
 
 function safeIdentifier(value: string): string {

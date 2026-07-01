@@ -1,15 +1,17 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { analyzeIssues } from '../../core/analyzer.js';
+import { captureInitialScreenshot } from '../../capture/screenshot.js';
 import { detectBlankPage, type BlankPageResult } from '../../core/blank-page.js';
 import { openBrowserSession } from '../../core/browser.js';
 import { explorePage } from '../../core/explorer.js';
 import { attachBrowserRecorder, createNavigationErrorEvent } from '../../core/recorder.js';
-import { captureInitialScreenshot } from '../../core/screenshot.js';
-import { renderHtmlReport } from '../../reporters/html.js';
-import { renderMarkdownReport } from '../../reporters/markdown.js';
-import { renderReproSpec } from '../../reporters/repro-spec.js';
+import { writeHtmlReport } from '../../report/html_report.js';
+import { writeJsonReport } from '../../report/json_report.js';
+import { writeMarkdownReport } from '../../report/markdown_report.js';
+import { writeReproSpec } from '../../report/repro_spec.js';
+import { collectVisitedPages } from '../../report/visited_pages.js';
 import type { ActionStep } from '../../types/action.js';
 import { DEFAULT_RUN_CONFIG, type BugHunterRunConfig } from '../../types/config.js';
 import type { BugHunterReport } from '../../types/report.js';
@@ -106,6 +108,7 @@ export async function runBugHunter(startUrl: string, options: RunCommandOptions)
       issuesFound: issues.length,
       networkEventsCaptured: networkEvents.length
     },
+    visitedPages: collectVisitedPages(startUrl, actions),
     actions,
     issues,
     events,
@@ -121,10 +124,10 @@ export async function runBugHunter(startUrl: string, options: RunCommandOptions)
   };
 
   await Promise.all([
-    writeFile(runDirectory.reportJsonPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8'),
-    writeFile(reportMarkdownPath, renderMarkdownReport(report), 'utf8'),
-    writeFile(reportHtmlPath, renderHtmlReport(report), 'utf8'),
-    writeFile(reproSpecPath, renderReproSpec(report), 'utf8')
+    writeJsonReport(report, runDirectory.reportJsonPath),
+    writeMarkdownReport(report, reportMarkdownPath),
+    writeHtmlReport(report, reportHtmlPath),
+    writeReproSpec(report, reproSpecPath)
   ]);
 
   return report;

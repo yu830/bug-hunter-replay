@@ -103,11 +103,12 @@ describe('bug-hunter run Playwright capture', () => {
       actionPath: ['Docs', 'Details action']
     });
     expect(persistedReport.actions.find((action) => action.label === 'Same Origin')).toMatchObject({
-      status: 'passed'
+      status: 'skipped',
+      skipReason: 'Hash-only URL skipped'
     });
     expect(persistedReport.actions.find((action) => action.label === 'Cross Origin')).toMatchObject({
       status: 'skipped',
-      skipReason: 'Cross-origin link skipped'
+      skipReason: 'Cross-origin URL skipped'
     });
     expect(persistedReport.actions.find((action) => action.label === 'Save form')).toMatchObject({
       status: 'skipped',
@@ -117,8 +118,8 @@ describe('bug-hunter run Playwright capture', () => {
     expect(openMenuAction).toMatchObject({
       status: 'passed',
       urlBefore: startUrl,
-      screenshotBefore: 'screenshots/step-003-before.png',
-      screenshotAfter: 'screenshots/step-003-after.png'
+      screenshotBefore: expect.stringMatching(/^screenshots\/step-\d{3}-before\.png$/),
+      screenshotAfter: expect.stringMatching(/^screenshots\/step-\d{3}-after\.png$/)
     });
     expect(openMenuAction?.startedAt).toEqual(expect.any(String));
     expect(openMenuAction?.endedAt).toEqual(expect.any(String));
@@ -150,7 +151,7 @@ describe('bug-hunter run Playwright capture', () => {
       screenshot: expect.stringMatching(/^screenshots\/step-\d{3}-after\.png$/)
     });
     expect(persistedReport.artifacts.screenshots).toEqual(
-      expect.arrayContaining(['screenshots/initial.png', 'screenshots/step-003-before.png', 'screenshots/step-003-after.png'])
+      expect.arrayContaining(['screenshots/initial.png', openMenuAction?.screenshotBefore, openMenuAction?.screenshotAfter])
     );
     await expect(stat(persistedReport.artifacts.reportMarkdownPath)).resolves.toMatchObject({
       size: expect.any(Number)

@@ -148,6 +148,16 @@ pnpm dev -- --help
 - Generate `reports/<run-id>/repro.spec.ts` from the action path that triggered an issue.
 - Keep the generated spec readable and editable.
 
+### Phase 4 Addendum: Smoke Mode
+
+- Add `bug-hunter smoke <url>` for quick authorized route checks.
+- Accept comma-separated routes through `--routes`.
+- Keep smoke mode same-origin by default.
+- Smoke mode opens requested routes and captures console/page/network/HTTP/slow
+  request evidence using the same report pipeline.
+- Smoke mode must not click discovered page actions, bypass login, submit forms,
+  upload files, or perform cross-origin execution by default.
+
 ### Milestone 7: Demo Site, E2E, and Release Readiness
 
 - Add demo site routes:
