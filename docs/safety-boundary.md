@@ -89,6 +89,8 @@ open a browser, crawl, execute actions, or make network requests.
   page, network, HTTP, slow-request, and screenshot evidence.
 - Smoke mode does not click discovered page actions, submit forms, upload files,
   bypass login, or execute cross-origin routes by default.
+- The integrated explorer never executes cross-origin navigation. Cross-origin
+  links and routes are recorded as skipped evidence rather than followed.
 - Cross-origin smoke routes are skipped and recorded in the smoke summary.
 
 ## Evidence Privacy

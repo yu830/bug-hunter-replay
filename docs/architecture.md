@@ -49,7 +49,7 @@ URL input
 
 ### Run / Scan
 
-`run` and `scan` perform queue-based bounded exploration. They respect `maxDepth`, `maxActions`, and same-origin filtering. They discover candidate links, buttons, form fields, and selects, pass them through safety checks, execute safe actions, capture screenshots and events, then analyze issues.
+`run` and `scan` perform queue-based bounded exploration. They respect `maxDepth`, `maxActions`, and same-origin filtering. They discover candidate links, buttons, form fields, and selects, pass them through safety checks, execute safe actions, capture screenshots and events, then analyze issues. Cross-origin navigation is never executed by the integrated explorer; external targets are kept as skipped evidence rather than followed.
 
 ### Smoke
 

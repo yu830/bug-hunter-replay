@@ -60,13 +60,20 @@ export interface SmokeRouteResult {
 
 export interface SmokeReportSummary {
   routes: SmokeRouteResult[];
+  routesChecked: number;
+  routesPassed: number;
+  routesFailed: number;
+  routesSkipped: number;
   passed: number;
   failed: number;
   skipped: number;
   issueCount: number;
 }
 
+export type BugHunterReportMode = 'scan' | 'smoke';
+
 export interface BugHunterReport {
+  mode?: BugHunterReportMode;
   runId: string;
   startUrl: string;
   startedAt: string;

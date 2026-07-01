@@ -44,13 +44,13 @@
 <body>
   <main>
     <h1>Bug Hunter Replay Report</h1>
-    <p class="meta">Run 2026-07-01_100939_127-0-0-1 - http://127.0.0.1:4176/</p>
+    <p class="meta">Run 2026-07-01_153548_127-0-0-1 - scan - http://127.0.0.1:4176/</p>
     <section aria-labelledby="summary-heading">
       <h2 id="summary-heading">Summary</h2>
       <div class="summary-grid">
         <div class="summary-card"><strong>21</strong><span>Actions discovered</span></div>
         <div class="summary-card"><strong>16</strong><span>Actions executed</span></div>
-        <div class="summary-card"><strong>10</strong><span>Issues found</span></div>
+        <div class="summary-card"><strong>11</strong><span>Issues found</span></div>
         <div class="summary-card"><strong>30</strong><span>Network events</span></div>
         <div class="summary-card"><strong>8</strong><span>Visited pages</span></div>
         <div class="summary-card"><strong>33</strong><span>Screenshots</span></div>
@@ -67,73 +67,80 @@
       <div class="issue-grid"><article class="issue-card severity-warning">
     <div class="issue-heading"><h3>issue-1: Console error</h3><span class="severity-label">warning</span></div>
     <p class="issue-message">demo console error</p>
-    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T10:09:46.901Z</p>
+    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T15:36:02.141Z</p>
     <p class="issue-meta">Step: action-10</p>
     <p class="issue-meta">Action path: Trigger console error</p>
     <img class="issue-screenshot" src="screenshots/step-008-after.png" alt="Screenshot for issue-1">
   </article><article class="issue-card severity-critical">
     <div class="issue-heading"><h3>issue-2: Page error</h3><span class="severity-label">critical</span></div>
     <p class="issue-message">demo page error</p>
-    <p class="issue-meta">page_error - http://127.0.0.1:4176/ - 2026-07-01T10:09:47.777Z</p>
+    <p class="issue-meta">page_error - http://127.0.0.1:4176/ - 2026-07-01T15:36:03.062Z</p>
     <p class="issue-meta">Step: action-11</p>
     <p class="issue-meta">Action path: Trigger page error</p>
     <img class="issue-screenshot" src="screenshots/step-009-after.png" alt="Screenshot for issue-2">
   </article><article class="issue-card severity-warning">
     <div class="issue-heading"><h3>issue-3: Console error</h3><span class="severity-label">warning</span></div>
     <p class="issue-message">Failed to load resource: net::ERR_EMPTY_RESPONSE</p>
-    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T10:09:48.627Z</p>
+    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T15:36:04.129Z</p>
     <p class="issue-meta">Step: action-12</p>
     <p class="issue-meta">Action path: Trigger network error</p>
     <img class="issue-screenshot" src="screenshots/step-010-after.png" alt="Screenshot for issue-3">
   </article><article class="issue-card severity-warning">
     <div class="issue-heading"><h3>issue-4: Console error</h3><span class="severity-label">warning</span></div>
     <p class="issue-message">Failed to load resource: the server responded with a status of 500 (Internal Server Error)</p>
-    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T10:09:49.477Z</p>
+    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T15:36:05.063Z</p>
     <p class="issue-meta">Step: action-13</p>
     <p class="issue-meta">Action path: Trigger server error</p>
     <img class="issue-screenshot" src="screenshots/step-011-after.png" alt="Screenshot for issue-4">
   </article><article class="issue-card severity-warning">
     <div class="issue-heading"><h3>issue-5: Console error</h3><span class="severity-label">warning</span></div>
     <p class="issue-message">demo email filled</p>
-    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T10:09:51.088Z</p>
+    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T15:36:06.754Z</p>
     <p class="issue-meta">Step: action-15</p>
     <p class="issue-meta">Action path: Email</p>
     <img class="issue-screenshot" src="screenshots/step-013-after.png" alt="Screenshot for issue-5">
   </article><article class="issue-card severity-warning">
     <div class="issue-heading"><h3>issue-6: Console error</h3><span class="severity-label">warning</span></div>
     <p class="issue-message">demo plan selected</p>
-    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T10:09:51.908Z</p>
+    <p class="issue-meta">console_error - http://127.0.0.1:4176/ - 2026-07-01T15:36:07.646Z</p>
     <p class="issue-meta">Step: action-16</p>
     <p class="issue-meta">Action path: Plan</p>
     <img class="issue-screenshot" src="screenshots/step-014-after.png" alt="Screenshot for issue-6">
+  </article><article class="issue-card severity-warning">
+    <div class="issue-heading"><h3>issue-7: Slow request</h3><span class="severity-label">warning</span></div>
+    <p class="issue-message">Slow request: 3995ms</p>
+    <p class="issue-meta">slow_request - http://127.0.0.1:4176/ - 2026-07-01T15:35:53.980Z</p>
+
+
+
   </article><article class="issue-card severity-error">
-    <div class="issue-heading"><h3>issue-7: Request failed</h3><span class="severity-label">error</span></div>
+    <div class="issue-heading"><h3>issue-8: Request failed</h3><span class="severity-label">error</span></div>
     <p class="issue-message">net::ERR_EMPTY_RESPONSE</p>
-    <p class="issue-meta">request_failed - http://127.0.0.1:4176/network-fail - 2026-07-01T10:09:48.627Z</p>
+    <p class="issue-meta">request_failed - http://127.0.0.1:4176/network-fail - 2026-07-01T15:36:04.129Z</p>
     <p class="issue-meta">Step: action-12</p>
     <p class="issue-meta">Action path: Trigger network error</p>
-    <img class="issue-screenshot" src="screenshots/step-010-after.png" alt="Screenshot for issue-7">
+    <img class="issue-screenshot" src="screenshots/step-010-after.png" alt="Screenshot for issue-8">
   </article><article class="issue-card severity-error">
-    <div class="issue-heading"><h3>issue-8: HTTP 500</h3><span class="severity-label">error</span></div>
+    <div class="issue-heading"><h3>issue-9: HTTP 500</h3><span class="severity-label">error</span></div>
     <p class="issue-message">Internal Server Error</p>
-    <p class="issue-meta">http_5xx - http://127.0.0.1:4176/server-error - 2026-07-01T10:09:49.477Z</p>
+    <p class="issue-meta">http_5xx - http://127.0.0.1:4176/server-error - 2026-07-01T15:36:05.063Z</p>
     <p class="issue-meta">Step: action-13</p>
     <p class="issue-meta">Action path: Trigger server error</p>
-    <img class="issue-screenshot" src="screenshots/step-011-after.png" alt="Screenshot for issue-8">
+    <img class="issue-screenshot" src="screenshots/step-011-after.png" alt="Screenshot for issue-9">
   </article><article class="issue-card severity-warning">
-    <div class="issue-heading"><h3>issue-9: Slow request</h3><span class="severity-label">warning</span></div>
-    <p class="issue-message">Slow request: 156ms</p>
-    <p class="issue-meta">slow_request - http://127.0.0.1:4176/slow-api - 2026-07-01T10:09:50.452Z</p>
+    <div class="issue-heading"><h3>issue-10: Slow request</h3><span class="severity-label">warning</span></div>
+    <p class="issue-message">Slow request: 167ms</p>
+    <p class="issue-meta">slow_request - http://127.0.0.1:4176/slow-api - 2026-07-01T15:36:06.085Z</p>
     <p class="issue-meta">Step: action-14</p>
     <p class="issue-meta">Action path: Trigger slow API</p>
-    <img class="issue-screenshot" src="screenshots/step-012-after.png" alt="Screenshot for issue-9">
+    <img class="issue-screenshot" src="screenshots/step-012-after.png" alt="Screenshot for issue-10">
   </article><article class="issue-card severity-error">
-    <div class="issue-heading"><h3>issue-10: Blank page</h3><span class="severity-label">error</span></div>
+    <div class="issue-heading"><h3>issue-11: Blank page</h3><span class="severity-label">error</span></div>
     <p class="issue-message">Blank page detected</p>
-    <p class="issue-meta">blank_page - http://127.0.0.1:4176/ - 2026-07-01T10:09:54.096Z</p>
+    <p class="issue-meta">blank_page - http://127.0.0.1:4176/ - 2026-07-01T15:36:09.939Z</p>
     <p class="issue-meta">Step: action-19</p>
     <p class="issue-meta">Action path: Trigger blank page</p>
-    <img class="issue-screenshot" src="screenshots/step-016-after.png" alt="Screenshot for issue-10">
+    <img class="issue-screenshot" src="screenshots/step-016-after.png" alt="Screenshot for issue-11">
   </article></div>
     </section>
     <section aria-labelledby="actions-heading">
@@ -142,7 +149,7 @@
     </section>
     <section aria-labelledby="network-heading">
       <h2 id="network-heading">Network Problems</h2>
-      <table><thead><tr><th>URL</th><th>Method</th><th>Type</th><th>Status</th><th>Duration (ms)</th></tr></thead><tbody><tr><td>http://127.0.0.1:4176/network-fail</td><td>GET</td><td>fetch</td><td>net::ERR_EMPTY_RESPONSE</td><td>12</td></tr><tr><td>http://127.0.0.1:4176/server-error</td><td>GET</td><td>fetch</td><td>500</td><td>13</td></tr><tr><td>http://127.0.0.1:4176/slow-api</td><td>GET</td><td>fetch</td><td>200</td><td>156</td></tr></tbody></table>
+      <table><thead><tr><th>URL</th><th>Method</th><th>Type</th><th>Status</th><th>Duration (ms)</th></tr></thead><tbody><tr><td>http://127.0.0.1:4176/</td><td>GET</td><td>document</td><td>200</td><td>3995</td></tr><tr><td>http://127.0.0.1:4176/network-fail</td><td>GET</td><td>fetch</td><td>net::ERR_EMPTY_RESPONSE</td><td>1</td></tr><tr><td>http://127.0.0.1:4176/server-error</td><td>GET</td><td>fetch</td><td>500</td><td>7</td></tr><tr><td>http://127.0.0.1:4176/slow-api</td><td>GET</td><td>fetch</td><td>200</td><td>167</td></tr></tbody></table>
     </section>
     <section aria-labelledby="screenshots-heading">
       <h2 id="screenshots-heading">Screenshots</h2>

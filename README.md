@@ -28,14 +28,14 @@ The project is designed to show practical engineering signals:
 
 ## What It Can Do
 
-| Capability | What it proves | Output |
-| --- | --- | --- |
-| `run` / `scan` | Bounded same-origin exploration with safe action execution | JSON, Markdown, HTML, screenshots, repro spec |
-| Safety filters | Skips external origins, hash loops, destructive actions, password/file inputs, and unknown risky submits | Action timeline with skip reasons |
-| Evidence capture | Console errors, page errors, request failures, HTTP 4xx/5xx, slow requests, blank pages | Normalized issues and screenshots |
-| `smoke` | Fast route health checks without clicking discovered actions | Same report format plus smoke summary |
-| `diff` | Offline comparison of two saved runs | New, resolved, persistent issue groups |
-| Demo site | Deterministic local showcase routes | Reproducible sample reports |
+| Capability       | What it proves                                                                                           | Output                                        |
+| ---------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `run` / `scan`   | Bounded same-origin exploration with safe action execution                                               | JSON, Markdown, HTML, screenshots, repro spec |
+| Safety filters   | Skips external origins, hash loops, destructive actions, password/file inputs, and unknown risky submits | Action timeline with skip reasons             |
+| Evidence capture | Console errors, page errors, request failures, HTTP 4xx/5xx, slow requests, blank pages                  | Normalized issues and screenshots             |
+| `smoke`          | Fast route health checks without clicking discovered actions                                             | Same report format plus smoke summary         |
+| `diff`           | Offline comparison of two saved runs                                                                     | New, resolved, persistent issue groups        |
+| Demo site        | Deterministic local showcase routes                                                                      | Reproducible sample reports                   |
 
 ## Portfolio Evidence
 
@@ -137,7 +137,7 @@ Common options:
 
 - `--max-depth`: limits crawl depth.
 - `--max-actions`: limits executed safe actions.
-- `--same-origin`: keeps exploration on the target origin by default.
+- `--same-origin-only`: keeps cross-origin targets skipped by default. The integrated explorer never executes cross-origin navigation; external targets are recorded as skipped evidence.
 - `--slow-threshold`: marks slow requests.
 - `--output`: chooses the report output root.
 - `--no-trace`: disables Playwright trace collection for lightweight runs.
@@ -305,4 +305,4 @@ corepack pnpm audit
 
 ## Project Status
 
-The final accepted development branch is `codex/bug-hunter-final-acceptance-fix`. It includes the Phase 1 audit documents and the Phase 2-5 implementation chain. The project is ready for review as a local-first portfolio project. It has not been merged, published to npm, or deployed.
+The reviewed implementation is now merged into `main`. It includes the Phase 1 audit documents and the Phase 2-5 implementation chain, with local showcase artifacts and passing local validation. The project is ready for review as a local-first portfolio project. It has not been published to npm or deployed as a hosted public demo.

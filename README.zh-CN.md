@@ -29,14 +29,14 @@ AI 生成页面、快速 demo 和作品集项目经常出现一些小但关键�
 
 ## 功能矩阵
 
-| 功能 | 证明什么 | 输出 |
-| --- | --- | --- |
-| `run` / `scan` | 有界同源探索和安全动作执行 | JSON、Markdown、HTML、截图、repro spec |
-| 安全过滤 | 跳过外部 origin、hash 循环、危险动作、密码/文件输入、未知提交 | action timeline 和 skip reason |
-| 证据采集 | console error、page error、request failed、HTTP 4xx/5xx、slow request、blank page | normalized issues 和截图 |
-| `smoke` | 不点击页面动作的快速路由健康检查 | 同一套报告格式和 smoke summary |
-| `diff` | 离线比较两份 saved report | new / resolved / persistent issue 分组 |
-| demo site | 稳定可复现的本地演示目标 | 可重复生成 sample reports |
+| 功能           | 证明什么                                                                          | 输出                                   |
+| -------------- | --------------------------------------------------------------------------------- | -------------------------------------- |
+| `run` / `scan` | 有界同源探索和安全动作执行                                                        | JSON、Markdown、HTML、截图、repro spec |
+| 安全过滤       | 跳过外部 origin、hash 循环、危险动作、密码/文件输入、未知提交                     | action timeline 和 skip reason         |
+| 证据采集       | console error、page error、request failed、HTTP 4xx/5xx、slow request、blank page | normalized issues 和截图               |
+| `smoke`        | 不点击页面动作的快速路由健康检查                                                  | 同一套报告格式和 smoke summary         |
+| `diff`         | 离线比较两份 saved report                                                         | new / resolved / persistent issue 分组 |
+| demo site      | 稳定可复现的本地演示目标                                                          | 可重复生成 sample reports              |
 
 ## 作品集证据
 
@@ -138,7 +138,7 @@ corepack pnpm dev -- scan http://127.0.0.1:4173/ --max-depth 1 --max-actions 2 -
 
 - `--max-depth`：限制探索深度。
 - `--max-actions`：限制执行的安全动作数量。
-- `--same-origin`：默认保持同源。
+- `--same-origin-only`：默认将跨域目标记录为 skipped。集成探索器永不执行跨域导航，外部目标只作为跳过证据写入报告。
 - `--slow-threshold`：标记慢请求阈值。
 - `--output`：指定报告输出目录。
 - `--no-trace`：关闭 Playwright trace，生成更轻量的报告。
@@ -306,4 +306,4 @@ corepack pnpm audit
 
 ## 项目状态
 
-最终验收通过的开发分支是 `codex/bug-hunter-final-acceptance-fix`。它包含 Phase 1 审计文档和 Phase 2-5 的功能链路。项目已经可以作为 local-first 工程作品被审查。它尚未 merge、尚未发布 npm，也尚未部署。
+已审查实现现在已合并到 `main`。它包含 Phase 1 审计文档、Phase 2-5 功能链路、本地展示产物和通过的本地验证。项目已经可以作为 local-first 工程作品被审查。它尚未发布 npm，也尚未作为公开托管 demo 部署。

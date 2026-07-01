@@ -33,7 +33,10 @@ export interface SmokeRouteTarget {
   skipReason?: string;
 }
 
-export async function runSmoke(startUrl: string, options: SmokeCommandOptions = {}): Promise<BugHunterReport> {
+export async function runSmoke(
+  startUrl: string,
+  options: SmokeCommandOptions = {}
+): Promise<BugHunterReport> {
   const startedAt = new Date();
   const config = buildSmokeConfig(options);
   const targets = buildSmokeTargets(startUrl, parseSmokeRoutes(options.routes), {
@@ -94,11 +97,21 @@ export async function runSmoke(startUrl: string, options: SmokeCommandOptions = 
         let screenshot: string | undefined;
 
         try {
-          const response = await page.goto(target.url, { waitUntil: 'load', timeout: config.timeout });
-          await page.waitForLoadState('networkidle', { timeout: Math.min(config.timeout, 1500) }).catch(() => undefined);
+          const response = await page.goto(target.url, {
+            waitUntil: 'load',
+            timeout: config.timeout
+          });
+          await page
+            .waitForLoadState('networkidle', { timeout: Math.min(config.timeout, 1500) })
+            .catch(() => undefined);
           await page.waitForTimeout(100);
           httpStatus = response?.status();
-          screenshot = await captureActionScreenshot(page, runDirectory.runPath, index + 1, 'after');
+          screenshot = await captureActionScreenshot(
+            page,
+            runDirectory.runPath,
+            index + 1,
+            'after'
+          );
           screenshots.push(screenshot);
           blankPageResults.push(
             await detectBlankPage(page, {
@@ -158,21 +171,33 @@ export async function runSmoke(startUrl: string, options: SmokeCommandOptions = 
     events.push(createNavigationErrorEvent(errorMessageFromUnknown(error), startUrl));
   }
 
-  const issues = analyzeIssues({ events, networkEvents, actions, slowThreshold: config.slowThreshold, blankPageResults });
+  const issues = analyzeIssues({
+    events,
+    networkEvents,
+    actions,
+    slowThreshold: config.slowThreshold,
+    blankPageResults
+  });
   const routesWithIssueCounts = routeResults.map((route) => ({
     ...route,
-    issueCount: issues.filter((issue) => issue.url === route.url || routeMatchesIssueAction(route, issue.stepId, actions)).length
+    issueCount: issues.filter(
+      (issue) => issue.url === route.url || routeMatchesIssueAction(route, issue.stepId, actions)
+    ).length
   }));
+  const routesPassed = routesWithIssueCounts.filter((route) => route.status === 'passed').length;
+  const routesFailed = routesWithIssueCounts.filter((route) => route.status === 'failed').length;
+  const routesSkipped = routesWithIssueCounts.filter((route) => route.status === 'skipped').length;
   const endedAt = new Date();
   const report: BugHunterReport = {
+    mode: 'smoke',
     runId: runDirectory.runId,
     startUrl,
     startedAt: startedAt.toISOString(),
     endedAt: endedAt.toISOString(),
     config,
     summary: {
-      actionsDiscovered: actions.length,
-      actionsExecuted: routesWithIssueCounts.filter((route) => route.status !== 'skipped').length,
+      actionsDiscovered: 0,
+      actionsExecuted: 0,
       issuesFound: issues.length,
       networkEventsCaptured: networkEvents.length
     },
@@ -183,9 +208,13 @@ export async function runSmoke(startUrl: string, options: SmokeCommandOptions = 
     networkEvents,
     smoke: {
       routes: routesWithIssueCounts,
-      passed: routesWithIssueCounts.filter((route) => route.status === 'passed').length,
-      failed: routesWithIssueCounts.filter((route) => route.status === 'failed').length,
-      skipped: routesWithIssueCounts.filter((route) => route.status === 'skipped').length,
+      routesChecked: routesWithIssueCounts.length,
+      routesPassed,
+      routesFailed,
+      routesSkipped,
+      passed: routesPassed,
+      failed: routesFailed,
+      skipped: routesSkipped,
       issueCount: issues.length
     },
     artifacts: {
@@ -247,12 +276,22 @@ export function buildSmokeTargets(
     seenUrls.add(resolved.href);
 
     if (resolved.protocol !== 'http:' && resolved.protocol !== 'https:') {
-      targets.push({ route, url: resolved.href, allowed: false, skipReason: 'Non-HTTP(S) route skipped' });
+      targets.push({
+        route,
+        url: resolved.href,
+        allowed: false,
+        skipReason: 'Non-HTTP(S) route skipped'
+      });
       continue;
     }
 
     if (options.sameOriginOnly && resolved.origin !== start.origin) {
-      targets.push({ route, url: resolved.href, allowed: false, skipReason: 'Cross-origin route skipped' });
+      targets.push({
+        route,
+        url: resolved.href,
+        allowed: false,
+        skipReason: 'Cross-origin route skipped'
+      });
       continue;
     }
 
@@ -300,7 +339,11 @@ function buildSmokeConfig(options: SmokeCommandOptions): BugHunterRunConfig {
   };
 }
 
-function routeMatchesIssueAction(route: SmokeRouteResult, stepId: string | undefined, actions: ActionStep[]): boolean {
+function routeMatchesIssueAction(
+  route: SmokeRouteResult,
+  stepId: string | undefined,
+  actions: ActionStep[]
+): boolean {
   if (!stepId) {
     return false;
   }

@@ -1,15 +1,16 @@
 # Bug Hunter Replay Report
 
-Run ID: 2026-07-01_100939_127-0-0-1
+Run ID: 2026-07-01_153548_127-0-0-1
+Mode: scan
 Start URL: http://127.0.0.1:4176/
-Started: 2026-07-01T10:09:39.482Z
-Ended: 2026-07-01T10:09:54.635Z
+Started: 2026-07-01T15:35:48.406Z
+Ended: 2026-07-01T15:36:10.643Z
 
 ## Summary
 
 - Actions discovered: 21
 - Actions executed: 16
-- Issues found: 10
+- Issues found: 11
 - Network events captured: 30
 - Visited pages: 8
 - Screenshots: 33
@@ -33,7 +34,7 @@ Ended: 2026-07-01T10:09:54.635Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: demo console error
-- Timestamp: 2026-07-01T10:09:46.901Z
+- Timestamp: 2026-07-01T15:36:02.141Z
 - Step: action-10
 - Action path: Trigger console error
 
@@ -45,7 +46,7 @@ Ended: 2026-07-01T10:09:54.635Z
 - Severity: critical
 - URL: http://127.0.0.1:4176/
 - Message: demo page error
-- Timestamp: 2026-07-01T10:09:47.777Z
+- Timestamp: 2026-07-01T15:36:03.062Z
 - Step: action-11
 - Action path: Trigger page error
 
@@ -57,7 +58,7 @@ Ended: 2026-07-01T10:09:54.635Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: Failed to load resource: net::ERR_EMPTY_RESPONSE
-- Timestamp: 2026-07-01T10:09:48.627Z
+- Timestamp: 2026-07-01T15:36:04.129Z
 - Step: action-12
 - Action path: Trigger network error
 
@@ -69,7 +70,7 @@ Ended: 2026-07-01T10:09:54.635Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
-- Timestamp: 2026-07-01T10:09:49.477Z
+- Timestamp: 2026-07-01T15:36:05.063Z
 - Step: action-13
 - Action path: Trigger server error
 
@@ -81,7 +82,7 @@ Ended: 2026-07-01T10:09:54.635Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: demo email filled
-- Timestamp: 2026-07-01T10:09:51.088Z
+- Timestamp: 2026-07-01T15:36:06.754Z
 - Step: action-15
 - Action path: Email
 
@@ -93,55 +94,63 @@ Ended: 2026-07-01T10:09:54.635Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: demo plan selected
-- Timestamp: 2026-07-01T10:09:51.908Z
+- Timestamp: 2026-07-01T15:36:07.646Z
 - Step: action-16
 - Action path: Plan
 
 ![Issue screenshot](screenshots/step-014-after.png)
 
-### issue-7: Request failed
+### issue-7: Slow request
+
+- Type: slow_request
+- Severity: warning
+- URL: http://127.0.0.1:4176/
+- Message: Slow request: 3995ms
+- Timestamp: 2026-07-01T15:35:53.980Z
+
+### issue-8: Request failed
 
 - Type: request_failed
 - Severity: error
 - URL: http://127.0.0.1:4176/network-fail
 - Message: net::ERR_EMPTY_RESPONSE
-- Timestamp: 2026-07-01T10:09:48.627Z
+- Timestamp: 2026-07-01T15:36:04.129Z
 - Step: action-12
 - Action path: Trigger network error
 
 ![Issue screenshot](screenshots/step-010-after.png)
 
-### issue-8: HTTP 500
+### issue-9: HTTP 500
 
 - Type: http_5xx
 - Severity: error
 - URL: http://127.0.0.1:4176/server-error
 - Message: Internal Server Error
-- Timestamp: 2026-07-01T10:09:49.477Z
+- Timestamp: 2026-07-01T15:36:05.063Z
 - Step: action-13
 - Action path: Trigger server error
 
 ![Issue screenshot](screenshots/step-011-after.png)
 
-### issue-9: Slow request
+### issue-10: Slow request
 
 - Type: slow_request
 - Severity: warning
 - URL: http://127.0.0.1:4176/slow-api
-- Message: Slow request: 156ms
-- Timestamp: 2026-07-01T10:09:50.452Z
+- Message: Slow request: 167ms
+- Timestamp: 2026-07-01T15:36:06.085Z
 - Step: action-14
 - Action path: Trigger slow API
 
 ![Issue screenshot](screenshots/step-012-after.png)
 
-### issue-10: Blank page
+### issue-11: Blank page
 
 - Type: blank_page
 - Severity: error
 - URL: http://127.0.0.1:4176/
 - Message: Blank page detected
-- Timestamp: 2026-07-01T10:09:54.096Z
+- Timestamp: 2026-07-01T15:36:09.939Z
 - Step: action-19
 - Action path: Trigger blank page
 
@@ -177,9 +186,10 @@ Ended: 2026-07-01T10:09:54.635Z
 
 | URL | Method | Type | Status | Duration (ms) |
 | --- | --- | --- | --- | --- |
-| http://127.0.0.1:4176/network-fail | GET | fetch | net::ERR_EMPTY_RESPONSE | 12 |
-| http://127.0.0.1:4176/server-error | GET | fetch | 500 | 13 |
-| http://127.0.0.1:4176/slow-api | GET | fetch | 200 | 156 |
+| http://127.0.0.1:4176/ | GET | document | 200 | 3995 |
+| http://127.0.0.1:4176/network-fail | GET | fetch | net::ERR_EMPTY_RESPONSE | 1 |
+| http://127.0.0.1:4176/server-error | GET | fetch | 500 | 7 |
+| http://127.0.0.1:4176/slow-api | GET | fetch | 200 | 167 |
 
 ## Screenshots
 

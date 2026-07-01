@@ -15,21 +15,31 @@ const servers: Server[] = [];
 afterEach(async () => {
   await Promise.all(servers.map((server) => closeServer(server)));
   servers.length = 0;
-  await Promise.all(temporaryDirectories.map((directory) => rm(directory, { recursive: true, force: true })));
+  await Promise.all(
+    temporaryDirectories.map((directory) => rm(directory, { recursive: true, force: true }))
+  );
   temporaryDirectories.length = 0;
 });
 
 describe('smoke mode route parsing', () => {
   test('deduplicates and drops empty routes while preserving order', () => {
-    expect(parseSmokeRoutes('/,/dashboard,, /settings ,/dashboard')).toEqual(['/', '/dashboard', '/settings']);
+    expect(parseSmokeRoutes('/,/dashboard,, /settings ,/dashboard')).toEqual([
+      '/',
+      '/dashboard',
+      '/settings'
+    ]);
     expect(parseSmokeRoutes('')).toEqual(['/']);
     expect(parseSmokeRoutes(undefined)).toEqual(['/']);
   });
 
   test('builds same-origin smoke targets and skips cross-origin routes', () => {
-    const targets = buildSmokeTargets('http://127.0.0.1:4173/app/', ['/', '/dashboard', 'http://127.0.0.1:4173/settings', 'https://example.org/'], {
-      sameOriginOnly: true
-    });
+    const targets = buildSmokeTargets(
+      'http://127.0.0.1:4173/app/',
+      ['/', '/dashboard', 'http://127.0.0.1:4173/settings', 'https://example.org/'],
+      {
+        sameOriginOnly: true
+      }
+    );
 
     expect(targets).toEqual([
       {
@@ -71,24 +81,30 @@ describe('smoke mode report generation', () => {
     const startUrl = `http://127.0.0.1:${address.port}/`;
 
     const report = await runSmoke(startUrl, {
-      routes: '/,/console-error,/page-error,https://example.org/offsite,,/console-error',
+      routes: '/,/server-error,https://example.org/offsite,,/server-error',
       output: outputRoot,
       timeout: 5000,
       slowThreshold: 100,
       trace: false
     });
-    const persistedReport = JSON.parse(await readFile(report.artifacts.reportJsonPath, 'utf8')) as BugHunterReport;
+    const persistedReport = JSON.parse(
+      await readFile(report.artifacts.reportJsonPath, 'utf8')
+    ) as BugHunterReport;
 
+    expect(persistedReport.mode).toBe('smoke');
     expect(persistedReport.smoke).toMatchObject({
-      passed: 3,
-      failed: 0,
+      routesChecked: 3,
+      routesPassed: 1,
+      routesFailed: 1,
+      routesSkipped: 1,
+      passed: 1,
+      failed: 1,
       skipped: 1
     });
     expect(persistedReport.smoke?.routes).toEqual(
       expect.arrayContaining([
         expect.objectContaining({ route: '/', status: 'passed', httpStatus: 200 }),
-        expect.objectContaining({ route: '/console-error', status: 'passed', httpStatus: 200 }),
-        expect.objectContaining({ route: '/page-error', status: 'passed', httpStatus: 200 }),
+        expect.objectContaining({ route: '/server-error', status: 'failed', httpStatus: 500 }),
         expect.objectContaining({
           route: 'https://example.org/offsite',
           status: 'skipped',
@@ -96,18 +112,34 @@ describe('smoke mode report generation', () => {
         })
       ])
     );
-    expect(persistedReport.summary.actionsDiscovered).toBe(4);
-    expect(persistedReport.summary.actionsExecuted).toBe(3);
-    expect(persistedReport.actions.map((action) => action.status)).toEqual(['passed', 'passed', 'passed', 'skipped']);
+    expect(persistedReport.summary.actionsDiscovered).toBe(0);
+    expect(persistedReport.summary.actionsExecuted).toBe(0);
+    expect(persistedReport.actions.map((action) => action.status)).toEqual(['passed', 'failed', 'skipped']);
     expect(persistedReport.visitedPages).toEqual(
-      expect.arrayContaining([startUrl, `${startUrl}console-error`, `${startUrl}page-error`])
+      expect.arrayContaining([startUrl, `${startUrl}server-error`])
     );
-    expect(persistedReport.artifacts.screenshots).toHaveLength(3);
-    await expect(stat(persistedReport.artifacts.reportMarkdownPath)).resolves.toMatchObject({ size: expect.any(Number) });
-    await expect(stat(persistedReport.artifacts.reportHtmlPath)).resolves.toMatchObject({ size: expect.any(Number) });
-    await expect(stat(persistedReport.artifacts.reproSpecPath)).resolves.toMatchObject({ size: expect.any(Number) });
-    expect(await readFile(persistedReport.artifacts.reportMarkdownPath, 'utf8')).toContain('## Smoke Routes');
-    expect(await readFile(persistedReport.artifacts.reportHtmlPath, 'utf8')).toContain('Smoke Routes');
+    expect(persistedReport.artifacts.screenshots).toHaveLength(2);
+    await expect(stat(persistedReport.artifacts.reportMarkdownPath)).resolves.toMatchObject({
+      size: expect.any(Number)
+    });
+    await expect(stat(persistedReport.artifacts.reportHtmlPath)).resolves.toMatchObject({
+      size: expect.any(Number)
+    });
+    await expect(stat(persistedReport.artifacts.reproSpecPath)).resolves.toMatchObject({
+      size: expect.any(Number)
+    });
+    const markdownReport = await readFile(persistedReport.artifacts.reportMarkdownPath, 'utf8');
+    const htmlReport = await readFile(persistedReport.artifacts.reportHtmlPath, 'utf8');
+    expect(markdownReport).toContain('Mode: smoke');
+    expect(markdownReport).toContain(
+      '- Browser actions executed: 0 (smoke mode does not click discovered page actions)'
+    );
+    expect(markdownReport).toContain('- Smoke routes checked: 3');
+    expect(markdownReport).toContain('## Smoke Routes');
+    expect(htmlReport).toContain('Run ');
+    expect(htmlReport).toContain('smoke');
+    expect(htmlReport).toContain('Smoke routes checked');
+    expect(htmlReport).toContain('Smoke Routes');
   });
 });
 

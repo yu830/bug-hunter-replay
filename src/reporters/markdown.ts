@@ -8,23 +8,24 @@ export function renderMarkdownReport(report: BugHunterReport): string {
     '# Bug Hunter Replay Report',
     '',
     `Run ID: ${report.runId}`,
+    `Mode: ${report.mode ?? (report.smoke ? 'smoke' : 'scan')}`,
     `Start URL: ${report.startUrl}`,
     `Started: ${report.startedAt}`,
     `Ended: ${report.endedAt}`,
     '',
     '## Summary',
     '',
-    `- Actions discovered: ${report.summary.actionsDiscovered}`,
-    `- Actions executed: ${report.summary.actionsExecuted}`,
+    ...renderModeSummary(report),
     `- Issues found: ${report.summary.issuesFound}`,
     `- Network events captured: ${report.summary.networkEventsCaptured}`,
     `- Visited pages: ${visitedPages(report).length}`,
     `- Screenshots: ${report.artifacts.screenshots.length}`,
     ...(report.smoke
       ? [
-          `- Smoke routes passed: ${report.smoke.passed}`,
-          `- Smoke routes failed: ${report.smoke.failed}`,
-          `- Smoke routes skipped: ${report.smoke.skipped}`
+          `- Smoke routes checked: ${report.smoke.routesChecked ?? report.smoke.routes.length}`,
+          `- Smoke routes passed: ${report.smoke.routesPassed ?? report.smoke.passed}`,
+          `- Smoke routes failed: ${report.smoke.routesFailed ?? report.smoke.failed}`,
+          `- Smoke routes skipped: ${report.smoke.routesSkipped ?? report.smoke.skipped}`
         ]
       : []),
     ...(report.smoke ? ['', '## Smoke Routes', '', renderSmokeRoutes(report)] : []),
@@ -68,6 +69,20 @@ export function renderMarkdownReport(report: BugHunterReport): string {
   ].join('\n');
 }
 
+function renderModeSummary(report: BugHunterReport): string[] {
+  if (report.mode === 'smoke' || report.smoke) {
+    return [
+      '- Browser actions discovered: 0 (smoke mode opens explicit routes only)',
+      '- Browser actions executed: 0 (smoke mode does not click discovered page actions)'
+    ];
+  }
+
+  return [
+    `- Actions discovered: ${report.summary.actionsDiscovered}`,
+    `- Actions executed: ${report.summary.actionsExecuted}`
+  ];
+}
+
 function renderSmokeRoutes(report: BugHunterReport): string {
   if (!report.smoke || report.smoke.routes.length === 0) {
     return 'No smoke routes recorded.';
@@ -93,7 +108,9 @@ function renderSmokeRoutes(report: BugHunterReport): string {
 }
 
 function renderVisitedPages(report: BugHunterReport): string {
-  return visitedPages(report).map((page) => `- ${page}`).join('\n');
+  return visitedPages(report)
+    .map((page) => `- ${page}`)
+    .join('\n');
 }
 
 function renderIssues(issues: CapturedIssue[]): string {
@@ -154,7 +171,9 @@ function renderArtifactPaths(report: BugHunterReport): string {
 }
 
 function visitedPages(report: BugHunterReport): string[] {
-  return report.visitedPages.length > 0 ? report.visitedPages : collectVisitedPages(report.startUrl, report.actions);
+  return report.visitedPages.length > 0
+    ? report.visitedPages
+    : collectVisitedPages(report.startUrl, report.actions);
 }
 
 function renderActionTimeline(actions: ActionStep[]): string {
@@ -166,7 +185,9 @@ function renderActionTimeline(actions: ActionStep[]): string {
     '| ID | Type | Label | Status | URL Before |',
     '| --- | --- | --- | --- | --- |',
     ...actions.map((action) =>
-      [action.id, action.type, action.label, action.status, action.urlBefore].map(escapeTableCell).join(' | ')
+      [action.id, action.type, action.label, action.status, action.urlBefore]
+        .map(escapeTableCell)
+        .join(' | ')
     )
   ]
     .map((line) => (line.startsWith('|') ? line : `| ${line} |`))

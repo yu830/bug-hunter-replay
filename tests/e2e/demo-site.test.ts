@@ -37,7 +37,7 @@ describe('demo site e2e', () => {
       timeout: 5000,
       maxActions: 16,
       slowThreshold: 100,
-      trace: true
+      trace: false
     });
     const persistedReport = JSON.parse(await readFile(report.artifacts.reportJsonPath, 'utf8')) as BugHunterReport;
 

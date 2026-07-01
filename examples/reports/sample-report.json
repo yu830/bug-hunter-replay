@@ -1,8 +1,9 @@
 {
-  "runId": "2026-07-01_100939_127-0-0-1",
+  "mode": "scan",
+  "runId": "2026-07-01_153548_127-0-0-1",
   "startUrl": "http://127.0.0.1:4176/",
-  "startedAt": "2026-07-01T10:09:39.482Z",
-  "endedAt": "2026-07-01T10:09:54.635Z",
+  "startedAt": "2026-07-01T15:35:48.406Z",
+  "endedAt": "2026-07-01T15:36:10.643Z",
   "config": {
     "maxDepth": 2,
     "maxActions": 16,
@@ -16,7 +17,7 @@
   "summary": {
     "actionsDiscovered": 21,
     "actionsExecuted": 16,
-    "issuesFound": 10,
+    "issuesFound": 11,
     "networkEventsCaptured": 30
   },
   "visitedPages": [
@@ -91,8 +92,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/console-error",
-      "startedAt": "2026-07-01T10:09:40.860Z",
-      "endedAt": "2026-07-01T10:09:41.508Z",
+      "startedAt": "2026-07-01T15:35:55.908Z",
+      "endedAt": "2026-07-01T15:35:56.555Z",
       "screenshotBefore": "screenshots/step-001-before.png",
       "screenshotAfter": "screenshots/step-001-after.png"
     },
@@ -115,8 +116,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/page-error",
-      "startedAt": "2026-07-01T10:09:41.727Z",
-      "endedAt": "2026-07-01T10:09:42.323Z",
+      "startedAt": "2026-07-01T15:35:56.776Z",
+      "endedAt": "2026-07-01T15:35:57.418Z",
       "screenshotBefore": "screenshots/step-002-before.png",
       "screenshotAfter": "screenshots/step-002-after.png"
     },
@@ -139,8 +140,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/network-error",
-      "startedAt": "2026-07-01T10:09:42.542Z",
-      "endedAt": "2026-07-01T10:09:43.161Z",
+      "startedAt": "2026-07-01T15:35:57.640Z",
+      "endedAt": "2026-07-01T15:35:58.291Z",
       "screenshotBefore": "screenshots/step-003-before.png",
       "screenshotAfter": "screenshots/step-003-after.png"
     },
@@ -163,8 +164,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/server-error-page",
-      "startedAt": "2026-07-01T10:09:43.382Z",
-      "endedAt": "2026-07-01T10:09:44.023Z",
+      "startedAt": "2026-07-01T15:35:58.512Z",
+      "endedAt": "2026-07-01T15:35:59.170Z",
       "screenshotBefore": "screenshots/step-004-before.png",
       "screenshotAfter": "screenshots/step-004-after.png"
     },
@@ -187,8 +188,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/slow-api-page",
-      "startedAt": "2026-07-01T10:09:44.248Z",
-      "endedAt": "2026-07-01T10:09:44.856Z",
+      "startedAt": "2026-07-01T15:35:59.394Z",
+      "endedAt": "2026-07-01T15:36:00.084Z",
       "screenshotBefore": "screenshots/step-005-before.png",
       "screenshotAfter": "screenshots/step-005-after.png"
     },
@@ -211,8 +212,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/blank",
-      "startedAt": "2026-07-01T10:09:45.077Z",
-      "endedAt": "2026-07-01T10:09:45.672Z",
+      "startedAt": "2026-07-01T15:36:00.301Z",
+      "endedAt": "2026-07-01T15:36:00.943Z",
       "screenshotBefore": "screenshots/step-006-before.png",
       "screenshotAfter": "screenshots/step-006-after.png"
     },
@@ -235,8 +236,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/form",
-      "startedAt": "2026-07-01T10:09:45.883Z",
-      "endedAt": "2026-07-01T10:09:46.548Z",
+      "startedAt": "2026-07-01T15:36:01.159Z",
+      "endedAt": "2026-07-01T15:36:01.801Z",
       "screenshotBefore": "screenshots/step-007-before.png",
       "screenshotAfter": "screenshots/step-007-after.png"
     },
@@ -258,8 +259,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-01T10:09:46.775Z",
-      "endedAt": "2026-07-01T10:09:47.432Z",
+      "startedAt": "2026-07-01T15:36:02.025Z",
+      "endedAt": "2026-07-01T15:36:02.679Z",
       "screenshotBefore": "screenshots/step-008-before.png",
       "screenshotAfter": "screenshots/step-008-after.png"
     },
@@ -281,8 +282,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-01T10:09:47.647Z",
-      "endedAt": "2026-07-01T10:09:48.300Z",
+      "startedAt": "2026-07-01T15:36:02.895Z",
+      "endedAt": "2026-07-01T15:36:03.786Z",
       "screenshotBefore": "screenshots/step-009-before.png",
       "screenshotAfter": "screenshots/step-009-after.png"
     },
@@ -304,8 +305,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-01T10:09:48.517Z",
-      "endedAt": "2026-07-01T10:09:49.146Z",
+      "startedAt": "2026-07-01T15:36:04.010Z",
+      "endedAt": "2026-07-01T15:36:04.688Z",
       "screenshotBefore": "screenshots/step-010-before.png",
       "screenshotAfter": "screenshots/step-010-after.png"
     },
@@ -327,8 +328,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-01T10:09:49.365Z",
-      "endedAt": "2026-07-01T10:09:49.982Z",
+      "startedAt": "2026-07-01T15:36:04.932Z",
+      "endedAt": "2026-07-01T15:36:05.593Z",
       "screenshotBefore": "screenshots/step-011-before.png",
       "screenshotAfter": "screenshots/step-011-after.png"
     },
@@ -350,8 +351,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-01T10:09:50.208Z",
-      "endedAt": "2026-07-01T10:09:50.813Z",
+      "startedAt": "2026-07-01T15:36:05.815Z",
+      "endedAt": "2026-07-01T15:36:06.457Z",
       "screenshotBefore": "screenshots/step-012-before.png",
       "screenshotAfter": "screenshots/step-012-after.png"
     },
@@ -374,8 +375,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-01T10:09:51.025Z",
-      "endedAt": "2026-07-01T10:09:51.601Z",
+      "startedAt": "2026-07-01T15:36:06.681Z",
+      "endedAt": "2026-07-01T15:36:07.302Z",
       "screenshotBefore": "screenshots/step-013-before.png",
       "screenshotAfter": "screenshots/step-013-after.png"
     },
@@ -398,8 +399,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-01T10:09:51.824Z",
-      "endedAt": "2026-07-01T10:09:52.435Z",
+      "startedAt": "2026-07-01T15:36:07.533Z",
+      "endedAt": "2026-07-01T15:36:08.202Z",
       "screenshotBefore": "screenshots/step-014-before.png",
       "screenshotAfter": "screenshots/step-014-after.png"
     },
@@ -422,8 +423,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-01T10:09:52.657Z",
-      "endedAt": "2026-07-01T10:09:53.282Z",
+      "startedAt": "2026-07-01T15:36:08.424Z",
+      "endedAt": "2026-07-01T15:36:09.073Z",
       "screenshotBefore": "screenshots/step-015-before.png",
       "screenshotAfter": "screenshots/step-015-after.png"
     },
@@ -466,8 +467,8 @@
         "insideForm": false
       },
       "urlAfter": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-01T10:09:53.499Z",
-      "endedAt": "2026-07-01T10:09:54.093Z",
+      "startedAt": "2026-07-01T15:36:09.291Z",
+      "endedAt": "2026-07-01T15:36:09.929Z",
       "screenshotBefore": "screenshots/step-016-before.png",
       "screenshotAfter": "screenshots/step-016-after.png"
     },
@@ -531,7 +532,7 @@
         "Trigger console error"
       ],
       "screenshot": "screenshots/step-008-after.png",
-      "timestamp": "2026-07-01T10:09:46.901Z",
+      "timestamp": "2026-07-01T15:36:02.141Z",
       "metadata": {
         "stepId": "action-10",
         "actionPath": [
@@ -552,7 +553,7 @@
         "Trigger page error"
       ],
       "screenshot": "screenshots/step-009-after.png",
-      "timestamp": "2026-07-01T10:09:47.777Z",
+      "timestamp": "2026-07-01T15:36:03.062Z",
       "metadata": {
         "stepId": "action-11",
         "actionPath": [
@@ -573,7 +574,7 @@
         "Trigger network error"
       ],
       "screenshot": "screenshots/step-010-after.png",
-      "timestamp": "2026-07-01T10:09:48.627Z",
+      "timestamp": "2026-07-01T15:36:04.129Z",
       "metadata": {
         "stepId": "action-12",
         "actionPath": [
@@ -594,7 +595,7 @@
         "Trigger server error"
       ],
       "screenshot": "screenshots/step-011-after.png",
-      "timestamp": "2026-07-01T10:09:49.477Z",
+      "timestamp": "2026-07-01T15:36:05.063Z",
       "metadata": {
         "stepId": "action-13",
         "actionPath": [
@@ -615,7 +616,7 @@
         "Email"
       ],
       "screenshot": "screenshots/step-013-after.png",
-      "timestamp": "2026-07-01T10:09:51.088Z",
+      "timestamp": "2026-07-01T15:36:06.754Z",
       "metadata": {
         "stepId": "action-15",
         "actionPath": [
@@ -636,7 +637,7 @@
         "Plan"
       ],
       "screenshot": "screenshots/step-014-after.png",
-      "timestamp": "2026-07-01T10:09:51.908Z",
+      "timestamp": "2026-07-01T15:36:07.646Z",
       "metadata": {
         "stepId": "action-16",
         "actionPath": [
@@ -646,6 +647,23 @@
     },
     {
       "id": "issue-7",
+      "dedupeKey": "slow_request:http://127.0.0.1:4176/:slow request: 3995ms",
+      "type": "slow_request",
+      "severity": "warning",
+      "title": "Slow request",
+      "message": "Slow request: 3995ms",
+      "url": "http://127.0.0.1:4176/",
+      "actionPath": [],
+      "timestamp": "2026-07-01T15:35:53.980Z",
+      "metadata": {
+        "durationMs": 3995,
+        "thresholdMs": 100,
+        "method": "GET",
+        "resourceType": "document"
+      }
+    },
+    {
+      "id": "issue-8",
       "dedupeKey": "request_failed:http://127.0.0.1:4176/network-fail:net::err_empty_response",
       "type": "request_failed",
       "severity": "error",
@@ -657,11 +675,11 @@
         "Trigger network error"
       ],
       "screenshot": "screenshots/step-010-after.png",
-      "timestamp": "2026-07-01T10:09:48.627Z",
+      "timestamp": "2026-07-01T15:36:04.129Z",
       "metadata": {
         "method": "GET",
         "resourceType": "fetch",
-        "durationMs": 12,
+        "durationMs": 1,
         "stepId": "action-12",
         "actionPath": [
           "Trigger network error"
@@ -669,7 +687,7 @@
       }
     },
     {
-      "id": "issue-8",
+      "id": "issue-9",
       "dedupeKey": "http_5xx:http://127.0.0.1:4176/server-error:internal server error",
       "type": "http_5xx",
       "severity": "error",
@@ -681,13 +699,13 @@
         "Trigger server error"
       ],
       "screenshot": "screenshots/step-011-after.png",
-      "timestamp": "2026-07-01T10:09:49.477Z",
+      "timestamp": "2026-07-01T15:36:05.063Z",
       "metadata": {
         "method": "GET",
         "resourceType": "fetch",
         "status": 500,
         "statusText": "Internal Server Error",
-        "durationMs": 13,
+        "durationMs": 7,
         "stepId": "action-13",
         "actionPath": [
           "Trigger server error"
@@ -695,28 +713,28 @@
       }
     },
     {
-      "id": "issue-9",
-      "dedupeKey": "slow_request:http://127.0.0.1:4176/slow-api:slow request: 156ms",
+      "id": "issue-10",
+      "dedupeKey": "slow_request:http://127.0.0.1:4176/slow-api:slow request: 167ms",
       "type": "slow_request",
       "severity": "warning",
       "title": "Slow request",
-      "message": "Slow request: 156ms",
+      "message": "Slow request: 167ms",
       "url": "http://127.0.0.1:4176/slow-api",
       "stepId": "action-14",
       "actionPath": [
         "Trigger slow API"
       ],
       "screenshot": "screenshots/step-012-after.png",
-      "timestamp": "2026-07-01T10:09:50.452Z",
+      "timestamp": "2026-07-01T15:36:06.085Z",
       "metadata": {
-        "durationMs": 156,
+        "durationMs": 167,
         "thresholdMs": 100,
         "method": "GET",
         "resourceType": "fetch"
       }
     },
     {
-      "id": "issue-10",
+      "id": "issue-11",
       "dedupeKey": "blank_page:http://127.0.0.1:4176/:blank page detected",
       "type": "blank_page",
       "severity": "error",
@@ -728,7 +746,7 @@
         "Trigger blank page"
       ],
       "screenshot": "screenshots/step-016-after.png",
-      "timestamp": "2026-07-01T10:09:54.096Z",
+      "timestamp": "2026-07-01T15:36:09.939Z",
       "metadata": {
         "textLength": 0,
         "visibleElementCount": 0
@@ -741,7 +759,7 @@
       "type": "console_error",
       "message": "demo console error",
       "url": "http://127.0.0.1:4176/",
-      "timestamp": "2026-07-01T10:09:46.901Z",
+      "timestamp": "2026-07-01T15:36:02.141Z",
       "metadata": {
         "stepId": "action-10",
         "actionPath": [
@@ -754,7 +772,7 @@
       "type": "page_error",
       "message": "demo page error",
       "url": "http://127.0.0.1:4176/",
-      "timestamp": "2026-07-01T10:09:47.777Z",
+      "timestamp": "2026-07-01T15:36:03.062Z",
       "metadata": {
         "stepId": "action-11",
         "actionPath": [
@@ -767,7 +785,7 @@
       "type": "request_failed",
       "message": "net::ERR_EMPTY_RESPONSE",
       "url": "http://127.0.0.1:4176/network-fail",
-      "timestamp": "2026-07-01T10:09:48.627Z",
+      "timestamp": "2026-07-01T15:36:04.129Z",
       "metadata": {
         "stepId": "action-12",
         "actionPath": [
@@ -780,7 +798,7 @@
       "type": "console_error",
       "message": "Failed to load resource: net::ERR_EMPTY_RESPONSE",
       "url": "http://127.0.0.1:4176/",
-      "timestamp": "2026-07-01T10:09:48.627Z",
+      "timestamp": "2026-07-01T15:36:04.129Z",
       "metadata": {
         "stepId": "action-12",
         "actionPath": [
@@ -793,7 +811,7 @@
       "type": "http_error",
       "message": "500 Internal Server Error",
       "url": "http://127.0.0.1:4176/server-error",
-      "timestamp": "2026-07-01T10:09:49.477Z",
+      "timestamp": "2026-07-01T15:36:05.063Z",
       "metadata": {
         "status": 500,
         "statusText": "Internal Server Error",
@@ -808,7 +826,7 @@
       "type": "console_error",
       "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
       "url": "http://127.0.0.1:4176/",
-      "timestamp": "2026-07-01T10:09:49.477Z",
+      "timestamp": "2026-07-01T15:36:05.063Z",
       "metadata": {
         "stepId": "action-13",
         "actionPath": [
@@ -821,7 +839,7 @@
       "type": "console_error",
       "message": "demo email filled",
       "url": "http://127.0.0.1:4176/",
-      "timestamp": "2026-07-01T10:09:51.088Z",
+      "timestamp": "2026-07-01T15:36:06.754Z",
       "metadata": {
         "stepId": "action-15",
         "actionPath": [
@@ -834,7 +852,7 @@
       "type": "console_error",
       "message": "demo plan selected",
       "url": "http://127.0.0.1:4176/",
-      "timestamp": "2026-07-01T10:09:51.908Z",
+      "timestamp": "2026-07-01T15:36:07.646Z",
       "metadata": {
         "stepId": "action-16",
         "actionPath": [
@@ -849,32 +867,32 @@
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:39.687Z",
+      "startedAt": "2026-07-01T15:35:49.984Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:39.695Z",
-      "durationMs": 7
+      "endedAt": "2026-07-01T15:35:53.980Z",
+      "durationMs": 3995
     },
     {
       "id": "network-2",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:40.408Z",
+      "startedAt": "2026-07-01T15:35:55.451Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:40.410Z",
-      "durationMs": 2
+      "endedAt": "2026-07-01T15:35:55.452Z",
+      "durationMs": 1
     },
     {
       "id": "network-3",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:40.645Z",
+      "startedAt": "2026-07-01T15:35:55.688Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:40.646Z",
+      "endedAt": "2026-07-01T15:35:55.689Z",
       "durationMs": 1
     },
     {
@@ -882,14 +900,14 @@
       "requestUrl": "http://127.0.0.1:4176/console-error",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:40.984Z",
+      "startedAt": "2026-07-01T15:35:56.020Z",
       "stepId": "action-3",
       "actionPath": [
         "Console error page"
       ],
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:40.985Z",
+      "endedAt": "2026-07-01T15:35:56.021Z",
       "durationMs": 1
     },
     {
@@ -897,10 +915,10 @@
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:41.513Z",
+      "startedAt": "2026-07-01T15:35:56.562Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:41.515Z",
+      "endedAt": "2026-07-01T15:35:56.564Z",
       "durationMs": 2
     },
     {
@@ -908,14 +926,14 @@
       "requestUrl": "http://127.0.0.1:4176/page-error",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:41.813Z",
+      "startedAt": "2026-07-01T15:35:56.899Z",
       "stepId": "action-4",
       "actionPath": [
         "Page error page"
       ],
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:41.814Z",
+      "endedAt": "2026-07-01T15:35:56.900Z",
       "durationMs": 1
     },
     {
@@ -923,36 +941,36 @@
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:42.328Z",
+      "startedAt": "2026-07-01T15:35:57.425Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:42.330Z",
-      "durationMs": 2
+      "endedAt": "2026-07-01T15:35:57.426Z",
+      "durationMs": 1
     },
     {
       "id": "network-8",
       "requestUrl": "http://127.0.0.1:4176/network-error",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:42.629Z",
+      "startedAt": "2026-07-01T15:35:57.751Z",
       "stepId": "action-5",
       "actionPath": [
         "Network error page"
       ],
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:42.630Z",
-      "durationMs": 1
+      "endedAt": "2026-07-01T15:35:57.754Z",
+      "durationMs": 3
     },
     {
       "id": "network-9",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:43.168Z",
+      "startedAt": "2026-07-01T15:35:58.299Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:43.169Z",
+      "endedAt": "2026-07-01T15:35:58.300Z",
       "durationMs": 1
     },
     {
@@ -960,25 +978,25 @@
       "requestUrl": "http://127.0.0.1:4176/server-error-page",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:43.498Z",
+      "startedAt": "2026-07-01T15:35:58.635Z",
       "stepId": "action-6",
       "actionPath": [
         "Server error page"
       ],
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:43.499Z",
-      "durationMs": 2
+      "endedAt": "2026-07-01T15:35:58.636Z",
+      "durationMs": 1
     },
     {
       "id": "network-11",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:44.028Z",
+      "startedAt": "2026-07-01T15:35:59.176Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:44.030Z",
+      "endedAt": "2026-07-01T15:35:59.178Z",
       "durationMs": 2
     },
     {
@@ -986,40 +1004,40 @@
       "requestUrl": "http://127.0.0.1:4176/slow-api-page",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:44.345Z",
+      "startedAt": "2026-07-01T15:35:59.555Z",
       "stepId": "action-7",
       "actionPath": [
         "Slow API page"
       ],
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:44.347Z",
-      "durationMs": 1
+      "endedAt": "2026-07-01T15:35:59.557Z",
+      "durationMs": 2
     },
     {
       "id": "network-13",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:44.860Z",
+      "startedAt": "2026-07-01T15:36:00.089Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:44.861Z",
-      "durationMs": 1
+      "endedAt": "2026-07-01T15:36:00.092Z",
+      "durationMs": 3
     },
     {
       "id": "network-14",
       "requestUrl": "http://127.0.0.1:4176/blank",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:45.164Z",
+      "startedAt": "2026-07-01T15:36:00.427Z",
       "stepId": "action-8",
       "actionPath": [
         "Blank route"
       ],
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:45.165Z",
+      "endedAt": "2026-07-01T15:36:00.428Z",
       "durationMs": 1
     },
     {
@@ -1027,10 +1045,10 @@
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:45.677Z",
+      "startedAt": "2026-07-01T15:36:00.948Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:45.679Z",
+      "endedAt": "2026-07-01T15:36:00.950Z",
       "durationMs": 2
     },
     {
@@ -1038,98 +1056,98 @@
       "requestUrl": "http://127.0.0.1:4176/form",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:45.999Z",
+      "startedAt": "2026-07-01T15:36:01.270Z",
       "stepId": "action-9",
       "actionPath": [
         "Form page"
       ],
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:46.002Z",
-      "durationMs": 3
+      "endedAt": "2026-07-01T15:36:01.271Z",
+      "durationMs": 1
     },
     {
       "id": "network-17",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:46.559Z",
+      "startedAt": "2026-07-01T15:36:01.809Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:46.561Z",
-      "durationMs": 1
+      "endedAt": "2026-07-01T15:36:01.811Z",
+      "durationMs": 2
     },
     {
       "id": "network-18",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:47.437Z",
+      "startedAt": "2026-07-01T15:36:02.685Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:47.439Z",
-      "durationMs": 2
+      "endedAt": "2026-07-01T15:36:02.687Z",
+      "durationMs": 1
     },
     {
       "id": "network-19",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:48.305Z",
+      "startedAt": "2026-07-01T15:36:03.790Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:48.306Z",
-      "durationMs": 1
+      "endedAt": "2026-07-01T15:36:03.792Z",
+      "durationMs": 3
     },
     {
       "id": "network-20",
       "requestUrl": "http://127.0.0.1:4176/network-fail",
       "method": "GET",
       "resourceType": "fetch",
-      "startedAt": "2026-07-01T10:09:48.615Z",
+      "startedAt": "2026-07-01T15:36:04.129Z",
       "stepId": "action-12",
       "actionPath": [
         "Trigger network error"
       ],
       "failedText": "net::ERR_EMPTY_RESPONSE",
-      "endedAt": "2026-07-01T10:09:48.627Z",
-      "durationMs": 12
+      "endedAt": "2026-07-01T15:36:04.129Z",
+      "durationMs": 1
     },
     {
       "id": "network-21",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:49.150Z",
+      "startedAt": "2026-07-01T15:36:04.724Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:49.153Z",
-      "durationMs": 3
+      "endedAt": "2026-07-01T15:36:04.724Z",
+      "durationMs": 0
     },
     {
       "id": "network-22",
       "requestUrl": "http://127.0.0.1:4176/server-error",
       "method": "GET",
       "resourceType": "fetch",
-      "startedAt": "2026-07-01T10:09:49.463Z",
+      "startedAt": "2026-07-01T15:36:05.056Z",
       "stepId": "action-13",
       "actionPath": [
         "Trigger server error"
       ],
       "status": 500,
       "statusText": "Internal Server Error",
-      "endedAt": "2026-07-01T10:09:49.477Z",
-      "durationMs": 13
+      "endedAt": "2026-07-01T15:36:05.063Z",
+      "durationMs": 7
     },
     {
       "id": "network-23",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:49.987Z",
+      "startedAt": "2026-07-01T15:36:05.603Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:49.988Z",
+      "endedAt": "2026-07-01T15:36:05.606Z",
       "durationMs": 2
     },
     {
@@ -1137,36 +1155,36 @@
       "requestUrl": "http://127.0.0.1:4176/slow-api",
       "method": "GET",
       "resourceType": "fetch",
-      "startedAt": "2026-07-01T10:09:50.296Z",
+      "startedAt": "2026-07-01T15:36:05.918Z",
       "stepId": "action-14",
       "actionPath": [
         "Trigger slow API"
       ],
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:50.452Z",
-      "durationMs": 156
+      "endedAt": "2026-07-01T15:36:06.085Z",
+      "durationMs": 167
     },
     {
       "id": "network-25",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:50.817Z",
+      "startedAt": "2026-07-01T15:36:06.463Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:50.819Z",
-      "durationMs": 1
+      "endedAt": "2026-07-01T15:36:06.466Z",
+      "durationMs": 3
     },
     {
       "id": "network-26",
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:51.606Z",
+      "startedAt": "2026-07-01T15:36:07.309Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:51.608Z",
+      "endedAt": "2026-07-01T15:36:07.311Z",
       "durationMs": 2
     },
     {
@@ -1174,10 +1192,10 @@
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:52.439Z",
+      "startedAt": "2026-07-01T15:36:08.205Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:52.442Z",
+      "endedAt": "2026-07-01T15:36:08.207Z",
       "durationMs": 2
     },
     {
@@ -1185,10 +1203,10 @@
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:53.286Z",
+      "startedAt": "2026-07-01T15:36:09.079Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:53.288Z",
+      "endedAt": "2026-07-01T15:36:09.081Z",
       "durationMs": 2
     },
     {
@@ -1196,22 +1214,22 @@
       "requestUrl": "http://127.0.0.1:4176/",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:54.097Z",
+      "startedAt": "2026-07-01T15:36:09.942Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:54.098Z",
-      "durationMs": 1
+      "endedAt": "2026-07-01T15:36:09.948Z",
+      "durationMs": 6
     },
     {
       "id": "network-30",
       "requestUrl": "http://127.0.0.1:4176/console-error",
       "method": "GET",
       "resourceType": "document",
-      "startedAt": "2026-07-01T10:09:54.346Z",
+      "startedAt": "2026-07-01T15:36:10.222Z",
       "status": 200,
       "statusText": "OK",
-      "endedAt": "2026-07-01T10:09:54.347Z",
-      "durationMs": 2
+      "endedAt": "2026-07-01T15:36:10.223Z",
+      "durationMs": 1
     }
   ],
   "artifacts": {

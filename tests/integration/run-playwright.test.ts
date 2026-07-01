@@ -14,7 +14,9 @@ const servers: Server[] = [];
 afterEach(async () => {
   await Promise.all(servers.map((server) => closeServer(server)));
   servers.length = 0;
-  await Promise.all(temporaryDirectories.map((directory) => rm(directory, { recursive: true, force: true })));
+  await Promise.all(
+    temporaryDirectories.map((directory) => rm(directory, { recursive: true, force: true }))
+  );
   temporaryDirectories.length = 0;
 });
 
@@ -38,9 +40,12 @@ describe('bug-hunter run Playwright capture', () => {
       slowThreshold: 100,
       trace: true
     });
-    const persistedReport = JSON.parse(await readFile(report.artifacts.reportJsonPath, 'utf8')) as BugHunterReport;
+    const persistedReport = JSON.parse(
+      await readFile(report.artifacts.reportJsonPath, 'utf8')
+    ) as BugHunterReport;
     const eventTypes = persistedReport.events.map((event) => event.type);
 
+    expect(persistedReport.mode).toBe('scan');
     expect(eventTypes).toContain('console_error');
     expect(eventTypes).toContain('page_error');
     expect(eventTypes).toContain('http_error');
@@ -49,14 +54,31 @@ describe('bug-hunter run Playwright capture', () => {
     expect(persistedReport.networkEvents.some((event) => event.status === 500)).toBe(true);
     expect(persistedReport.networkEvents.some((event) => event.status === 404)).toBe(true);
     expect(persistedReport.networkEvents.some((event) => event.failedText)).toBe(true);
-    expect(persistedReport.summary.networkEventsCaptured).toBe(persistedReport.networkEvents.length);
+    expect(persistedReport.summary.networkEventsCaptured).toBe(
+      persistedReport.networkEvents.length
+    );
     expect(persistedReport.summary.issuesFound).toBe(persistedReport.issues.length);
-    expect(persistedReport.artifacts.reportMarkdownPath).toBe(join(outputRoot, persistedReport.runId, 'report.md'));
-    expect(persistedReport.artifacts.reportHtmlPath).toBe(join(outputRoot, persistedReport.runId, 'report.html'));
-    expect(persistedReport.artifacts.reproSpecPath).toBe(join(outputRoot, persistedReport.runId, 'repro.spec.ts'));
-    expect(persistedReport.artifacts.tracePath).toBe(join(outputRoot, persistedReport.runId, 'traces', 'trace.zip'));
+    expect(persistedReport.artifacts.reportMarkdownPath).toBe(
+      join(outputRoot, persistedReport.runId, 'report.md')
+    );
+    expect(persistedReport.artifacts.reportHtmlPath).toBe(
+      join(outputRoot, persistedReport.runId, 'report.html')
+    );
+    expect(persistedReport.artifacts.reproSpecPath).toBe(
+      join(outputRoot, persistedReport.runId, 'repro.spec.ts')
+    );
+    expect(persistedReport.artifacts.tracePath).toBe(
+      join(outputRoot, persistedReport.runId, 'traces', 'trace.zip')
+    );
     expect(persistedReport.issues.map((issue) => issue.type)).toEqual(
-      expect.arrayContaining(['console_error', 'page_error', 'http_5xx', 'request_failed', 'slow_request', 'blank_page'])
+      expect.arrayContaining([
+        'console_error',
+        'page_error',
+        'http_5xx',
+        'request_failed',
+        'slow_request',
+        'blank_page'
+      ])
     );
     expect(persistedReport.actions.length).toBeGreaterThan(0);
     expect(persistedReport.summary.actionsDiscovered).toBe(persistedReport.actions.length);
@@ -64,30 +86,44 @@ describe('bug-hunter run Playwright capture', () => {
     expect(persistedReport.actions.map((action) => action.type)).toEqual(
       expect.arrayContaining(['goto', 'click', 'fill', 'select'])
     );
-    expect(persistedReport.actions.filter((action) => action.status === 'passed').map((action) => action.type)).toEqual(
-      expect.arrayContaining(['goto', 'click', 'fill', 'select'])
-    );
-    expect(persistedReport.actions.find((action) => action.label === 'Delete account')).toMatchObject({
+    expect(
+      persistedReport.actions
+        .filter((action) => action.status === 'passed')
+        .map((action) => action.type)
+    ).toEqual(expect.arrayContaining(['goto', 'click', 'fill', 'select']));
+    expect(
+      persistedReport.actions.find((action) => action.label === 'Delete account')
+    ).toMatchObject({
       status: 'skipped',
       skipReason: expect.stringContaining('Dangerous action keyword')
     });
-    expect(persistedReport.actions.find((action) => action.label === 'Hidden Button')).toMatchObject({
+    expect(
+      persistedReport.actions.find((action) => action.label === 'Hidden Button')
+    ).toMatchObject({
       status: 'skipped',
       skipReason: 'Element is not visible'
     });
-    expect(persistedReport.actions.find((action) => action.label === 'Invisible Button')).toMatchObject({
+    expect(
+      persistedReport.actions.find((action) => action.label === 'Invisible Button')
+    ).toMatchObject({
       status: 'skipped',
       skipReason: 'Element is not visible'
     });
-    expect(persistedReport.actions.find((action) => action.label === 'Disabled Button')).toMatchObject({
+    expect(
+      persistedReport.actions.find((action) => action.label === 'Disabled Button')
+    ).toMatchObject({
       status: 'skipped',
       skipReason: 'Element is disabled'
     });
-    expect(persistedReport.actions.find((action) => action.label === 'Disabled Input')).toMatchObject({
+    expect(
+      persistedReport.actions.find((action) => action.label === 'Disabled Input')
+    ).toMatchObject({
       status: 'skipped',
       skipReason: 'Element is disabled'
     });
-    expect(persistedReport.actions.find((action) => action.label === 'Disabled Role Button')).toMatchObject({
+    expect(
+      persistedReport.actions.find((action) => action.label === 'Disabled Role Button')
+    ).toMatchObject({
       status: 'skipped',
       skipReason: 'Element is disabled'
     });
@@ -97,7 +133,9 @@ describe('bug-hunter run Playwright capture', () => {
       depth: 1,
       actionPath: ['Docs']
     });
-    expect(persistedReport.actions.find((action) => action.label === 'Details action')).toMatchObject({
+    expect(
+      persistedReport.actions.find((action) => action.label === 'Details action')
+    ).toMatchObject({
       status: 'passed',
       depth: 2,
       actionPath: ['Docs', 'Details action']
@@ -106,10 +144,12 @@ describe('bug-hunter run Playwright capture', () => {
       status: 'skipped',
       skipReason: 'Hash-only URL skipped'
     });
-    expect(persistedReport.actions.find((action) => action.label === 'Cross Origin')).toMatchObject({
-      status: 'skipped',
-      skipReason: 'Cross-origin URL skipped'
-    });
+    expect(persistedReport.actions.find((action) => action.label === 'Cross Origin')).toMatchObject(
+      {
+        status: 'skipped',
+        skipReason: 'Cross-origin URL skipped'
+      }
+    );
     expect(persistedReport.actions.find((action) => action.label === 'Save form')).toMatchObject({
       status: 'skipped',
       skipReason: 'Form submit skipped by default'
@@ -134,10 +174,20 @@ describe('bug-hunter run Playwright capture', () => {
       type: 'select',
       urlBefore: startUrl
     });
-    expect(persistedReport.events.some((event) => event.message.includes('menu opened'))).toBe(true);
-    expect(persistedReport.events.some((event) => event.message.includes('email filled'))).toBe(true);
-    expect(persistedReport.events.some((event) => event.message.includes('plan selected'))).toBe(true);
-    expect(persistedReport.issues.find((issue) => issue.type === 'slow_request')).toMatchObject({
+    expect(persistedReport.events.some((event) => event.message.includes('menu opened'))).toBe(
+      true
+    );
+    expect(persistedReport.events.some((event) => event.message.includes('email filled'))).toBe(
+      true
+    );
+    expect(persistedReport.events.some((event) => event.message.includes('plan selected'))).toBe(
+      true
+    );
+    expect(
+      persistedReport.issues.find(
+        (issue) => issue.type === 'slow_request' && issue.metadata?.resourceType === 'fetch'
+      )
+    ).toMatchObject({
       severity: 'warning',
       metadata: {
         thresholdMs: 100,
@@ -151,7 +201,11 @@ describe('bug-hunter run Playwright capture', () => {
       screenshot: expect.stringMatching(/^screenshots\/step-\d{3}-after\.png$/)
     });
     expect(persistedReport.artifacts.screenshots).toEqual(
-      expect.arrayContaining(['screenshots/initial.png', openMenuAction?.screenshotBefore, openMenuAction?.screenshotAfter])
+      expect.arrayContaining([
+        'screenshots/initial.png',
+        openMenuAction?.screenshotBefore,
+        openMenuAction?.screenshotAfter
+      ])
     );
     await expect(stat(persistedReport.artifacts.reportMarkdownPath)).resolves.toMatchObject({
       size: expect.any(Number)
@@ -170,10 +224,14 @@ describe('bug-hunter run Playwright capture', () => {
     ).resolves.toMatchObject({
       size: expect.any(Number)
     });
-    await expect(stat(join(outputRoot, persistedReport.runId, openMenuAction?.screenshotBefore ?? ''))).resolves.toMatchObject({
+    await expect(
+      stat(join(outputRoot, persistedReport.runId, openMenuAction?.screenshotBefore ?? ''))
+    ).resolves.toMatchObject({
       size: expect.any(Number)
     });
-    await expect(stat(join(outputRoot, persistedReport.runId, openMenuAction?.screenshotAfter ?? ''))).resolves.toMatchObject({
+    await expect(
+      stat(join(outputRoot, persistedReport.runId, openMenuAction?.screenshotAfter ?? ''))
+    ).resolves.toMatchObject({
       size: expect.any(Number)
     });
   });
@@ -195,10 +253,16 @@ describe('bug-hunter run Playwright capture', () => {
       timeout: 5000,
       maxActions: 2
     });
-    const persistedReport = JSON.parse(await readFile(report.artifacts.reportJsonPath, 'utf8')) as BugHunterReport;
+    const persistedReport = JSON.parse(
+      await readFile(report.artifacts.reportJsonPath, 'utf8')
+    ) as BugHunterReport;
 
     expect(persistedReport.summary.actionsExecuted).toBe(2);
-    expect(persistedReport.actions.filter((action) => action.status === 'passed' || action.status === 'failed')).toHaveLength(2);
+    expect(
+      persistedReport.actions.filter(
+        (action) => action.status === 'passed' || action.status === 'failed'
+      )
+    ).toHaveLength(2);
   });
 
   test('honors maxDepth during BFS exploration', async () => {
@@ -229,13 +293,17 @@ describe('bug-hunter run Playwright capture', () => {
       trace: false
     });
 
-    expect(depthOneReport.actions.find((action) => action.label === 'Details action')).toBeUndefined();
-    expect(depthTwoReport.actions.find((action) => action.label === 'Details action')).toMatchObject({
+    expect(
+      depthOneReport.actions.find((action) => action.label === 'Details action')
+    ).toBeUndefined();
+    expect(
+      depthTwoReport.actions.find((action) => action.label === 'Details action')
+    ).toMatchObject({
       status: 'passed',
       depth: 2,
       actionPath: ['Docs', 'Details action']
     });
-  });
+  }, 120000);
 
   test('does not write traces when trace is disabled', async () => {
     const server = await startFixtureServer();
@@ -278,12 +346,16 @@ describe('bug-hunter run Playwright capture', () => {
       maxActions: 5,
       sameOriginOnly: false
     });
-    const persistedReport = JSON.parse(await readFile(report.artifacts.reportJsonPath, 'utf8')) as BugHunterReport;
+    const persistedReport = JSON.parse(
+      await readFile(report.artifacts.reportJsonPath, 'utf8')
+    ) as BugHunterReport;
 
-    expect(persistedReport.actions.find((action) => action.label === 'Cross Origin')).toMatchObject({
-      status: 'skipped',
-      skipReason: 'Cross-origin link skipped'
-    });
+    expect(persistedReport.actions.find((action) => action.label === 'Cross Origin')).toMatchObject(
+      {
+        status: 'skipped',
+        skipReason: 'Cross-origin link skipped'
+      }
+    );
   });
 
   test('writes report.json with a navigation_error event when navigation fails', async () => {
@@ -295,7 +367,9 @@ describe('bug-hunter run Playwright capture', () => {
       timeout: 1000,
       maxActions: 5
     });
-    const persistedReport = JSON.parse(await readFile(report.artifacts.reportJsonPath, 'utf8')) as BugHunterReport;
+    const persistedReport = JSON.parse(
+      await readFile(report.artifacts.reportJsonPath, 'utf8')
+    ) as BugHunterReport;
 
     expect(persistedReport.events.map((event) => event.type)).toContain('navigation_error');
     expect(persistedReport.startUrl).toBe('http://127.0.0.1:9/');

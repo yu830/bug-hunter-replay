@@ -50,12 +50,11 @@ export function renderHtmlReport(report: BugHunterReport): string {
 <body>
   <main>
     <h1>Bug Hunter Replay Report</h1>
-    <p class="meta">Run ${escapeHtml(report.runId)} - ${escapeHtml(report.startUrl)}</p>
+    <p class="meta">Run ${escapeHtml(report.runId)} - ${escapeHtml(report.mode ?? (report.smoke ? 'smoke' : 'scan'))} - ${escapeHtml(report.startUrl)}</p>
     <section aria-labelledby="summary-heading">
       <h2 id="summary-heading">Summary</h2>
       <div class="summary-grid">
-        ${summaryCard('Actions discovered', report.summary.actionsDiscovered)}
-        ${summaryCard('Actions executed', report.summary.actionsExecuted)}
+${renderModeSummaryCards(report)}
         ${summaryCard('Issues found', report.summary.issuesFound)}
         ${summaryCard('Network events', report.summary.networkEventsCaptured)}
         ${summaryCard('Visited pages', visitedPages(report).length)}
@@ -106,15 +105,30 @@ function summaryCard(label: string, value: number): string {
   return `<div class="summary-card"><strong>${value}</strong><span>${escapeHtml(label)}</span></div>`;
 }
 
+function renderModeSummaryCards(report: BugHunterReport): string {
+  if (report.mode === 'smoke' || report.smoke) {
+    return [
+      `        ${summaryCard('Browser actions discovered', 0)}`,
+      `        ${summaryCard('Browser actions executed', 0)}`
+    ].join('\n');
+  }
+
+  return [
+    `        ${summaryCard('Actions discovered', report.summary.actionsDiscovered)}`,
+    `        ${summaryCard('Actions executed', report.summary.actionsExecuted)}`
+  ].join('\n');
+}
+
 function renderSmokeSummaryCards(report: BugHunterReport): string {
   if (!report.smoke) {
     return '';
   }
 
   return [
-    `        ${summaryCard('Smoke passed', report.smoke.passed)}`,
-    `        ${summaryCard('Smoke failed', report.smoke.failed)}`,
-    `        ${summaryCard('Smoke skipped', report.smoke.skipped)}`
+    `        ${summaryCard('Smoke routes checked', report.smoke.routesChecked ?? report.smoke.routes.length)}`,
+    `        ${summaryCard('Smoke passed', report.smoke.routesPassed ?? report.smoke.passed)}`,
+    `        ${summaryCard('Smoke failed', report.smoke.routesFailed ?? report.smoke.failed)}`,
+    `        ${summaryCard('Smoke skipped', report.smoke.routesSkipped ?? report.smoke.skipped)}`
   ].join('\n');
 }
 
@@ -158,7 +172,10 @@ function renderSmokeRoutes(report: BugHunterReport): string {
 }
 
 function renderIssueCard(issue: CapturedIssue): string {
-  const actionPath = issue.actionPath.length > 0 ? `<p class="issue-meta">Action path: ${escapeHtml(issue.actionPath.join(' > '))}</p>` : '';
+  const actionPath =
+    issue.actionPath.length > 0
+      ? `<p class="issue-meta">Action path: ${escapeHtml(issue.actionPath.join(' > '))}</p>`
+      : '';
   const step = issue.stepId ? `<p class="issue-meta">Step: ${escapeHtml(issue.stepId)}</p>` : '';
   const screenshot = issue.screenshot
     ? `<img class="issue-screenshot" src="${escapeAttribute(issue.screenshot)}" alt="Screenshot for ${escapeAttribute(issue.id)}">`
@@ -195,7 +212,9 @@ function renderArtifactPaths(report: BugHunterReport): string {
   }
 
   return `<dl>${artifacts
-    .map(([label, path]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(displayPath(path))}</dd>`)
+    .map(
+      ([label, path]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(displayPath(path))}</dd>`
+    )
     .join('')}</dl>`;
 }
 
@@ -239,7 +258,9 @@ function renderConfig(report: BugHunterReport): string {
 }
 
 function visitedPages(report: BugHunterReport): string[] {
-  return report.visitedPages.length > 0 ? report.visitedPages : collectVisitedPages(report.startUrl, report.actions);
+  return report.visitedPages.length > 0
+    ? report.visitedPages
+    : collectVisitedPages(report.startUrl, report.actions);
 }
 
 function displayPath(path: string): string {

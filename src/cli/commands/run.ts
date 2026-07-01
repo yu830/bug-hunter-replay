@@ -28,7 +28,10 @@ interface RunCommandOptions {
   trace?: boolean;
 }
 
-export async function runBugHunter(startUrl: string, options: RunCommandOptions): Promise<BugHunterReport> {
+export async function runBugHunter(
+  startUrl: string,
+  options: RunCommandOptions
+): Promise<BugHunterReport> {
   const startedAt = new Date();
   const config = buildRunConfig(options);
   const targetHostname = new URL(startUrl).hostname;
@@ -61,7 +64,9 @@ export async function runBugHunter(startUrl: string, options: RunCommandOptions)
       }
 
       await page.goto(startUrl, { waitUntil: 'load', timeout: config.timeout });
-      await page.waitForLoadState('networkidle', { timeout: config.timeout }).catch(() => undefined);
+      await page
+        .waitForLoadState('networkidle', { timeout: config.timeout })
+        .catch(() => undefined);
       await page.waitForTimeout(100);
       const initialScreenshot = await captureInitialScreenshot(page, runDirectory.runPath);
       screenshots.push(initialScreenshot);
@@ -94,9 +99,16 @@ export async function runBugHunter(startUrl: string, options: RunCommandOptions)
     events.push(createNavigationErrorEvent(errorMessage(error), startUrl));
   }
 
-  const issues = analyzeIssues({ events, networkEvents, actions, slowThreshold: config.slowThreshold, blankPageResults });
+  const issues = analyzeIssues({
+    events,
+    networkEvents,
+    actions,
+    slowThreshold: config.slowThreshold,
+    blankPageResults
+  });
   const endedAt = new Date();
   const report: BugHunterReport = {
+    mode: 'scan',
     runId: runDirectory.runId,
     startUrl,
     startedAt: startedAt.toISOString(),
