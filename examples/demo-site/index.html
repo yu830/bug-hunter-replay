@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bug Hunter Replay Demo Site</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="eyebrow">Authorized local demo</p>
+      <h1>Bug Hunter Replay Demo Site</h1>
+      <p>
+        A small static target for validating CLI startup, README commands, and
+        later Playwright exploration work without touching external sites.
+      </p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Safe interaction targets</h2>
+        <button type="button" id="status-button">Show status</button>
+        <p id="status-output" role="status" aria-live="polite">Waiting for action.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Non-destructive form</h2>
+        <form id="demo-form">
+          <label>
+            Demo note
+            <input name="note" type="text" autocomplete="off" placeholder="Type a safe note" />
+          </label>
+          <button type="submit">Preview note</button>
+        </form>
+        <p id="form-output" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

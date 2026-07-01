@@ -1,0 +1,30 @@
+{
+  "name": "bug-hunter-replay",
+  "version": "0.1.0",
+  "description": "Local-first CLI scaffold for authorized AI app validation and regression evidence.",
+  "type": "module",
+  "bin": {
+    "bug-hunter-replay": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "cli": "tsx src/cli.ts",
+    "demo": "node examples/demo-site/server.mjs",
+    "test": "vitest run",
+    "check": "npm run build && npm run test"
+  },
+  "keywords": [
+    "playwright",
+    "cli",
+    "regression-testing",
+    "ai-apps",
+    "local-first"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^4.1.9"
+  }
+}
