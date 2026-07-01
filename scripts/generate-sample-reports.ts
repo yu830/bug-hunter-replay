@@ -4,12 +4,13 @@ import { fileURLToPath } from 'node:url';
 import type { Server } from 'node:http';
 
 import { runBugHunter } from '../src/cli/commands/run.js';
+import { diffReports, writeDiffArtifacts } from '../src/commands/diff.js';
 import { writeHtmlReport } from '../src/report/html_report.js';
 import { writeJsonReport } from '../src/report/json_report.js';
 import { writeMarkdownReport } from '../src/report/markdown_report.js';
 import { writeReproSpec } from '../src/report/repro_spec.js';
 import { startDemoSiteServer } from '../tests/fixtures/demo-site/server.js';
-import type { BugHunterReport } from '../src/types/report.js';
+import type { BugHunterReport, CapturedIssue } from '../src/types/report.js';
 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const examplesRoot = join(repoRoot, 'examples', 'reports');
@@ -39,6 +40,12 @@ async function main(): Promise<void> {
     });
     const runPath = dirname(report.artifacts.reportJsonPath);
     const sampleReport = normalizeSampleReport(report);
+    const baselineReport = createDiffBaselineReport(sampleReport);
+    const diffReport = diffReports(baselineReport, sampleReport, {
+      baselinePath: 'examples/reports/diff-baseline-report.json',
+      currentPath: 'examples/reports/sample-report.json',
+      generatedAt: '2026-07-01T00:00:00.000Z'
+    });
 
     await rm(join(examplesRoot, 'screenshots'), { recursive: true, force: true });
     await cp(join(runPath, 'screenshots'), join(examplesRoot, 'screenshots'), { recursive: true });
@@ -46,12 +53,17 @@ async function main(): Promise<void> {
     await writeMarkdownReport(sampleReport, join(examplesRoot, 'sample-report.md'));
     await writeHtmlReport(sampleReport, join(examplesRoot, 'sample-report.html'));
     await writeReproSpec(sampleReport, join(examplesRoot, 'repro.spec.ts'));
+    await writeJsonReport(baselineReport, join(examplesRoot, 'diff-baseline-report.json'));
+    await writeDiffArtifacts(diffReport, examplesRoot);
 
     console.log(`Sample reports generated from ${startUrl}`);
     console.log(relative(repoRoot, join(examplesRoot, 'sample-report.json')));
     console.log(relative(repoRoot, join(examplesRoot, 'sample-report.md')));
     console.log(relative(repoRoot, join(examplesRoot, 'sample-report.html')));
     console.log(relative(repoRoot, join(examplesRoot, 'repro.spec.ts')));
+    console.log(relative(repoRoot, join(examplesRoot, 'diff-baseline-report.json')));
+    console.log(relative(repoRoot, join(examplesRoot, 'diff-report.json')));
+    console.log(relative(repoRoot, join(examplesRoot, 'diff-report.md')));
   } finally {
     await closeServer(server);
     await rm(generatedRoot, { recursive: true, force: true });
@@ -71,6 +83,48 @@ function normalizeSampleReport(report: BugHunterReport): BugHunterReport {
       reportMarkdownPath: 'examples/reports/sample-report.md',
       reportHtmlPath: 'examples/reports/sample-report.html',
       reproSpecPath: 'examples/reports/repro.spec.ts'
+    }
+  };
+}
+
+function createDiffBaselineReport(report: BugHunterReport): BugHunterReport {
+  const persistentIssues = report.issues.slice(0, 5).map((issue, index) => ({
+    ...issue,
+    id: `baseline-${index + 1}`,
+    timestamp: report.startedAt
+  }));
+  const resolvedIssue: CapturedIssue = {
+    id: 'baseline-resolved-1',
+    dedupeKey: 'console_error:http://127.0.0.1:4176/legacy:legacy widget failed before fix',
+    type: 'console_error',
+    severity: 'error',
+    title: 'Console error',
+    message: 'Legacy widget failed before fix',
+    url: 'http://127.0.0.1:4176/legacy',
+    actionPath: ['Legacy route smoke'],
+    timestamp: report.startedAt
+  };
+  const issues = [...persistentIssues, resolvedIssue];
+
+  return {
+    ...report,
+    runId: '2026-07-01_000000_phase5-baseline',
+    endedAt: report.startedAt,
+    visitedPages: report.visitedPages.slice(0, Math.max(1, Math.min(3, report.visitedPages.length))),
+    actions: report.actions.slice(0, Math.max(1, Math.min(5, report.actions.length))),
+    issues,
+    summary: {
+      ...report.summary,
+      actionsDiscovered: Math.max(1, Math.min(5, report.actions.length)),
+      actionsExecuted: Math.max(1, Math.min(5, report.summary.actionsExecuted)),
+      issuesFound: issues.length
+    },
+    artifacts: {
+      ...report.artifacts,
+      reportJsonPath: 'examples/reports/diff-baseline-report.json',
+      reportMarkdownPath: 'examples/reports/diff-baseline-report.md',
+      reportHtmlPath: 'examples/reports/diff-baseline-report.html',
+      reproSpecPath: 'examples/reports/diff-baseline-repro.spec.ts'
     }
   };
 }

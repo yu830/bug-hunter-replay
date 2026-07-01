@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 
 import { Command, InvalidArgumentError } from 'commander';
 
+import { renderDiffConsoleSummary, runDiff } from '../commands/diff.js';
 import { runSmoke } from '../commands/smoke.js';
 import { runBugHunter } from './commands/run.js';
 
@@ -64,6 +65,27 @@ Safety:
   Only scan websites, demos, and local apps you own or are explicitly authorized to test.
   The default run is same-origin and skips destructive-looking actions.`
   );
+
+  program
+    .command('diff')
+    .argument('<baseline-report-json>', 'baseline report.json file')
+    .argument('<current-report-json>', 'current report.json file')
+    .description('compare two existing Bug Hunter Replay JSON reports')
+    .option('--output <path>', 'directory for diff-report.json and diff-report.md')
+    .addHelpText(
+      'after',
+      `
+
+Notes:
+  Diff mode reads existing local report.json files only. It does not scan, crawl, open browsers, or make network requests.`
+    )
+    .action(async (baselineReportJson: string, currentReportJson: string, options: { output?: string }) => {
+      const diff = await runDiff(baselineReportJson, currentReportJson, options);
+      console.log(renderDiffConsoleSummary(diff));
+      if (options.output) {
+        console.log(`Diff artifacts written to ${options.output}`);
+      }
+    });
 
   program
     .command('smoke')

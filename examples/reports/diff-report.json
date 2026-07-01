@@ -1,0 +1,527 @@
+{
+  "generatedAt": "2026-07-01T00:00:00.000Z",
+  "baseline": {
+    "path": "examples/reports/diff-baseline-report.json",
+    "runId": "2026-07-01_000000_phase5-baseline",
+    "startUrl": "http://127.0.0.1:4176/",
+    "startedAt": "2026-07-01T10:09:39.482Z",
+    "endedAt": "2026-07-01T10:09:39.482Z",
+    "issuesFound": 6,
+    "visitedPages": 3,
+    "actionsExecuted": 5
+  },
+  "current": {
+    "path": "examples/reports/sample-report.json",
+    "runId": "2026-07-01_100939_127-0-0-1",
+    "startUrl": "http://127.0.0.1:4176/",
+    "startedAt": "2026-07-01T10:09:39.482Z",
+    "endedAt": "2026-07-01T10:09:54.635Z",
+    "issuesFound": 10,
+    "visitedPages": 8,
+    "actionsExecuted": 16
+  },
+  "summary": {
+    "baselineIssues": 6,
+    "currentIssues": 10,
+    "issueDelta": 4,
+    "newIssues": 5,
+    "resolvedIssues": 1,
+    "persistentIssues": 5,
+    "visitedPageDelta": 5,
+    "actionsExecutedDelta": 11,
+    "smokeRouteChanges": 0,
+    "warnings": []
+  },
+  "newIssues": [
+    {
+      "key": "console_error:http://127.0.0.1:4176/:demo plan selected",
+      "type": "console_error",
+      "severity": "warning",
+      "title": "Console error",
+      "message": "demo plan selected",
+      "url": "http://127.0.0.1:4176/",
+      "count": 1,
+      "examples": [
+        {
+          "id": "issue-6",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/:demo plan selected",
+          "type": "console_error",
+          "severity": "warning",
+          "title": "Console error",
+          "message": "demo plan selected",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-16",
+          "actionPath": [
+            "Plan"
+          ],
+          "screenshot": "screenshots/step-014-after.png",
+          "timestamp": "2026-07-01T10:09:51.908Z",
+          "metadata": {
+            "stepId": "action-16",
+            "actionPath": [
+              "Plan"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "request_failed:http://127.0.0.1:4176/network-fail:net::err_empty_response",
+      "type": "request_failed",
+      "severity": "error",
+      "title": "Request failed",
+      "message": "net::ERR_EMPTY_RESPONSE",
+      "url": "http://127.0.0.1:4176/network-fail",
+      "count": 1,
+      "examples": [
+        {
+          "id": "issue-7",
+          "dedupeKey": "request_failed:http://127.0.0.1:4176/network-fail:net::err_empty_response",
+          "type": "request_failed",
+          "severity": "error",
+          "title": "Request failed",
+          "message": "net::ERR_EMPTY_RESPONSE",
+          "url": "http://127.0.0.1:4176/network-fail",
+          "stepId": "action-12",
+          "actionPath": [
+            "Trigger network error"
+          ],
+          "screenshot": "screenshots/step-010-after.png",
+          "timestamp": "2026-07-01T10:09:48.627Z",
+          "metadata": {
+            "method": "GET",
+            "resourceType": "fetch",
+            "durationMs": 12,
+            "stepId": "action-12",
+            "actionPath": [
+              "Trigger network error"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "http_5xx:http://127.0.0.1:4176/server-error:http_status:500",
+      "type": "http_5xx",
+      "severity": "error",
+      "title": "HTTP 500",
+      "message": "Internal Server Error",
+      "url": "http://127.0.0.1:4176/server-error",
+      "count": 1,
+      "examples": [
+        {
+          "id": "issue-8",
+          "dedupeKey": "http_5xx:http://127.0.0.1:4176/server-error:internal server error",
+          "type": "http_5xx",
+          "severity": "error",
+          "title": "HTTP 500",
+          "message": "Internal Server Error",
+          "url": "http://127.0.0.1:4176/server-error",
+          "stepId": "action-13",
+          "actionPath": [
+            "Trigger server error"
+          ],
+          "screenshot": "screenshots/step-011-after.png",
+          "timestamp": "2026-07-01T10:09:49.477Z",
+          "metadata": {
+            "method": "GET",
+            "resourceType": "fetch",
+            "status": 500,
+            "statusText": "Internal Server Error",
+            "durationMs": 13,
+            "stepId": "action-13",
+            "actionPath": [
+              "Trigger server error"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "slow_request:http://127.0.0.1:4176/slow-api:slow_request:get:fetch",
+      "type": "slow_request",
+      "severity": "warning",
+      "title": "Slow request",
+      "message": "Slow request: 156ms",
+      "url": "http://127.0.0.1:4176/slow-api",
+      "count": 1,
+      "examples": [
+        {
+          "id": "issue-9",
+          "dedupeKey": "slow_request:http://127.0.0.1:4176/slow-api:slow request: 156ms",
+          "type": "slow_request",
+          "severity": "warning",
+          "title": "Slow request",
+          "message": "Slow request: 156ms",
+          "url": "http://127.0.0.1:4176/slow-api",
+          "stepId": "action-14",
+          "actionPath": [
+            "Trigger slow API"
+          ],
+          "screenshot": "screenshots/step-012-after.png",
+          "timestamp": "2026-07-01T10:09:50.452Z",
+          "metadata": {
+            "durationMs": 156,
+            "thresholdMs": 100,
+            "method": "GET",
+            "resourceType": "fetch"
+          }
+        }
+      ]
+    },
+    {
+      "key": "blank_page:http://127.0.0.1:4176/:blank_page",
+      "type": "blank_page",
+      "severity": "error",
+      "title": "Blank page",
+      "message": "Blank page detected",
+      "url": "http://127.0.0.1:4176/",
+      "count": 1,
+      "examples": [
+        {
+          "id": "issue-10",
+          "dedupeKey": "blank_page:http://127.0.0.1:4176/:blank page detected",
+          "type": "blank_page",
+          "severity": "error",
+          "title": "Blank page",
+          "message": "Blank page detected",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-19",
+          "actionPath": [
+            "Trigger blank page"
+          ],
+          "screenshot": "screenshots/step-016-after.png",
+          "timestamp": "2026-07-01T10:09:54.096Z",
+          "metadata": {
+            "textLength": 0,
+            "visibleElementCount": 0
+          }
+        }
+      ]
+    }
+  ],
+  "resolvedIssues": [
+    {
+      "key": "console_error:http://127.0.0.1:4176/legacy:legacy widget failed before fix",
+      "type": "console_error",
+      "severity": "error",
+      "title": "Console error",
+      "message": "Legacy widget failed before fix",
+      "url": "http://127.0.0.1:4176/legacy",
+      "count": 1,
+      "examples": [
+        {
+          "id": "baseline-resolved-1",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/legacy:legacy widget failed before fix",
+          "type": "console_error",
+          "severity": "error",
+          "title": "Console error",
+          "message": "Legacy widget failed before fix",
+          "url": "http://127.0.0.1:4176/legacy",
+          "actionPath": [
+            "Legacy route smoke"
+          ],
+          "timestamp": "2026-07-01T10:09:39.482Z"
+        }
+      ]
+    }
+  ],
+  "persistentIssues": [
+    {
+      "key": "console_error:http://127.0.0.1:4176/:demo console error",
+      "type": "console_error",
+      "severityBefore": "warning",
+      "severityAfter": "warning",
+      "title": "Console error",
+      "messageBefore": "demo console error",
+      "messageAfter": "demo console error",
+      "url": "http://127.0.0.1:4176/",
+      "baselineCount": 1,
+      "currentCount": 1,
+      "countDelta": 0,
+      "baselineExamples": [
+        {
+          "id": "baseline-1",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/:demo console error",
+          "type": "console_error",
+          "severity": "warning",
+          "title": "Console error",
+          "message": "demo console error",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-10",
+          "actionPath": [
+            "Trigger console error"
+          ],
+          "screenshot": "screenshots/step-008-after.png",
+          "timestamp": "2026-07-01T10:09:39.482Z",
+          "metadata": {
+            "stepId": "action-10",
+            "actionPath": [
+              "Trigger console error"
+            ]
+          }
+        }
+      ],
+      "currentExamples": [
+        {
+          "id": "issue-1",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/:demo console error",
+          "type": "console_error",
+          "severity": "warning",
+          "title": "Console error",
+          "message": "demo console error",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-10",
+          "actionPath": [
+            "Trigger console error"
+          ],
+          "screenshot": "screenshots/step-008-after.png",
+          "timestamp": "2026-07-01T10:09:46.901Z",
+          "metadata": {
+            "stepId": "action-10",
+            "actionPath": [
+              "Trigger console error"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "page_error:http://127.0.0.1:4176/:demo page error",
+      "type": "page_error",
+      "severityBefore": "critical",
+      "severityAfter": "critical",
+      "title": "Page error",
+      "messageBefore": "demo page error",
+      "messageAfter": "demo page error",
+      "url": "http://127.0.0.1:4176/",
+      "baselineCount": 1,
+      "currentCount": 1,
+      "countDelta": 0,
+      "baselineExamples": [
+        {
+          "id": "baseline-2",
+          "dedupeKey": "page_error:http://127.0.0.1:4176/:demo page error",
+          "type": "page_error",
+          "severity": "critical",
+          "title": "Page error",
+          "message": "demo page error",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-11",
+          "actionPath": [
+            "Trigger page error"
+          ],
+          "screenshot": "screenshots/step-009-after.png",
+          "timestamp": "2026-07-01T10:09:39.482Z",
+          "metadata": {
+            "stepId": "action-11",
+            "actionPath": [
+              "Trigger page error"
+            ]
+          }
+        }
+      ],
+      "currentExamples": [
+        {
+          "id": "issue-2",
+          "dedupeKey": "page_error:http://127.0.0.1:4176/:demo page error",
+          "type": "page_error",
+          "severity": "critical",
+          "title": "Page error",
+          "message": "demo page error",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-11",
+          "actionPath": [
+            "Trigger page error"
+          ],
+          "screenshot": "screenshots/step-009-after.png",
+          "timestamp": "2026-07-01T10:09:47.777Z",
+          "metadata": {
+            "stepId": "action-11",
+            "actionPath": [
+              "Trigger page error"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "console_error:http://127.0.0.1:4176/:failed to load resource: net::err_empty_response",
+      "type": "console_error",
+      "severityBefore": "warning",
+      "severityAfter": "warning",
+      "title": "Console error",
+      "messageBefore": "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+      "messageAfter": "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+      "url": "http://127.0.0.1:4176/",
+      "baselineCount": 1,
+      "currentCount": 1,
+      "countDelta": 0,
+      "baselineExamples": [
+        {
+          "id": "baseline-3",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/:failed to load resource: net::err_empty_response",
+          "type": "console_error",
+          "severity": "warning",
+          "title": "Console error",
+          "message": "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-12",
+          "actionPath": [
+            "Trigger network error"
+          ],
+          "screenshot": "screenshots/step-010-after.png",
+          "timestamp": "2026-07-01T10:09:39.482Z",
+          "metadata": {
+            "stepId": "action-12",
+            "actionPath": [
+              "Trigger network error"
+            ]
+          }
+        }
+      ],
+      "currentExamples": [
+        {
+          "id": "issue-3",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/:failed to load resource: net::err_empty_response",
+          "type": "console_error",
+          "severity": "warning",
+          "title": "Console error",
+          "message": "Failed to load resource: net::ERR_EMPTY_RESPONSE",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-12",
+          "actionPath": [
+            "Trigger network error"
+          ],
+          "screenshot": "screenshots/step-010-after.png",
+          "timestamp": "2026-07-01T10:09:48.627Z",
+          "metadata": {
+            "stepId": "action-12",
+            "actionPath": [
+              "Trigger network error"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "console_error:http://127.0.0.1:4176/:failed to load resource: the server responded with a status of 500 (internal server error)",
+      "type": "console_error",
+      "severityBefore": "warning",
+      "severityAfter": "warning",
+      "title": "Console error",
+      "messageBefore": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "messageAfter": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+      "url": "http://127.0.0.1:4176/",
+      "baselineCount": 1,
+      "currentCount": 1,
+      "countDelta": 0,
+      "baselineExamples": [
+        {
+          "id": "baseline-4",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/:failed to load resource: the server responded with a status of 500 (internal server error)",
+          "type": "console_error",
+          "severity": "warning",
+          "title": "Console error",
+          "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-13",
+          "actionPath": [
+            "Trigger server error"
+          ],
+          "screenshot": "screenshots/step-011-after.png",
+          "timestamp": "2026-07-01T10:09:39.482Z",
+          "metadata": {
+            "stepId": "action-13",
+            "actionPath": [
+              "Trigger server error"
+            ]
+          }
+        }
+      ],
+      "currentExamples": [
+        {
+          "id": "issue-4",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/:failed to load resource: the server responded with a status of 500 (internal server error)",
+          "type": "console_error",
+          "severity": "warning",
+          "title": "Console error",
+          "message": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-13",
+          "actionPath": [
+            "Trigger server error"
+          ],
+          "screenshot": "screenshots/step-011-after.png",
+          "timestamp": "2026-07-01T10:09:49.477Z",
+          "metadata": {
+            "stepId": "action-13",
+            "actionPath": [
+              "Trigger server error"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "console_error:http://127.0.0.1:4176/:demo email filled",
+      "type": "console_error",
+      "severityBefore": "warning",
+      "severityAfter": "warning",
+      "title": "Console error",
+      "messageBefore": "demo email filled",
+      "messageAfter": "demo email filled",
+      "url": "http://127.0.0.1:4176/",
+      "baselineCount": 1,
+      "currentCount": 1,
+      "countDelta": 0,
+      "baselineExamples": [
+        {
+          "id": "baseline-5",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/:demo email filled",
+          "type": "console_error",
+          "severity": "warning",
+          "title": "Console error",
+          "message": "demo email filled",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-15",
+          "actionPath": [
+            "Email"
+          ],
+          "screenshot": "screenshots/step-013-after.png",
+          "timestamp": "2026-07-01T10:09:39.482Z",
+          "metadata": {
+            "stepId": "action-15",
+            "actionPath": [
+              "Email"
+            ]
+          }
+        }
+      ],
+      "currentExamples": [
+        {
+          "id": "issue-5",
+          "dedupeKey": "console_error:http://127.0.0.1:4176/:demo email filled",
+          "type": "console_error",
+          "severity": "warning",
+          "title": "Console error",
+          "message": "demo email filled",
+          "url": "http://127.0.0.1:4176/",
+          "stepId": "action-15",
+          "actionPath": [
+            "Email"
+          ],
+          "screenshot": "screenshots/step-013-after.png",
+          "timestamp": "2026-07-01T10:09:51.088Z",
+          "metadata": {
+            "stepId": "action-15",
+            "actionPath": [
+              "Email"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "smokeRouteChanges": []
+}

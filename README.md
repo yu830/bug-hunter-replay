@@ -1,6 +1,12 @@
 # Bug Hunter Replay
 
+![Node.js >=20](https://img.shields.io/badge/node-%3E%3D20-339933)
+![pnpm 10.24.0](https://img.shields.io/badge/pnpm-10.24.0-F69220)
+![Local-first CLI](https://img.shields.io/badge/runtime-local--first-2f6f4f)
+
 Bug Hunter Replay is a local-first Playwright CLI that performs bounded web page exploration, captures browser/runtime/network signals, and writes shareable bug evidence reports.
+
+In 30 seconds: it opens an authorized local or owned web app, explores bounded same-origin actions, captures evidence for browser/runtime/network problems, writes offline reports and screenshots, generates editable Playwright repro specs, and compares two saved runs with diff mode. It is not a hosted scanner or an attack tool.
 
 ## Features
 
@@ -14,6 +20,7 @@ Bug Hunter Replay is a local-first Playwright CLI that performs bounded web page
 - Generates local `report.json`, `report.md`, and `report.html` evidence reports.
 - Generates editable `repro.spec.ts` files for supported captured signals.
 - Provides smoke mode for quick same-origin route checks without clicking page actions.
+- Compares two saved `report.json` files with offline diff mode.
 - Includes a built-in demo site for deterministic local showcase runs.
 
 ## Tech Stack
@@ -68,6 +75,14 @@ corepack pnpm dev -- smoke http://127.0.0.1:4173/ --routes /,/console-error,/pag
 
 Smoke mode opens the requested routes, captures browser/page/network signals, and writes the same `report.json`, `report.md`, `report.html`, and `repro.spec.ts` artifacts. It does not execute discovered page actions.
 
+Compare two existing reports without opening a browser:
+
+```bash
+corepack pnpm dev -- diff examples/reports/diff-baseline-report.json examples/reports/sample-report.json --output reports/diff-check
+```
+
+Diff mode reads local JSON reports only and prints new, resolved, and persistent issue counts. With `--output`, it writes `diff-report.json` and `diff-report.md`.
+
 Generate committed sample reports from a real local demo run:
 
 ```bash
@@ -81,12 +96,49 @@ examples/reports/sample-report.json
 examples/reports/sample-report.md
 examples/reports/sample-report.html
 examples/reports/repro.spec.ts
+examples/reports/diff-baseline-report.json
+examples/reports/diff-report.json
+examples/reports/diff-report.md
 examples/reports/screenshots/
 ```
 
 ## Report Preview
 
 ![Bug Hunter Replay report overview](docs/images/report-overview.png)
+
+## Portfolio Evidence
+
+Verified local evidence lives in this repository:
+
+- [Sample HTML report](examples/reports/sample-report.html)
+- [Sample Markdown report](examples/reports/sample-report.md)
+- [Sample JSON report](examples/reports/sample-report.json)
+- [Generated Playwright repro spec](examples/reports/repro.spec.ts)
+- [Diff baseline JSON](examples/reports/diff-baseline-report.json)
+- [Sample diff JSON](examples/reports/diff-report.json)
+- [Sample diff Markdown](examples/reports/diff-report.md)
+- [Architecture notes](docs/architecture.md)
+- [Report format notes](docs/report-format.md)
+
+These are local-first examples committed in the repository. This project does not currently claim an npm release, hosted public demo, GitHub Pages, Vercel, Cloudflare deployment, or a verified passing remote CI badge.
+
+## Quick Verification Flow
+
+```bash
+corepack pnpm install --frozen-lockfile
+corepack pnpm build
+corepack pnpm test
+corepack pnpm dev -- --help
+corepack pnpm dev -- diff examples/reports/diff-baseline-report.json examples/reports/sample-report.json --output reports/diff-check
+```
+
+For browser-backed verification, start the demo site and run `run` or `smoke` from another terminal:
+
+```bash
+corepack pnpm demo-site -- --port 4173
+corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100 --no-trace
+corepack pnpm dev -- smoke http://127.0.0.1:4173/ --routes /,/console-error,/page-error --slow-threshold 100 --no-trace
+```
 
 ## Demo Site
 
@@ -163,6 +215,21 @@ corepack pnpm dev -- smoke http://127.0.0.1:4173/ --routes /,/console-error,/pag
 
 Route input accepts `/` paths, full same-origin URLs, repeated routes, and empty entries. Repeated and empty routes are normalized. Cross-origin routes are skipped by default and recorded in the smoke summary.
 
+## Run Diff
+
+Diff mode compares two saved Bug Hunter Replay JSON reports:
+
+```bash
+corepack pnpm dev -- diff reports/baseline/report.json reports/current/report.json --output reports/diff-check
+```
+
+It does not make network requests or re-scan the target. Issue matching uses a stable key derived from issue type, canonical URL, and a normalized signal signature so timing changes such as slow-request duration do not turn the same endpoint into false new/resolved issues. The command reports:
+
+- new issues in the current report;
+- resolved issues that existed only in the baseline;
+- persistent issues that appear in both reports;
+- summary deltas for issues, visited pages, executed actions, and smoke route status changes when both reports include smoke data.
+
 ## Safety Boundary
 
 Use Bug Hunter Replay only on websites you own or have explicit permission to test.
@@ -188,6 +255,7 @@ See [docs/safety-boundary.md](docs/safety-boundary.md) for the detailed safety b
 flowchart TD
   CLI[CLI: bug-hunter run] --> Config[Run config]
   Smoke[CLI: bug-hunter smoke] --> Config
+  Diff[CLI: bug-hunter diff] --> Saved[Saved report.json files]
   Config --> Browser[Playwright browser context]
   Browser --> Trace[Optional trace.zip]
   Browser --> Explorer[Queue-based bounded BFS explorer]
@@ -202,8 +270,11 @@ flowchart TD
   Analyzer --> Reports[JSON, Markdown, HTML, repro.spec.ts]
   Screenshots --> Reports
   Trace --> Reports
+  Saved --> DiffReports[diff-report.json and diff-report.md]
   Demo[Built-in demo site] --> CLI
 ```
+
+See [docs/architecture.md](docs/architecture.md) for the full module map and data flow.
 
 ## Development Checks
 

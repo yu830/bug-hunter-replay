@@ -1,9 +1,9 @@
 # Bug Hunter Replay Report
 
-Run ID: 2026-07-01_093028_127-0-0-1
+Run ID: 2026-07-01_100939_127-0-0-1
 Start URL: http://127.0.0.1:4176/
-Started: 2026-07-01T09:30:28.539Z
-Ended: 2026-07-01T09:30:43.507Z
+Started: 2026-07-01T10:09:39.482Z
+Ended: 2026-07-01T10:09:54.635Z
 
 ## Summary
 
@@ -33,7 +33,7 @@ Ended: 2026-07-01T09:30:43.507Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: demo console error
-- Timestamp: 2026-07-01T09:30:35.792Z
+- Timestamp: 2026-07-01T10:09:46.901Z
 - Step: action-10
 - Action path: Trigger console error
 
@@ -45,7 +45,7 @@ Ended: 2026-07-01T09:30:43.507Z
 - Severity: critical
 - URL: http://127.0.0.1:4176/
 - Message: demo page error
-- Timestamp: 2026-07-01T09:30:36.638Z
+- Timestamp: 2026-07-01T10:09:47.777Z
 - Step: action-11
 - Action path: Trigger page error
 
@@ -57,7 +57,7 @@ Ended: 2026-07-01T09:30:43.507Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: Failed to load resource: net::ERR_EMPTY_RESPONSE
-- Timestamp: 2026-07-01T09:30:37.472Z
+- Timestamp: 2026-07-01T10:09:48.627Z
 - Step: action-12
 - Action path: Trigger network error
 
@@ -69,7 +69,7 @@ Ended: 2026-07-01T09:30:43.507Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
-- Timestamp: 2026-07-01T09:30:38.304Z
+- Timestamp: 2026-07-01T10:09:49.477Z
 - Step: action-13
 - Action path: Trigger server error
 
@@ -81,7 +81,7 @@ Ended: 2026-07-01T09:30:43.507Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: demo email filled
-- Timestamp: 2026-07-01T09:30:39.949Z
+- Timestamp: 2026-07-01T10:09:51.088Z
 - Step: action-15
 - Action path: Email
 
@@ -93,7 +93,7 @@ Ended: 2026-07-01T09:30:43.507Z
 - Severity: warning
 - URL: http://127.0.0.1:4176/
 - Message: demo plan selected
-- Timestamp: 2026-07-01T09:30:40.780Z
+- Timestamp: 2026-07-01T10:09:51.908Z
 - Step: action-16
 - Action path: Plan
 
@@ -105,7 +105,7 @@ Ended: 2026-07-01T09:30:43.507Z
 - Severity: error
 - URL: http://127.0.0.1:4176/network-fail
 - Message: net::ERR_EMPTY_RESPONSE
-- Timestamp: 2026-07-01T09:30:37.472Z
+- Timestamp: 2026-07-01T10:09:48.627Z
 - Step: action-12
 - Action path: Trigger network error
 
@@ -117,7 +117,7 @@ Ended: 2026-07-01T09:30:43.507Z
 - Severity: error
 - URL: http://127.0.0.1:4176/server-error
 - Message: Internal Server Error
-- Timestamp: 2026-07-01T09:30:38.304Z
+- Timestamp: 2026-07-01T10:09:49.477Z
 - Step: action-13
 - Action path: Trigger server error
 
@@ -128,8 +128,8 @@ Ended: 2026-07-01T09:30:43.507Z
 - Type: slow_request
 - Severity: warning
 - URL: http://127.0.0.1:4176/slow-api
-- Message: Slow request: 152ms
-- Timestamp: 2026-07-01T09:30:39.277Z
+- Message: Slow request: 156ms
+- Timestamp: 2026-07-01T10:09:50.452Z
 - Step: action-14
 - Action path: Trigger slow API
 
@@ -141,7 +141,7 @@ Ended: 2026-07-01T09:30:43.507Z
 - Severity: error
 - URL: http://127.0.0.1:4176/
 - Message: Blank page detected
-- Timestamp: 2026-07-01T09:30:42.955Z
+- Timestamp: 2026-07-01T10:09:54.096Z
 - Step: action-19
 - Action path: Trigger blank page
 
@@ -178,8 +178,8 @@ Ended: 2026-07-01T09:30:43.507Z
 | URL | Method | Type | Status | Duration (ms) |
 | --- | --- | --- | --- | --- |
 | http://127.0.0.1:4176/network-fail | GET | fetch | net::ERR_EMPTY_RESPONSE | 12 |
-| http://127.0.0.1:4176/server-error | GET | fetch | 500 | 12 |
-| http://127.0.0.1:4176/slow-api | GET | fetch | 200 | 152 |
+| http://127.0.0.1:4176/server-error | GET | fetch | 500 | 13 |
+| http://127.0.0.1:4176/slow-api | GET | fetch | 200 | 156 |
 
 ## Screenshots
 

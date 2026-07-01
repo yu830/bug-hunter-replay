@@ -76,7 +76,8 @@ The bounded crawl helpers are implemented in:
 
 The CLI prints a safety notice before a scan, run, or smoke check starts.
 Operators are expected to stop if they do not own or have explicit authorization
-for the target.
+for the target. Diff mode reads existing local report files only and does not
+open a browser, crawl, execute actions, or make network requests.
 
 ## Repro And Smoke Boundaries
 
@@ -97,9 +98,14 @@ console messages, page text, form labels, screenshots, and page snapshots from
 the tested app. Redact sensitive details before sharing artifacts outside the
 authorized project.
 
+Diff reports may repeat issue messages, URLs, route names, and summary metadata
+from the compared JSON reports. Treat diff artifacts with the same privacy rules
+as run and smoke reports.
+
 ## Later-Phase Boundaries
 
 This document covers the current safety defaults. Evidence capture, report
 generation, repro specs, and smoke mode must not weaken these defaults. Diff
-mode, baseline comparison, and portfolio polish remain later-phase work unless
-explicitly scoped in a reviewed phase.
+mode is limited to offline report comparison. Automated baselining, CI gating,
+hosted portfolio pages, and deployment polish are outside this safety boundary
+unless explicitly scoped in a reviewed phase.
