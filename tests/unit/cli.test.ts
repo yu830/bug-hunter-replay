@@ -6,7 +6,7 @@ describe('bug-hunter CLI', () => {
   test('prints help with the run command', () => {
     const program = createCliProgram();
 
-    expect(program.helpInformation()).toContain('run [options] <url>');
+    expect(program.helpInformation()).toContain('run|scan [options] <url>');
   });
 
   test('exposes the package version', () => {

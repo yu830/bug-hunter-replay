@@ -1,6 +1,7 @@
 import type { Page } from 'playwright';
 
 import { evaluateActionSafety } from './safety.js';
+import { evaluateUrlForExploration } from '../crawler/url_filter.js';
 import type { ActionStep, ActionStepType } from '../types/action.js';
 
 const INTERACTIVE_SELECTOR = [
@@ -207,8 +208,16 @@ function applyPreExecutionSafetyGates(
     return skipped(action, 'Element is disabled');
   }
 
-  if (isCrossOriginLink(element, context)) {
-    return skipped(action, 'Cross-origin link skipped');
+  if (element.tagName.toLowerCase() === 'a') {
+    const decision = evaluateUrlForExploration(element.getAttribute('href') ?? undefined, {
+      startUrl: context?.startUrl ?? action.urlBefore,
+      currentUrl: action.urlBefore,
+      sameOriginOnly: context?.sameOriginOnly ?? true
+    });
+
+    if (!decision.allowed) {
+      return skipped(action, decision.reason ?? 'URL skipped');
+    }
   }
 
   return action;
@@ -216,16 +225,6 @@ function applyPreExecutionSafetyGates(
 
 function elementIsDisabled(element: DiscoverableElement): boolean {
   return Boolean(element.isDisabled) || element.getAttribute('disabled') !== null || element.getAttribute('aria-disabled') === 'true';
-}
-
-function isCrossOriginLink(element: DiscoverableElement, context?: ActionDiscoveryContext): boolean {
-  const href = element.getAttribute('href');
-
-  if (!context?.sameOriginOnly || element.tagName.toLowerCase() !== 'a' || !href) {
-    return false;
-  }
-
-  return new URL(href, context.startUrl).origin !== new URL(context.startUrl).origin;
 }
 
 function skipped(action: ActionStep, skipReason: string): ActionStep {

@@ -111,9 +111,46 @@ describe('action discovery helpers', () => {
       )
     ).toMatchObject({
       status: 'skipped',
-      skipReason: 'Cross-origin link skipped'
+      skipReason: 'Cross-origin URL skipped'
     });
   });
+
+  test('skips hash-only links because they create same-document crawl loops', () => {
+    expect(
+      buildElementAction(
+        element({ tagName: 'a', textContent: 'Same Section', attributes: { href: '#same-section' } }),
+        0,
+        'https://example.com/docs',
+        {
+          sameOriginOnly: true,
+          startUrl: 'https://example.com/docs'
+        }
+      )
+    ).toMatchObject({
+      status: 'skipped',
+      skipReason: 'Hash-only URL skipped'
+    });
+  });
+
+  test.each(['mailto:test@example.com', 'tel:+15555555555', 'javascript:alert(1)', 'data:text/plain,hello'])(
+    'skips non-HTTP(S) link %s',
+    (href) => {
+      expect(
+        buildElementAction(
+          element({ tagName: 'a', textContent: 'Unsafe scheme', attributes: { href } }),
+          0,
+          'https://example.com',
+          {
+            sameOriginOnly: false,
+            startUrl: 'https://example.com'
+          }
+        )
+      ).toMatchObject({
+        status: 'skipped',
+        skipReason: 'Non-HTTP(S) URL skipped'
+      });
+    }
+  );
 
   test('leaves cross-origin links pending when sameOriginOnly is disabled', () => {
     expect(

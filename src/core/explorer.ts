@@ -6,6 +6,8 @@ import type { RecorderActionContext } from './recorder.js';
 import { resolveLocator } from './locator.js';
 import { evaluateActionSafety } from './safety.js';
 import { captureActionScreenshot } from './screenshot.js';
+import { canExecuteAction, shouldExploreStateDepth, shouldQueueNextState } from '../crawler/bounded_bfs.js';
+import { evaluateUrlForExploration } from '../crawler/url_filter.js';
 import type { ActionStep } from '../types/action.js';
 
 const FILL_VALUE = 'bug-hunter-test';
@@ -46,7 +48,7 @@ export async function explorePage(page: Page, options: ExplorePageOptions): Prom
 
   while (queue.length > 0 && !stopForMaxActions) {
     const state = queue.shift();
-    if (!state || state.depth >= options.maxDepth) {
+    if (!state || !shouldExploreStateDepth(state.depth, options.maxDepth)) {
       continue;
     }
 
@@ -71,7 +73,7 @@ export async function explorePage(page: Page, options: ExplorePageOptions): Prom
         continue;
       }
 
-      if (actionsExecuted >= options.maxActions) {
+      if (!canExecuteAction(actionsExecuted, options.maxActions)) {
         actions.push(skipAction(action, 'Max actions limit reached'));
         stopForMaxActions = true;
         continue;
@@ -96,8 +98,8 @@ export async function explorePage(page: Page, options: ExplorePageOptions): Prom
       if (
         executedAction.status === 'passed' &&
         !blankPageResult.isBlank &&
-        executedAction.depth < options.maxDepth &&
-        isSameOriginUrl(executedAction.urlAfter, options.startUrl)
+        shouldQueueNextState(executedAction.depth, options.maxDepth) &&
+        isQueueableExploredUrl(executedAction.urlAfter, options.startUrl)
       ) {
         queue.push({
           depth: executedAction.depth,
@@ -232,12 +234,16 @@ function skipAction(action: ActionStep, skipReason: string): ActionStep {
   };
 }
 
-function isSameOriginUrl(url: string | undefined, startUrl: string): boolean {
+function isQueueableExploredUrl(url: string | undefined, startUrl: string): boolean {
   if (!url) {
     return false;
   }
 
-  return new URL(url, startUrl).origin === new URL(startUrl).origin;
+  return evaluateUrlForExploration(url, {
+    startUrl,
+    currentUrl: startUrl,
+    sameOriginOnly: true
+  }).allowed;
 }
 
 function isCrossOriginGoto(action: ActionStep, startUrl: string): boolean {

@@ -6,6 +6,8 @@ import { Command, InvalidArgumentError } from 'commander';
 import { runBugHunter } from './commands/run.js';
 
 const VERSION = '0.0.0';
+const SAFETY_NOTICE =
+  'Safety notice: use only on websites, demos, and local apps you own or are explicitly authorized to test. Same-origin and destructive-action guardrails are enabled by default.';
 
 export function normalizeCliArgv(argv: string[]): string[] {
   if (argv[2] === '--') {
@@ -33,8 +35,9 @@ export function createCliProgram(): Command {
     .description('Playwright-based Web bug auto-exploration CLI')
     .version(VERSION);
 
-  program
+  const runCommand = program
     .command('run')
+    .alias('scan')
     .argument('<url>', 'target URL to explore')
     .description('explore a URL and generate bug reports')
     .option('--max-depth <number>', 'maximum exploration depth', parsePositiveInteger, 2)
@@ -47,9 +50,19 @@ export function createCliProgram(): Command {
     .option('--trace', 'collect Playwright trace when available', true)
     .option('--no-trace', 'disable Playwright trace collection')
     .action(async (url: string, options: Record<string, string | boolean | undefined>) => {
+      console.warn(SAFETY_NOTICE);
       const report = await runBugHunter(url, options);
       console.log(`Report written to ${report.artifacts.reportJsonPath}`);
     });
+
+  runCommand.addHelpText(
+    'after',
+    `
+
+Safety:
+  Only scan websites, demos, and local apps you own or are explicitly authorized to test.
+  The default run is same-origin and skips destructive-looking actions.`
+  );
 
   return program;
 }

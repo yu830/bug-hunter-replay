@@ -44,6 +44,12 @@ Generate a v0.1.0 demo report from another terminal:
 corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100
 ```
 
+The `scan` command is an alias for `run` for authorized local validation:
+
+```bash
+corepack pnpm dev -- scan http://127.0.0.1:4173/ --max-depth 1 --max-actions 2 --slow-threshold 100 --no-trace
+```
+
 Disable Playwright trace collection when you only need lightweight reports:
 
 ```bash
@@ -113,10 +119,15 @@ This project is not a security scanner, vulnerability exploitation tool, attack 
 Default safety behavior:
 
 - Same-origin exploration is enabled by default.
+- External origins are skipped by default and are not executed by the integrated explorer.
+- `mailto:`, `tel:`, `javascript:`, `data:`, `blob:`, and other non-HTTP(S) URLs are skipped.
+- Hash-only links are skipped to avoid same-document crawl loops.
 - Dangerous English and Chinese keywords are skipped.
 - Destructive-looking `href`, form action, button text, `aria-label`, `name`, and `id` values are treated as risk signals.
 - `input[type=submit]`, `button[type=submit]`, default submit buttons inside forms, password inputs, and file inputs are skipped by default.
 - Unknown form submission is not performed.
+
+See [docs/safety-boundary.md](docs/safety-boundary.md) for the detailed safety boundary.
 
 ## Architecture
 

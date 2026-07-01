@@ -81,6 +81,8 @@ function homePage(): string {
     <h1>Bug Hunter Replay Demo</h1>
     <p>This local demo site triggers stable browser, network, action, and blank-page issues.</p>
     <nav>
+      <a href="#same-section">Same section</a>
+      <a href="https://example.org/offsite">External demo target</a>
       <a href="/console-error">Console error page</a>
       <a href="/page-error">Page error page</a>
       <a href="/network-error">Network error page</a>
@@ -89,6 +91,7 @@ function homePage(): string {
       <a href="/blank">Blank route</a>
       <a href="/form">Form page</a>
     </nav>
+    <section id="same-section"><p>Same-document section for hash-only URL filtering.</p></section>
     <section aria-label="Safe triggers">
       <button onclick="console.error('demo console error')">Trigger console error</button>
       <button onclick="setTimeout(() => { throw new Error('demo page error'); }, 0)">Trigger page error</button>
