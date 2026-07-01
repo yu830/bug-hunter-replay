@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 
 import { Command, InvalidArgumentError } from 'commander';
 
+import { runSmoke } from '../commands/smoke.js';
 import { runBugHunter } from './commands/run.js';
 
 const VERSION = '0.0.0';
@@ -63,6 +64,31 @@ Safety:
   Only scan websites, demos, and local apps you own or are explicitly authorized to test.
   The default run is same-origin and skips destructive-looking actions.`
   );
+
+  program
+    .command('smoke')
+    .argument('<url>', 'base URL to check')
+    .description('quickly check authorized same-origin routes and generate a report')
+    .option('--routes <routes>', 'comma-separated routes or URLs to check', '/')
+    .option('--timeout <number>', 'navigation timeout in milliseconds', parsePositiveInteger, 10000)
+    .option('--slow-threshold <number>', 'slow request threshold in milliseconds', parsePositiveInteger, 3000)
+    .option('--output <path>', 'reports output directory', './reports')
+    .option('--headful', 'run browser in headful mode', false)
+    .option('--same-origin-only', 'limit route checks to same-origin URLs', true)
+    .option('--trace', 'collect Playwright trace when available', false)
+    .option('--no-trace', 'disable Playwright trace collection')
+    .addHelpText(
+      'after',
+      `
+
+Safety:
+  Smoke mode only opens authorized routes. It does not click page actions, submit forms, bypass login, or cross origin by default.`
+    )
+    .action(async (url: string, options: Record<string, string | boolean | undefined>) => {
+      console.warn(SAFETY_NOTICE);
+      const report = await runSmoke(url, options);
+      console.log(`Smoke report written to ${report.artifacts.reportJsonPath}`);
+    });
 
   return program;
 }

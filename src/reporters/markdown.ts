@@ -20,6 +20,14 @@ export function renderMarkdownReport(report: BugHunterReport): string {
     `- Network events captured: ${report.summary.networkEventsCaptured}`,
     `- Visited pages: ${visitedPages(report).length}`,
     `- Screenshots: ${report.artifacts.screenshots.length}`,
+    ...(report.smoke
+      ? [
+          `- Smoke routes passed: ${report.smoke.passed}`,
+          `- Smoke routes failed: ${report.smoke.failed}`,
+          `- Smoke routes skipped: ${report.smoke.skipped}`
+        ]
+      : []),
+    ...(report.smoke ? ['', '## Smoke Routes', '', renderSmokeRoutes(report)] : []),
     '',
     '## Visited Pages',
     '',
@@ -47,7 +55,7 @@ export function renderMarkdownReport(report: BugHunterReport): string {
     '',
     '## Reproduction',
     '',
-    'Best-effort Playwright repro artifact from the existing generator. Phase 3 does not expand repro or smoke behavior.',
+    'Editable Playwright repro spec for supported captured signals. Unstable issue types are documented with `test.step` notes instead of false passing assertions.',
     '',
     '```bash',
     `npx playwright test ${displayPath(report.artifacts.reproSpecPath)}`,
@@ -58,6 +66,30 @@ export function renderMarkdownReport(report: BugHunterReport): string {
     ...Object.entries(report.config).map(([key, value]) => `- ${key}: ${String(value)}`),
     ''
   ].join('\n');
+}
+
+function renderSmokeRoutes(report: BugHunterReport): string {
+  if (!report.smoke || report.smoke.routes.length === 0) {
+    return 'No smoke routes recorded.';
+  }
+
+  return [
+    '| Route | URL | Status | HTTP | Issues |',
+    '| --- | --- | --- | --- | --- |',
+    ...report.smoke.routes.map((route) =>
+      [
+        route.route,
+        route.url,
+        route.skipReason ? `${route.status}: ${route.skipReason}` : route.status,
+        route.httpStatus?.toString() ?? route.errorMessage ?? '',
+        route.issueCount.toString()
+      ]
+        .map(escapeTableCell)
+        .join(' | ')
+    )
+  ]
+    .map((line) => (line.startsWith('|') ? line : `| ${line} |`))
+    .join('\n');
 }
 
 function renderVisitedPages(report: BugHunterReport): string {

@@ -3,10 +3,11 @@ import { describe, expect, test } from 'vitest';
 import { createCliProgram, normalizeCliArgv } from '../../src/cli/index.js';
 
 describe('bug-hunter CLI', () => {
-  test('prints help with the run command', () => {
+  test('prints help with the run and smoke commands', () => {
     const program = createCliProgram();
 
     expect(program.helpInformation()).toContain('run|scan [options] <url>');
+    expect(program.helpInformation()).toContain('smoke [options] <url>');
   });
 
   test('exposes the package version', () => {

@@ -12,7 +12,8 @@ Bug Hunter Replay is a local-first Playwright CLI that performs bounded web page
 - Saves screenshots for the initial page and action steps.
 - Optionally records a Playwright trace at `traces/trace.zip`; use `--no-trace` to disable it.
 - Generates local `report.json`, `report.md`, and `report.html` evidence reports.
-- Preserves the existing best-effort `repro.spec.ts` artifact for supported captured signals; smoke and diff workflows are later-phase work.
+- Generates editable `repro.spec.ts` files for supported captured signals.
+- Provides smoke mode for quick same-origin route checks without clicking page actions.
 - Includes a built-in demo site for deterministic local showcase runs.
 
 ## Tech Stack
@@ -59,6 +60,14 @@ corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 -
 
 The CLI prints the generated `report.json` path under `reports/<run-id>/`.
 
+Run smoke mode against key local routes:
+
+```bash
+corepack pnpm dev -- smoke http://127.0.0.1:4173/ --routes /,/console-error,/page-error --slow-threshold 100 --no-trace
+```
+
+Smoke mode opens the requested routes, captures browser/page/network signals, and writes the same `report.json`, `report.md`, `report.html`, and `repro.spec.ts` artifacts. It does not execute discovered page actions.
+
 Generate committed sample reports from a real local demo run:
 
 ```bash
@@ -71,6 +80,7 @@ This writes:
 examples/reports/sample-report.json
 examples/reports/sample-report.md
 examples/reports/sample-report.html
+examples/reports/repro.spec.ts
 examples/reports/screenshots/
 ```
 
@@ -122,7 +132,7 @@ Artifact roles:
 - `report.json` - structured run data for tools or deeper inspection.
 - `report.md` - readable Markdown summary.
 - `report.html` - offline HTML report with inline CSS and relative screenshot links.
-- `repro.spec.ts` - best-effort Playwright repro spec with assertions for supported captured signals.
+- `repro.spec.ts` - editable Playwright spec with assertions for supported captured signals and manual `test.step` notes for issue types that cannot be asserted reliably.
 - `screenshots/` - initial and step screenshots captured during the run.
 - `traces/trace.zip` - Playwright trace for timeline-level debugging.
 
@@ -132,6 +142,26 @@ Report usage:
 - Use `report.json` for machine inspection. It includes run metadata, visited pages, actions, raw events, network events, issues, screenshots, and artifact paths.
 - Use `report.md` for GitHub issues, pull requests, or code review notes.
 - Redact reports, screenshots, and traces before sharing outside the authorized project. They may contain local URLs, request paths, console messages, page text, screenshots, and Playwright snapshots from the tested app.
+
+## Repro Spec
+
+Each scan and smoke run writes `repro.spec.ts` beside the reports. The generated spec uses Playwright Test and can be run while the target app is reachable at the same URL:
+
+```bash
+corepack pnpm exec playwright test reports/<run-id>/repro.spec.ts
+```
+
+The generator creates assertions for supported captured signals: console errors, page errors, failed requests, HTTP 4xx/5xx, slow requests, and blank pages. For issue types that are not stable enough for generated assertions, it writes a `test.step` note instead of a false passing assertion.
+
+## Smoke Mode
+
+Smoke mode is for quick authorized checks of important routes:
+
+```bash
+corepack pnpm dev -- smoke http://127.0.0.1:4173/ --routes /,/console-error,/page-error --slow-threshold 100 --no-trace
+```
+
+Route input accepts `/` paths, full same-origin URLs, repeated routes, and empty entries. Repeated and empty routes are normalized. Cross-origin routes are skipped by default and recorded in the smoke summary.
 
 ## Safety Boundary
 
@@ -157,6 +187,7 @@ See [docs/safety-boundary.md](docs/safety-boundary.md) for the detailed safety b
 ```mermaid
 flowchart TD
   CLI[CLI: bug-hunter run] --> Config[Run config]
+  Smoke[CLI: bug-hunter smoke] --> Config
   Config --> Browser[Playwright browser context]
   Browser --> Trace[Optional trace.zip]
   Browser --> Explorer[Queue-based bounded BFS explorer]

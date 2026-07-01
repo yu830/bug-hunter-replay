@@ -60,8 +60,10 @@ export function renderHtmlReport(report: BugHunterReport): string {
         ${summaryCard('Network events', report.summary.networkEventsCaptured)}
         ${summaryCard('Visited pages', visitedPages(report).length)}
         ${summaryCard('Screenshots', report.artifacts.screenshots.length)}
+${renderSmokeSummaryCards(report)}
       </div>
     </section>
+${renderSmokeSection(report)}
     <section aria-labelledby="visited-pages-heading">
       <h2 id="visited-pages-heading">Visited Pages</h2>
       <div class="panel">${renderVisitedPages(report)}</div>
@@ -88,7 +90,7 @@ export function renderHtmlReport(report: BugHunterReport): string {
     </section>
     <section aria-labelledby="reproduction-heading">
       <h2 id="reproduction-heading">Reproduction</h2>
-      <div class="panel"><p class="empty">Best-effort Playwright repro artifact from the existing generator. Phase 3 does not expand repro or smoke behavior.</p><p class="empty"><a href="repro.spec.ts">repro.spec.ts</a></p><p class="empty"><code>npx playwright test ${escapeHtml(displayPath(report.artifacts.reproSpecPath))}</code></p></div>
+      <div class="panel"><p class="empty">Editable Playwright repro spec for supported captured signals. Unstable issue types are documented with test.step notes instead of false passing assertions.</p><p class="empty"><a href="repro.spec.ts">repro.spec.ts</a></p><p class="empty"><code>npx playwright test ${escapeHtml(displayPath(report.artifacts.reproSpecPath))}</code></p></div>
     </section>
     <section aria-labelledby="config-heading">
       <h2 id="config-heading">Config</h2>
@@ -104,6 +106,30 @@ function summaryCard(label: string, value: number): string {
   return `<div class="summary-card"><strong>${value}</strong><span>${escapeHtml(label)}</span></div>`;
 }
 
+function renderSmokeSummaryCards(report: BugHunterReport): string {
+  if (!report.smoke) {
+    return '';
+  }
+
+  return [
+    `        ${summaryCard('Smoke passed', report.smoke.passed)}`,
+    `        ${summaryCard('Smoke failed', report.smoke.failed)}`,
+    `        ${summaryCard('Smoke skipped', report.smoke.skipped)}`
+  ].join('\n');
+}
+
+function renderSmokeSection(report: BugHunterReport): string {
+  if (!report.smoke) {
+    return '';
+  }
+
+  return `    <section aria-labelledby="smoke-heading">
+      <h2 id="smoke-heading">Smoke Routes</h2>
+      ${renderSmokeRoutes(report)}
+    </section>
+`;
+}
+
 function renderVisitedPages(report: BugHunterReport): string {
   return `<ul>${visitedPages(report)
     .map((page) => `<li>${escapeHtml(page)}</li>`)
@@ -116,6 +142,19 @@ function renderIssueCards(issues: CapturedIssue[]): string {
   }
 
   return `<div class="issue-grid">${issues.map(renderIssueCard).join('')}</div>`;
+}
+
+function renderSmokeRoutes(report: BugHunterReport): string {
+  if (!report.smoke || report.smoke.routes.length === 0) {
+    return '<div class="panel empty">No smoke routes recorded.</div>';
+  }
+
+  return `<table><thead><tr><th>Route</th><th>URL</th><th>Status</th><th>HTTP</th><th>Issues</th></tr></thead><tbody>${report.smoke.routes
+    .map(
+      (route) =>
+        `<tr><td>${escapeHtml(route.route)}</td><td>${escapeHtml(route.url)}</td><td>${escapeHtml(route.skipReason ? `${route.status}: ${route.skipReason}` : route.status)}</td><td>${escapeHtml(route.httpStatus?.toString() ?? route.errorMessage ?? '')}</td><td>${route.issueCount}</td></tr>`
+    )
+    .join('')}</tbody></table>`;
 }
 
 function renderIssueCard(issue: CapturedIssue): string {

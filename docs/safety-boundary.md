@@ -74,8 +74,21 @@ The bounded crawl helpers are implemented in:
 
 ## CLI Warning
 
-The CLI prints a safety notice before a scan/run starts. Operators are expected
-to stop if they do not own or have explicit authorization for the target.
+The CLI prints a safety notice before a scan, run, or smoke check starts.
+Operators are expected to stop if they do not own or have explicit authorization
+for the target.
+
+## Repro And Smoke Boundaries
+
+- `repro.spec.ts` is generated from an authorized local run and should only be
+  executed against the same authorized target state.
+- Generated repro specs are editable Playwright Test files for supported
+  captured signals, not exploit scripts.
+- Smoke mode opens explicit same-origin routes and captures passive browser,
+  page, network, HTTP, slow-request, and screenshot evidence.
+- Smoke mode does not click discovered page actions, submit forms, upload files,
+  bypass login, or execute cross-origin routes by default.
+- Cross-origin smoke routes are skipped and recorded in the smoke summary.
 
 ## Evidence Privacy
 
@@ -86,8 +99,7 @@ authorized project.
 
 ## Later-Phase Boundaries
 
-This document covers the current safety defaults. Evidence capture and report
-generation must not weaken these defaults. The existing best-effort
-`repro.spec.ts` artifact is not expanded in the current safety/report phases;
-smoke mode and diff mode remain later-phase work unless explicitly scoped in a
-reviewed phase.
+This document covers the current safety defaults. Evidence capture, report
+generation, repro specs, and smoke mode must not weaken these defaults. Diff
+mode, baseline comparison, and portfolio polish remain later-phase work unless
+explicitly scoped in a reviewed phase.

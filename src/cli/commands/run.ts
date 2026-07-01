@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import { analyzeIssues } from '../../core/analyzer.js';
@@ -10,8 +10,8 @@ import { attachBrowserRecorder, createNavigationErrorEvent } from '../../core/re
 import { writeHtmlReport } from '../../report/html_report.js';
 import { writeJsonReport } from '../../report/json_report.js';
 import { writeMarkdownReport } from '../../report/markdown_report.js';
+import { writeReproSpec } from '../../report/repro_spec.js';
 import { collectVisitedPages } from '../../report/visited_pages.js';
-import { renderReproSpec } from '../../reporters/repro-spec.js';
 import type { ActionStep } from '../../types/action.js';
 import { DEFAULT_RUN_CONFIG, type BugHunterRunConfig } from '../../types/config.js';
 import type { BugHunterReport } from '../../types/report.js';
@@ -127,7 +127,7 @@ export async function runBugHunter(startUrl: string, options: RunCommandOptions)
     writeJsonReport(report, runDirectory.reportJsonPath),
     writeMarkdownReport(report, reportMarkdownPath),
     writeHtmlReport(report, reportHtmlPath),
-    writeFile(reproSpecPath, renderReproSpec(report), 'utf8')
+    writeReproSpec(report, reproSpecPath)
   ]);
 
   return report;
