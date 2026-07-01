@@ -1,6 +1,7 @@
 import type { ActionStep } from '../types/action.js';
 import type { NetworkEvent } from '../types/event.js';
 import type { BugHunterReport, CapturedIssue } from '../types/report.js';
+import { collectVisitedPages } from '../report/visited_pages.js';
 
 export function renderMarkdownReport(report: BugHunterReport): string {
   return [
@@ -17,6 +18,12 @@ export function renderMarkdownReport(report: BugHunterReport): string {
     `- Actions executed: ${report.summary.actionsExecuted}`,
     `- Issues found: ${report.summary.issuesFound}`,
     `- Network events captured: ${report.summary.networkEventsCaptured}`,
+    `- Visited pages: ${visitedPages(report).length}`,
+    `- Screenshots: ${report.artifacts.screenshots.length}`,
+    '',
+    '## Visited Pages',
+    '',
+    renderVisitedPages(report),
     '',
     '## Issues',
     '',
@@ -30,7 +37,17 @@ export function renderMarkdownReport(report: BugHunterReport): string {
     '',
     renderNetworkProblems(report.networkEvents, report.config.slowThreshold),
     '',
+    '## Screenshots',
+    '',
+    renderScreenshots(report.artifacts.screenshots),
+    '',
+    '## Report Artifacts',
+    '',
+    renderArtifactPaths(report),
+    '',
     '## Reproduction',
+    '',
+    'Best-effort Playwright repro artifact from the existing generator. Phase 3 does not expand repro or smoke behavior.',
     '',
     '```bash',
     `npx playwright test ${displayPath(report.artifacts.reproSpecPath)}`,
@@ -41,6 +58,10 @@ export function renderMarkdownReport(report: BugHunterReport): string {
     ...Object.entries(report.config).map(([key, value]) => `- ${key}: ${String(value)}`),
     ''
   ].join('\n');
+}
+
+function renderVisitedPages(report: BugHunterReport): string {
+  return visitedPages(report).map((page) => `- ${page}`).join('\n');
 }
 
 function renderIssues(issues: CapturedIssue[]): string {
@@ -75,6 +96,33 @@ function renderIssues(issues: CapturedIssue[]): string {
       return lines.join('\n');
     })
     .join('\n\n');
+}
+
+function renderScreenshots(screenshots: string[]): string {
+  if (screenshots.length === 0) {
+    return 'No screenshots captured.';
+  }
+
+  return screenshots.map((screenshot) => `- ${displayPath(screenshot)}`).join('\n');
+}
+
+function renderArtifactPaths(report: BugHunterReport): string {
+  const paths = [
+    `- JSON: ${displayPath(report.artifacts.reportJsonPath)}`,
+    `- Markdown: ${displayPath(report.artifacts.reportMarkdownPath)}`,
+    `- HTML: ${displayPath(report.artifacts.reportHtmlPath)}`,
+    `- Repro spec: ${displayPath(report.artifacts.reproSpecPath)}`
+  ];
+
+  if (report.artifacts.tracePath) {
+    paths.push(`- Trace: ${displayPath(report.artifacts.tracePath)}`);
+  }
+
+  return paths.join('\n');
+}
+
+function visitedPages(report: BugHunterReport): string[] {
+  return report.visitedPages.length > 0 ? report.visitedPages : collectVisitedPages(report.startUrl, report.actions);
 }
 
 function renderActionTimeline(actions: ActionStep[]): string {

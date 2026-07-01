@@ -19,7 +19,8 @@
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "dev": "tsx src/cli/index.ts",
-    "demo-site": "tsx tests/fixtures/demo-site/server.ts"
+    "demo-site": "tsx tests/fixtures/demo-site/server.ts",
+    "sample-report": "tsx scripts/generate-sample-reports.ts"
   },
   "dependencies": {
     "commander": "^12.1.0",

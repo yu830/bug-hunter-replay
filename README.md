@@ -11,7 +11,8 @@ Bug Hunter Replay is a local-first Playwright CLI that performs bounded web page
 - Skips destructive-looking actions, unknown form submits, password inputs, and file inputs by default.
 - Saves screenshots for the initial page and action steps.
 - Optionally records a Playwright trace at `traces/trace.zip`; use `--no-trace` to disable it.
-- Generates local `report.json`, `report.md`, `report.html`, and issue-aware `repro.spec.ts` artifacts.
+- Generates local `report.json`, `report.md`, and `report.html` evidence reports.
+- Preserves the existing best-effort `repro.spec.ts` artifact for supported captured signals; smoke and diff workflows are later-phase work.
 - Includes a built-in demo site for deterministic local showcase runs.
 
 ## Tech Stack
@@ -57,6 +58,21 @@ corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 -
 ```
 
 The CLI prints the generated `report.json` path under `reports/<run-id>/`.
+
+Generate committed sample reports from a real local demo run:
+
+```bash
+corepack pnpm sample-report
+```
+
+This writes:
+
+```text
+examples/reports/sample-report.json
+examples/reports/sample-report.md
+examples/reports/sample-report.html
+examples/reports/screenshots/
+```
 
 ## Report Preview
 
@@ -105,10 +121,17 @@ Artifact roles:
 
 - `report.json` - structured run data for tools or deeper inspection.
 - `report.md` - readable Markdown summary.
-- `report.html` - offline single-file HTML report with inline CSS and relative screenshots.
-- `repro.spec.ts` - Playwright spec that replays the relevant action path and asserts the captured issue signal.
+- `report.html` - offline HTML report with inline CSS and relative screenshot links.
+- `repro.spec.ts` - best-effort Playwright repro spec with assertions for supported captured signals.
 - `screenshots/` - initial and step screenshots captured during the run.
 - `traces/trace.zip` - Playwright trace for timeline-level debugging.
+
+Report usage:
+
+- Open `report.html` in a browser for a readable offline report. Keep its `screenshots/` directory beside it so relative images resolve.
+- Use `report.json` for machine inspection. It includes run metadata, visited pages, actions, raw events, network events, issues, screenshots, and artifact paths.
+- Use `report.md` for GitHub issues, pull requests, or code review notes.
+- Redact reports, screenshots, and traces before sharing outside the authorized project. They may contain local URLs, request paths, console messages, page text, screenshots, and Playwright snapshots from the tested app.
 
 ## Safety Boundary
 

@@ -77,8 +77,17 @@ The bounded crawl helpers are implemented in:
 The CLI prints a safety notice before a scan/run starts. Operators are expected
 to stop if they do not own or have explicit authorization for the target.
 
+## Evidence Privacy
+
+Reports, screenshots, and Playwright traces may contain URLs, request paths,
+console messages, page text, form labels, screenshots, and page snapshots from
+the tested app. Redact sensitive details before sharing artifacts outside the
+authorized project.
+
 ## Later-Phase Boundaries
 
-This document covers Phase 2 safety behavior. Evidence capture, report polish,
-`repro.spec.ts`, smoke mode, and diff mode are handled by other project modules
-or later phase work and should not weaken the safety defaults described here.
+This document covers the current safety defaults. Evidence capture and report
+generation must not weaken these defaults. The existing best-effort
+`repro.spec.ts` artifact is not expanded in the current safety/report phases;
+smoke mode and diff mode remain later-phase work unless explicitly scoped in a
+reviewed phase.

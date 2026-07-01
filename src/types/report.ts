@@ -52,6 +52,7 @@ export interface BugHunterReport {
   endedAt: string;
   config: BugHunterRunConfig;
   summary: BugHunterReportSummary;
+  visitedPages: string[];
   actions: ActionStep[];
   issues: CapturedIssue[];
   events: RawCapturedEvent[];

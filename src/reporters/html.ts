@@ -1,6 +1,7 @@
 import type { ActionStep } from '../types/action.js';
 import type { NetworkEvent } from '../types/event.js';
 import type { BugHunterReport, CapturedIssue } from '../types/report.js';
+import { collectVisitedPages } from '../report/visited_pages.js';
 
 export function renderHtmlReport(report: BugHunterReport): string {
   return `<!doctype html>
@@ -33,6 +34,8 @@ export function renderHtmlReport(report: BugHunterReport): string {
     .issue-message { margin: 8px 0; }
     .issue-meta { color: #5d6b82; font-size: 14px; }
     .issue-screenshot { display: block; max-width: 320px; max-height: 220px; margin-top: 12px; border: 1px solid #dbe1ea; border-radius: 8px; object-fit: contain; }
+    ul { margin: 0; padding: 16px 16px 16px 36px; }
+    li { margin: 6px 0; }
     table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dbe1ea; border-radius: 8px; overflow: hidden; }
     th, td { padding: 10px 12px; border-bottom: 1px solid #e8edf5; text-align: left; vertical-align: top; }
     th { background: #eef2f7; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -47,7 +50,7 @@ export function renderHtmlReport(report: BugHunterReport): string {
 <body>
   <main>
     <h1>Bug Hunter Replay Report</h1>
-    <p class="meta">Run ${escapeHtml(report.runId)} · ${escapeHtml(report.startUrl)}</p>
+    <p class="meta">Run ${escapeHtml(report.runId)} - ${escapeHtml(report.startUrl)}</p>
     <section aria-labelledby="summary-heading">
       <h2 id="summary-heading">Summary</h2>
       <div class="summary-grid">
@@ -55,7 +58,13 @@ export function renderHtmlReport(report: BugHunterReport): string {
         ${summaryCard('Actions executed', report.summary.actionsExecuted)}
         ${summaryCard('Issues found', report.summary.issuesFound)}
         ${summaryCard('Network events', report.summary.networkEventsCaptured)}
+        ${summaryCard('Visited pages', visitedPages(report).length)}
+        ${summaryCard('Screenshots', report.artifacts.screenshots.length)}
       </div>
+    </section>
+    <section aria-labelledby="visited-pages-heading">
+      <h2 id="visited-pages-heading">Visited Pages</h2>
+      <div class="panel">${renderVisitedPages(report)}</div>
     </section>
     <section aria-labelledby="issues-heading">
       <h2 id="issues-heading">Issues</h2>
@@ -69,9 +78,17 @@ export function renderHtmlReport(report: BugHunterReport): string {
       <h2 id="network-heading">Network Problems</h2>
       ${renderNetworkProblems(report.networkEvents, report.config.slowThreshold)}
     </section>
+    <section aria-labelledby="screenshots-heading">
+      <h2 id="screenshots-heading">Screenshots</h2>
+      <div class="panel">${renderScreenshots(report.artifacts.screenshots)}</div>
+    </section>
+    <section aria-labelledby="artifacts-heading">
+      <h2 id="artifacts-heading">Report Artifacts</h2>
+      <div class="panel">${renderArtifactPaths(report)}</div>
+    </section>
     <section aria-labelledby="reproduction-heading">
       <h2 id="reproduction-heading">Reproduction</h2>
-      <div class="panel"><p class="empty"><a href="repro.spec.ts">repro.spec.ts</a></p><p class="empty"><code>npx playwright test ${escapeHtml(displayPath(report.artifacts.reproSpecPath))}</code></p></div>
+      <div class="panel"><p class="empty">Best-effort Playwright repro artifact from the existing generator. Phase 3 does not expand repro or smoke behavior.</p><p class="empty"><a href="repro.spec.ts">repro.spec.ts</a></p><p class="empty"><code>npx playwright test ${escapeHtml(displayPath(report.artifacts.reproSpecPath))}</code></p></div>
     </section>
     <section aria-labelledby="config-heading">
       <h2 id="config-heading">Config</h2>
@@ -85,6 +102,12 @@ export function renderHtmlReport(report: BugHunterReport): string {
 
 function summaryCard(label: string, value: number): string {
   return `<div class="summary-card"><strong>${value}</strong><span>${escapeHtml(label)}</span></div>`;
+}
+
+function renderVisitedPages(report: BugHunterReport): string {
+  return `<ul>${visitedPages(report)
+    .map((page) => `<li>${escapeHtml(page)}</li>`)
+    .join('')}</ul>`;
 }
 
 function renderIssueCards(issues: CapturedIssue[]): string {
@@ -105,11 +128,36 @@ function renderIssueCard(issue: CapturedIssue): string {
   return `<article class="issue-card severity-${escapeAttribute(issue.severity)}">
     <div class="issue-heading"><h3>${escapeHtml(issue.id)}: ${escapeHtml(issue.title)}</h3><span class="severity-label">${escapeHtml(issue.severity)}</span></div>
     <p class="issue-message">${escapeHtml(issue.message)}</p>
-    <p class="issue-meta">${escapeHtml(issue.type)} · ${escapeHtml(issue.url)} · ${escapeHtml(issue.timestamp)}</p>
+    <p class="issue-meta">${escapeHtml(issue.type)} - ${escapeHtml(issue.url)} - ${escapeHtml(issue.timestamp)}</p>
     ${step}
     ${actionPath}
     ${screenshot}
   </article>`;
+}
+
+function renderScreenshots(screenshots: string[]): string {
+  if (screenshots.length === 0) {
+    return '<p class="empty">No screenshots captured.</p>';
+  }
+
+  return `<ul>${screenshots.map((screenshot) => `<li>${escapeHtml(displayPath(screenshot))}</li>`).join('')}</ul>`;
+}
+
+function renderArtifactPaths(report: BugHunterReport): string {
+  const artifacts = [
+    ['JSON', report.artifacts.reportJsonPath],
+    ['Markdown', report.artifacts.reportMarkdownPath],
+    ['HTML', report.artifacts.reportHtmlPath],
+    ['Repro spec', report.artifacts.reproSpecPath]
+  ];
+
+  if (report.artifacts.tracePath) {
+    artifacts.push(['Trace', report.artifacts.tracePath]);
+  }
+
+  return `<dl>${artifacts
+    .map(([label, path]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(displayPath(path))}</dd>`)
+    .join('')}</dl>`;
 }
 
 function renderActionTimeline(actions: ActionStep[]): string {
@@ -149,6 +197,10 @@ function renderConfig(report: BugHunterReport): string {
   return `<dl>${Object.entries(report.config)
     .map(([key, value]) => `<dt>${escapeHtml(key)}</dt><dd>${escapeHtml(String(value))}</dd>`)
     .join('')}</dl>`;
+}
+
+function visitedPages(report: BugHunterReport): string[] {
+  return report.visitedPages.length > 0 ? report.visitedPages : collectVisitedPages(report.startUrl, report.actions);
 }
 
 function displayPath(path: string): string {

@@ -127,6 +127,7 @@ function reportFixture(overrides: Partial<BugHunterReport> = {}): BugHunterRepor
       issuesFound: overrides.issues?.length ?? 0,
       networkEventsCaptured: 0
     },
+    visitedPages: ['https://example.com'],
     actions: [action({ id: 'action-1', label: 'Open menu', selector: 'text="Open menu"', status: 'passed' })],
     issues: [],
     events: [],

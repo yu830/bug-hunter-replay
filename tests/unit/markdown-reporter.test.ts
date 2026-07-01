@@ -46,6 +46,7 @@ function reportFixture(): BugHunterReport {
       issuesFound: 2,
       networkEventsCaptured: 1
     },
+    visitedPages: ['https://example.com', 'https://example.com/details'],
     actions: [
       {
         id: 'action-1',
