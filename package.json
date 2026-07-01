@@ -20,6 +20,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "dev": "tsx src/cli/index.ts",
     "demo-site": "tsx tests/fixtures/demo-site/server.ts",
+    "showcase": "vite --host 127.0.0.1 --port 4172",
     "sample-report": "tsx scripts/generate-sample-reports.ts"
   },
   "dependencies": {

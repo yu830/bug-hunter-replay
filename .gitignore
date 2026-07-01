@@ -1,7 +1,10 @@
 node_modules/
 dist/
 coverage/
-/reports/
+/reports/*
+!/reports/showcase/
+/reports/showcase/*
+!/reports/showcase/index.html
 test-results/
 playwright-report/
 repro-screenshot.png

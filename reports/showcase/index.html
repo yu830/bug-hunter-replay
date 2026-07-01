@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bug Hunter Replay Showcase</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #171717;
+        --muted: #5c6470;
+        --line: #d7dce2;
+        --paper: #fbfaf7;
+        --band: #eef4f6;
+        --accent: #0d5c63;
+        --accent-2: #8a4b2f;
+        --code: #1f2933;
+        --ok: #17663a;
+        --warn: #8a5b00;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Yu Serif Codex", "Yu Serif", Georgia, serif;
+        line-height: 1.55;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      .hero {
+        min-height: 78vh;
+        display: grid;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        background:
+          linear-gradient(rgba(251, 250, 247, 0.9), rgba(251, 250, 247, 0.78)),
+          url("/docs/images/report-overview.png") center / cover no-repeat;
+      }
+
+      .wrap {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .eyebrow {
+        color: var(--accent-2);
+        font-size: 0.88rem;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 900px;
+        margin: 14px 0 18px;
+        font-size: clamp(3rem, 8vw, 6.5rem);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .hero p {
+        max-width: 760px;
+        color: #2f3741;
+        font-size: 1.2rem;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+      }
+
+      .action {
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 10px 14px;
+        border: 1px solid var(--ink);
+        border-radius: 6px;
+        color: var(--ink);
+        background: rgba(251, 250, 247, 0.88);
+        text-decoration: none;
+        font-weight: 700;
+      }
+
+      .action.primary {
+        background: var(--ink);
+        color: white;
+      }
+
+      section {
+        padding: 48px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      section.band {
+        background: var(--band);
+      }
+
+      h2 {
+        margin: 0 0 22px;
+        font-size: 2.1rem;
+        letter-spacing: 0;
+      }
+
+      h3 {
+        margin: 0 0 8px;
+        font-size: 1.18rem;
+        letter-spacing: 0;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 18px;
+        background: #fffdf8;
+      }
+
+      .panel p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+      }
+
+      .metric {
+        border-top: 3px solid var(--accent);
+        padding: 14px 0 0;
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 2.1rem;
+        line-height: 1;
+      }
+
+      .metric span {
+        color: var(--muted);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .screenshot {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: white;
+      }
+
+      pre {
+        overflow: auto;
+        border-radius: 8px;
+        margin: 0;
+        padding: 16px;
+        background: var(--code);
+        color: #edf2f7;
+        font-family: Consolas, "Cascadia Mono", monospace;
+        font-size: 0.92rem;
+      }
+
+      .list {
+        display: grid;
+        gap: 10px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .list li {
+        padding-left: 18px;
+        border-left: 3px solid var(--accent);
+      }
+
+      .status {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        color: var(--ok);
+        font-weight: 700;
+      }
+
+      .warning {
+        color: var(--warn);
+      }
+
+      footer {
+        padding: 32px 0;
+        color: var(--muted);
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          min-height: 86vh;
+        }
+
+        .split {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 3rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Local-first Playwright evidence CLI</div>
+        <h1>Bug Hunter Replay</h1>
+        <p>
+          A bounded browser verification tool for owned or authorized apps. It explores same-origin pages, skips dangerous actions, captures runtime and network evidence, writes JSON/Markdown/HTML reports, generates repro specs, runs route smoke checks, and compares saved runs offline.
+        </p>
+        <div class="actions">
+          <a class="action primary" href="/examples/reports/sample-report.html">Open sample HTML report</a>
+          <a class="action" href="/README.md">Read project README</a>
+          <a class="action" href="/README.zh-CN.md">中文说明</a>
+          <a class="action" href="http://127.0.0.1:4173/">Open live demo site</a>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <div class="wrap">
+        <h2>Final Delivery Status</h2>
+        <div class="metrics">
+          <div class="metric"><strong>pass</strong><span>Final acceptance remediation completed</span></div>
+          <div class="metric"><strong>129</strong><span>Tests in final validation</span></div>
+          <div class="metric"><strong>5</strong><span>Planned phases completed</span></div>
+          <div class="metric"><strong>0</strong><span>Known vulnerabilities in pnpm audit</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap split">
+        <div>
+          <h2>What It Demonstrates</h2>
+          <ul class="list">
+            <li><strong>Bounded crawl safety:</strong> same-origin by default, max depth and max actions enforced, hash-only and external-origin links skipped.</li>
+            <li><strong>Safe action filtering:</strong> avoids password fields, file uploads, destructive buttons, checkout/payment/logout patterns, and unknown risky submits.</li>
+            <li><strong>Evidence capture:</strong> console errors, page errors, failed requests, HTTP 4xx/5xx, slow requests, blank pages, screenshots, optional trace.</li>
+            <li><strong>Reports:</strong> machine-readable JSON, GitHub-friendly Markdown, and offline HTML with screenshots and artifact paths.</li>
+            <li><strong>Repro and regression:</strong> generated Playwright repro spec, route smoke mode, and offline diff of two saved report JSON files.</li>
+          </ul>
+        </div>
+        <img class="screenshot" src="/docs/images/report-overview.png" alt="Bug Hunter Replay report overview" />
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Core Commands</h2>
+        <div class="grid">
+          <div class="panel">
+            <h3>Run bounded exploration</h3>
+            <pre>corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100 --no-trace</pre>
+          </div>
+          <div class="panel">
+            <h3>Smoke check key routes</h3>
+            <pre>corepack pnpm dev -- smoke http://127.0.0.1:4173/ --routes /,/server-error,/slow-api --slow-threshold 100 --no-trace</pre>
+          </div>
+          <div class="panel">
+            <h3>Compare saved reports</h3>
+            <pre>corepack pnpm dev -- diff examples/reports/diff-baseline-report.json examples/reports/sample-report.json --output reports/diff-check</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Sample Evidence</h2>
+        <div class="grid">
+          <div class="panel">
+            <h3>Report artifacts</h3>
+            <p><a href="/examples/reports/sample-report.html">HTML report</a> · <a href="/examples/reports/sample-report.md">Markdown report</a> · <a href="/examples/reports/sample-report.json">JSON report</a></p>
+          </div>
+          <div class="panel">
+            <h3>Repro spec</h3>
+            <p><a href="/examples/reports/repro.spec.ts">Generated Playwright repro spec</a></p>
+          </div>
+          <div class="panel">
+            <h3>Diff output</h3>
+            <p><a href="/examples/reports/diff-report.md">Diff Markdown</a> · <a href="/examples/reports/diff-report.json">Diff JSON</a></p>
+          </div>
+          <div class="panel">
+            <h3>Design notes</h3>
+            <p><a href="/docs/architecture.md">Architecture</a> · <a href="/docs/report-format.md">Report format</a> · <a href="/docs/safety-boundary.md">Safety boundary</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <div>
+          <h2>Demo Site Routes</h2>
+          <p>The live demo site intentionally exposes stable local issues so the CLI can capture real evidence without using external targets.</p>
+          <ul class="list">
+            <li><a href="http://127.0.0.1:4173/console-error">Console error route</a></li>
+            <li><a href="http://127.0.0.1:4173/page-error">Page error route</a></li>
+            <li><a href="http://127.0.0.1:4173/network-error">Network failure route</a></li>
+            <li><a href="http://127.0.0.1:4173/server-error-page">HTTP 500 route</a></li>
+            <li><a href="http://127.0.0.1:4173/slow-api-page">Slow request route</a></li>
+            <li><a href="http://127.0.0.1:4173/blank">Blank page route</a></li>
+          </ul>
+        </div>
+        <img class="screenshot" src="/examples/reports/screenshots/initial.png" alt="Initial screenshot from sample report" />
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Project Boundary</h2>
+        <p><span class="status">Pass:</span> final branch is pushed and validated. This showcase does not imply npm release, hosted deployment, remote CI badge, or public scanning service.</p>
+        <p class="warning">Use only on local apps, owned websites, or explicitly authorized targets.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">Bug Hunter Replay showcase page committed at <code>reports/showcase/index.html</code>. Preview with <code>corepack pnpm showcase</code>.</div>
+    </footer>
+  </body>
+</html>

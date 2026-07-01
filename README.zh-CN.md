@@ -42,6 +42,7 @@ AI 生成页面、快速 demo 和作品集项目经常出现一些小但关键�
 
 仓库中已经提交了可直接审查的本地样例：
 
+- [完整展示页](reports/showcase/index.html)
 - [示例 HTML 报告](examples/reports/sample-report.html)
 - [示例 Markdown 报告](examples/reports/sample-report.md)
 - [示例 JSON 报告](examples/reports/sample-report.json)
@@ -49,13 +50,34 @@ AI 生成页面、快速 demo 和作品集项目经常出现一些小但关键�
 - [Diff baseline JSON](examples/reports/diff-baseline-report.json)
 - [示例 diff JSON](examples/reports/diff-report.json)
 - [示例 diff Markdown](examples/reports/diff-report.md)
+- [展示页截图](docs/images/showcase-page.png)
 - [报告截图预览](docs/images/report-overview.png)
 - [架构说明](docs/architecture.md)
 - [报告格式说明](docs/report-format.md)
 - [安全边界说明](docs/safety-boundary.md)
 - [仓库审计记录](docs/repository-audit.md)
 
-这些都是 repository 内的 local-first 示例。本项目目前不声明 npm 发布、公开托管 demo、GitHub Pages、Vercel、Cloudflare 部署，或已验证的远程 CI passing badge。
+这些都是 repository 内的 local-first 示例。本项目目前不声明 npm 发布、公开托管 demo、GitHub Pages、Vercel、Cloudflare 部署，或公开扫描服务。
+
+## 完整展示页
+
+仓库中包含一个主页式项目展示页：[reports/showcase/index.html](reports/showcase/index.html)。这是用于本地作品集展示的 curated 页面，和每次扫描生成的普通报告输出分开管理。
+
+在仓库根目录运行：
+
+```bash
+corepack pnpm showcase
+```
+
+然后打开：
+
+```text
+http://127.0.0.1:4172/reports/showcase/
+```
+
+如果 `4172` 端口已被占用，Vite 会打印备用本地地址。`127.0.0.1` 地址只代表本机预览；提交到仓库中的 HTML 和截图才是 GitHub 上可审查的展示证据。
+
+![Bug Hunter Replay showcase page](docs/images/showcase-page.png)
 
 ## 报告预览
 
@@ -85,6 +107,12 @@ corepack pnpm build
 
 ```bash
 corepack pnpm demo-site -- --port 4173
+```
+
+可选：在另一个终端启动仓库展示页：
+
+```bash
+corepack pnpm showcase
 ```
 
 在另一个终端运行有界探索：

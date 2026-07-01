@@ -41,6 +41,7 @@ The project is designed to show practical engineering signals:
 
 Verified local evidence is committed in this repository:
 
+- [Full showcase page](reports/showcase/index.html)
 - [Sample HTML report](examples/reports/sample-report.html)
 - [Sample Markdown report](examples/reports/sample-report.md)
 - [Sample JSON report](examples/reports/sample-report.json)
@@ -48,13 +49,34 @@ Verified local evidence is committed in this repository:
 - [Diff baseline JSON](examples/reports/diff-baseline-report.json)
 - [Sample diff JSON](examples/reports/diff-report.json)
 - [Sample diff Markdown](examples/reports/diff-report.md)
+- [Showcase page screenshot](docs/images/showcase-page.png)
 - [Report overview screenshot](docs/images/report-overview.png)
 - [Architecture notes](docs/architecture.md)
 - [Report format notes](docs/report-format.md)
 - [Safety boundary](docs/safety-boundary.md)
 - [Repository audit](docs/repository-audit.md)
 
-These are local-first examples committed in the repository. This project does not currently claim an npm release, hosted public demo, GitHub Pages, Vercel, Cloudflare deployment, or a verified passing remote CI badge.
+These are local-first examples committed in the repository. This project does not currently claim an npm release, hosted public demo, GitHub Pages, Vercel, Cloudflare deployment, or public scanning service.
+
+## Full Showcase Page
+
+The repository includes a homepage-style project showcase at [reports/showcase/index.html](reports/showcase/index.html). It is the curated page used for local portfolio presentation, separate from generated scan output.
+
+Preview it locally from the repository root:
+
+```bash
+corepack pnpm showcase
+```
+
+Then open:
+
+```text
+http://127.0.0.1:4172/reports/showcase/
+```
+
+If port `4172` is already in use, Vite prints the alternate local URL. The `127.0.0.1` address is intentionally local-only; the committed HTML and screenshot are the portable evidence for GitHub review.
+
+![Bug Hunter Replay showcase page](docs/images/showcase-page.png)
 
 ## Report Preview
 
@@ -84,6 +106,12 @@ Start the deterministic demo site in one terminal:
 
 ```bash
 corepack pnpm demo-site -- --port 4173
+```
+
+Optional: start the repository showcase page in another terminal:
+
+```bash
+corepack pnpm showcase
 ```
 
 Run bounded exploration from another terminal:
