@@ -47,7 +47,7 @@ Run the built-in demo site in one terminal:
 corepack pnpm demo-site -- --port 4173
 ```
 
-Generate a v0.1.0 demo report from another terminal:
+Generate a demo report from another terminal:
 
 ```bash
 corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100

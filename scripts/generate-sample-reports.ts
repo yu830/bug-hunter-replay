@@ -122,9 +122,9 @@ function createDiffBaselineReport(report: BugHunterReport): BugHunterReport {
     artifacts: {
       ...report.artifacts,
       reportJsonPath: 'examples/reports/diff-baseline-report.json',
-      reportMarkdownPath: 'examples/reports/diff-baseline-report.md',
-      reportHtmlPath: 'examples/reports/diff-baseline-report.html',
-      reproSpecPath: 'examples/reports/diff-baseline-repro.spec.ts'
+      reportMarkdownPath: 'fixture-only:baseline-markdown-not-generated',
+      reportHtmlPath: 'fixture-only:baseline-html-not-generated',
+      reproSpecPath: 'fixture-only:baseline-repro-not-generated'
     }
   };
 }
