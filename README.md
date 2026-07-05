@@ -53,6 +53,7 @@ Verified local evidence is committed in this repository:
 - [Report overview screenshot](docs/images/report-overview.png)
 - [Architecture notes](docs/architecture.md)
 - [Report format notes](docs/report-format.md)
+- [Report schema and run index notes](docs/report-schema.md)
 - [Safety boundary](docs/safety-boundary.md)
 - [Repository audit](docs/repository-audit.md)
 
@@ -120,7 +121,7 @@ Run bounded exploration from another terminal:
 corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100 --no-trace
 ```
 
-The CLI prints the generated `report.json` path under `reports/<run-id>/`.
+The CLI prints the generated `report.json` path under `reports/<run-id>/` and updates the local `reports/index.json` run registry.
 
 ## Command Reference
 
@@ -190,20 +191,22 @@ corepack pnpm demo-site -- --port 4173
 
 ## Report Output
 
-Each run creates a directory under `reports/`:
+Each run creates a directory under `reports/` and updates a generated local run index:
 
 ```text
-reports/<run-id>/
-  report.json
-  report.md
-  report.html
-  repro.spec.ts
-  screenshots/
-    initial.png
-    step-001-before.png
-    step-001-after.png
-  traces/
-    trace.zip
+reports/
+  index.json
+  <run-id>/
+    report.json
+    report.md
+    report.html
+    repro.spec.ts
+    screenshots/
+      initial.png
+      step-001-before.png
+      step-001-after.png
+    traces/
+      trace.zip
 ```
 
 `traces/trace.zip` is only written when trace collection is enabled. It is enabled by default and disabled with `--no-trace`.
@@ -216,6 +219,7 @@ Artifact roles:
 - `repro.spec.ts` - editable Playwright spec with assertions for supported captured signals and `test.step` notes for unstable signals.
 - `screenshots/` - initial and before/after step screenshots.
 - `traces/trace.zip` - Playwright trace for timeline-level debugging when enabled.
+- `reports/index.json` - generated local registry for `run`, `scan`, and `smoke` outputs. It is ignored by Git by default; `diff` does not write it because diff compares saved files offline.
 
 ## Repro Spec
 

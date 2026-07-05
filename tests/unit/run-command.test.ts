@@ -1,10 +1,11 @@
-import { mkdtemp, readFile, rm, stat } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { afterEach, describe, expect, test } from 'vitest';
 
 import { createCliProgram } from '../../src/cli/index.js';
+import { readRunIndex } from '../../src/report/run_index.js';
 import type { BugHunterReport } from '../../src/types/report.js';
 
 const temporaryDirectories: string[] = [];
@@ -51,6 +52,19 @@ describe('bug-hunter run command', () => {
     expect(report.actions).toEqual([]);
     expect(report.networkEvents.length).toBeGreaterThanOrEqual(0);
     expect(report.artifacts.reportJsonPath.endsWith('report.json')).toBe(true);
+
+    const index = await readRunIndex(join(outputRoot, 'index.json'));
+    expect(index.runs).toHaveLength(1);
+    expect(index.runs[0]).toMatchObject({
+      runId: report.runId,
+      mode: 'scan',
+      startUrl: report.startUrl,
+      issuesFound: report.summary.issuesFound,
+      actionsDiscovered: report.summary.actionsDiscovered,
+      actionsExecuted: report.summary.actionsExecuted,
+      networkEventsCaptured: report.summary.networkEventsCaptured,
+      reportJsonPath: report.artifacts.reportJsonPath
+    });
   });
 
   test.each(['abc', '0', '-1', 'NaN'])(
@@ -134,7 +148,9 @@ describe('bug-hunter run command', () => {
 });
 
 async function readOnlyReport(outputRoot: string): Promise<BugHunterReport> {
-  const runDirectories = await import('node:fs/promises').then((fs) => fs.readdir(outputRoot));
+  const runDirectories = (await readdir(outputRoot, { withFileTypes: true }))
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name);
   expect(runDirectories).toHaveLength(1);
 
   const reportPath = join(outputRoot, runDirectories[0] ?? '', 'report.json');

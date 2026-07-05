@@ -2,23 +2,27 @@
 
 Bug Hunter Replay writes local report artifacts for authorized debugging runs. The JSON report is the machine-readable source of truth; Markdown and HTML are reader-facing renderings; `repro.spec.ts` and diff mode consume JSON report data.
 
+For the stable JSON reader, compatibility rules, and generated run index contract, see [Report Schema](report-schema.md).
+
 ## Run Directory Layout
 
 ```text
-reports/<run-id>/
-  report.json
-  report.md
-  report.html
-  repro.spec.ts
-  screenshots/
-    initial.png
-    step-001-before.png
-    step-001-after.png
-  traces/
-    trace.zip
+reports/
+  index.json
+  <run-id>/
+    report.json
+    report.md
+    report.html
+    repro.spec.ts
+    screenshots/
+      initial.png
+      step-001-before.png
+      step-001-after.png
+    traces/
+      trace.zip
 ```
 
-`traces/trace.zip` is optional and is present only when trace collection is enabled.
+`index.json` is a generated local run registry for `run`, `scan`, and `smoke`. It is not committed by default. `traces/trace.zip` is optional and is present only when trace collection is enabled.
 
 ## JSON Report Contract
 
@@ -26,6 +30,7 @@ The report shape is defined by `BugHunterReport` in `src/types/report.ts`.
 
 Core fields:
 
+- `schemaVersion`: optional schema version. New reports write `1`; older reports may omit it and are treated as version `1`.
 - `runId`: stable run directory identifier generated from timestamp and target host.
 - `mode`: optional report mode, currently `scan` or `smoke`. Older reports may omit it.
 - `startUrl`: original URL passed to `run`, `scan`, or `smoke`.

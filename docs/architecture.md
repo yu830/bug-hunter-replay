@@ -12,6 +12,8 @@ It is not a hosted service, dashboard, vulnerability scanner, exploitation frame
 
 The CLI is defined in `src/cli/index.ts`. The `run` command delegates to `src/cli/commands/run.ts`; `smoke` delegates to `src/commands/smoke.ts`; `diff` delegates to `src/commands/diff.ts`.
 
+The CLI layer is intentionally thin: it parses arguments, prints the safety notice, calls the run/smoke/diff modules, and reports artifact locations. Report schema validation, run index maintenance, rendering, capture, and safety logic stay in lower-level modules so later local UI surfaces can reuse them without changing command behavior.
+
 ## Runtime Data Flow
 
 ```text
@@ -23,10 +25,11 @@ URL input
   -> issue analyzer
   -> report.json, report.md, report.html
   -> repro.spec.ts
+  -> reports/index.json
   -> optional offline diff against another report.json
 ```
 
-`diff` starts from existing `report.json` files. It does not open a browser, make network requests, crawl pages, follow artifact links, or execute repro specs.
+`diff` starts from existing `report.json` files. It does not open a browser, make network requests, crawl pages, follow artifact links, execute repro specs, or update the run index.
 
 ## Module Map
 
@@ -41,6 +44,8 @@ URL input
 - Evidence capture: `src/capture/console_capture.ts`, `src/capture/network_capture.ts`, `src/capture/page_error.ts`, `src/capture/screenshot.ts`, `src/core/recorder.ts`
 - Issue analysis: `src/core/analyzer.ts`, `src/core/blank-page.ts`
 - Report writers: `src/report/json_report.ts`, `src/report/markdown_report.ts`, `src/report/html_report.ts`, `src/report/repro_spec.ts`, `src/report/visited_pages.ts`
+- Report schema and reader: `src/report/schema.ts`, backed by `src/types/report.ts`
+- Run index helper: `src/report/run_index.ts`
 - Report renderers: `src/reporters/markdown.ts`, `src/reporters/html.ts`, `src/reporters/repro-spec.ts`
 - Run directory helper: `src/storage/run-directory.ts`
 - Shared report types: `src/types/report.ts`
@@ -82,14 +87,18 @@ Diff mode inherits the safety boundary by being offline: it only compares files 
 Each run or smoke check writes a local run directory:
 
 ```text
-reports/<run-id>/
-  report.json
-  report.md
-  report.html
-  repro.spec.ts
-  screenshots/
-  traces/trace.zip
+reports/
+  index.json
+  <run-id>/
+    report.json
+    report.md
+    report.html
+    repro.spec.ts
+    screenshots/
+    traces/trace.zip
 ```
+
+`reports/index.json` is a generated local registry of browser validation runs. It records compact run metadata and artifact paths so a later local viewer can list runs without scanning every report directory. It is ignored by Git by default.
 
 `traces/trace.zip` is optional and can contain sensitive page snapshots. The committed portfolio examples live under `examples/reports/` instead of `reports/` so they can be reviewed without running the CLI first.
 
@@ -104,6 +113,7 @@ Diff mode writes these files when `--output` is provided:
 ## Extension Points
 
 - Add issue types in `src/types/report.ts` and `src/core/analyzer.ts`, then update report and diff tests.
+- Add report schema changes through `src/report/schema.ts` and document compatibility in `docs/report-schema.md`.
 - Add safer action handling in `src/actions/safe_action_filter.ts` and `src/core/safety.ts`.
 - Add new report renderers beside existing renderer wrappers instead of embedding large formatting logic in the CLI.
 - Add more diff summary fields in `src/commands/diff.ts` while keeping the command file-input-only.
