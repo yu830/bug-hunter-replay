@@ -51,9 +51,11 @@ Verified local evidence is committed in this repository:
 - [Sample diff Markdown](examples/reports/diff-report.md)
 - [Showcase page screenshot](docs/images/showcase-page.png)
 - [Report overview screenshot](docs/images/report-overview.png)
+- [Report Viewer screenshot](docs/images/report-viewer.png)
 - [Architecture notes](docs/architecture.md)
 - [Report format notes](docs/report-format.md)
 - [Report schema and run index notes](docs/report-schema.md)
+- [Report viewer notes](docs/report-viewer.md)
 - [Safety boundary](docs/safety-boundary.md)
 - [Repository audit](docs/repository-audit.md)
 
@@ -82,6 +84,26 @@ If port `4172` is already in use, Vite prints the alternate local URL. The `127.
 ## Report Preview
 
 ![Bug Hunter Replay report overview](docs/images/report-overview.png)
+
+## Open the Report Viewer
+
+The Report Viewer is a local-only interface for saved Bug Hunter Replay artifacts. It defaults to committed sample reports, tries `reports/index.json` when that generated file exists, and lets you select local `report.json` or `diff-report.json` files in the browser. Files are read locally; they are not uploaded.
+
+![Bug Hunter Replay Report Viewer](docs/images/report-viewer.png)
+
+Start it from the repository root:
+
+```bash
+corepack pnpm viewer
+```
+
+Then open:
+
+```text
+http://127.0.0.1:4174/viewer/
+```
+
+The viewer does not run hosted scans, crawl public sites, deploy anything, publish an npm package, or provide MCP integration.
 
 ## Tech Stack
 

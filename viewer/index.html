@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bug Hunter Replay Report Viewer</title>
+    <script type="module" src="/src/report-viewer/main.ts"></script>
+  </head>
+  <body>
+    <div id="app" class="viewer-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">BHR</span>
+          <div>
+            <h1>Bug Hunter Replay Report Viewer</h1>
+            <p id="source-status">Loading local artifacts...</p>
+          </div>
+        </div>
+        <div class="toolbar" aria-label="Viewer controls">
+          <button id="load-sample-button" type="button">Sample</button>
+          <button id="reload-index-button" type="button">Reload Index</button>
+          <label class="file-control">
+            Report JSON
+            <input id="report-file-input" type="file" accept=".json,application/json" />
+          </label>
+          <label class="file-control">
+            Diff JSON
+            <input id="diff-file-input" type="file" accept=".json,application/json" />
+          </label>
+        </div>
+      </header>
+
+      <div class="viewer-grid">
+        <aside class="runs-pane" aria-label="Runs list">
+          <div class="pane-header">
+            <h2>Runs</h2>
+            <span id="runs-count" class="muted">0</span>
+          </div>
+          <input id="run-search" class="search-input" type="search" placeholder="Search runs" />
+          <div id="runs-list" class="runs-list"></div>
+        </aside>
+
+        <main class="workspace" aria-label="Report workspace">
+          <section class="summary-band" aria-label="Run summary">
+            <div>
+              <p class="eyebrow">Current run</p>
+              <h2 id="current-run-title">No report loaded</h2>
+              <p id="current-run-meta" class="muted">Select a sample, index run, or local report JSON.</p>
+            </div>
+            <div id="metric-strip" class="metric-strip"></div>
+          </section>
+
+          <nav id="tab-list" class="tabs" aria-label="Report sections" role="tablist"></nav>
+
+          <section id="issues-panel" class="tab-panel" role="tabpanel" aria-labelledby="issues-tab"></section>
+          <section id="actions-panel" class="tab-panel" role="tabpanel" aria-labelledby="actions-tab" hidden></section>
+          <section id="network-panel" class="tab-panel" role="tabpanel" aria-labelledby="network-tab" hidden></section>
+          <section id="diff-panel" class="tab-panel" role="tabpanel" aria-labelledby="diff-tab" hidden></section>
+          <section id="repro-panel" class="tab-panel" role="tabpanel" aria-labelledby="repro-tab" hidden></section>
+        </main>
+
+        <aside id="detail-panel" class="detail-pane" aria-label="Issue details"></aside>
+      </div>
+    </div>
+  </body>
+</html>

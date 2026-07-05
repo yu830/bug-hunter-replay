@@ -15,6 +15,6 @@
     "declaration": true,
     "sourceMap": true
   },
-  "include": ["src/**/*.ts", "tests/**/*.ts", "vitest.config.ts", "eslint.config.js"],
+  "include": ["src/**/*.ts", "tests/**/*.ts", "vitest.config.ts", "vite.viewer.config.ts", "eslint.config.js"],
   "exclude": ["dist", "node_modules", "reports"]
 }

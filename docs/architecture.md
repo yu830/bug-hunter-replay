@@ -26,6 +26,7 @@ URL input
   -> report.json, report.md, report.html
   -> repro.spec.ts
   -> reports/index.json
+  -> optional local Report Viewer
   -> optional offline diff against another report.json
 ```
 
@@ -49,6 +50,7 @@ URL input
 - Report renderers: `src/reporters/markdown.ts`, `src/reporters/html.ts`, `src/reporters/repro-spec.ts`
 - Run directory helper: `src/storage/run-directory.ts`
 - Shared report types: `src/types/report.ts`
+- Local Report Viewer: `viewer/index.html`, `src/report-viewer/main.ts`, `src/report-viewer/model.ts`, `src/report-viewer/styles.css`
 
 ## Execution Modes
 
@@ -98,9 +100,11 @@ reports/
     traces/trace.zip
 ```
 
-`reports/index.json` is a generated local registry of browser validation runs. It records compact run metadata and artifact paths so a later local viewer can list runs without scanning every report directory. It is ignored by Git by default.
+`reports/index.json` is a generated local registry of browser validation runs. It records compact run metadata and artifact paths so the local Report Viewer can list runs without scanning every report directory. It is ignored by Git by default.
 
 `traces/trace.zip` is optional and can contain sensitive page snapshots. The committed portfolio examples live under `examples/reports/` instead of `reports/` so they can be reviewed without running the CLI first.
+
+The local Report Viewer is a Vite-served static frontend. It defaults to committed sample artifacts, tries `reports/index.json` when present, and can read user-selected local report JSON or diff JSON files through the browser file picker. It does not upload artifacts, call external services, run browser validation, or introduce server/MCP behavior.
 
 Diff mode writes these files when `--output` is provided:
 
@@ -114,6 +118,7 @@ Diff mode writes these files when `--output` is provided:
 
 - Add issue types in `src/types/report.ts` and `src/core/analyzer.ts`, then update report and diff tests.
 - Add report schema changes through `src/report/schema.ts` and document compatibility in `docs/report-schema.md`.
+- Add local viewer display logic in `src/report-viewer/model.ts` first so transforms stay testable outside the DOM.
 - Add safer action handling in `src/actions/safe_action_filter.ts` and `src/core/safety.ts`.
 - Add new report renderers beside existing renderer wrappers instead of embedding large formatting logic in the CLI.
 - Add more diff summary fields in `src/commands/diff.ts` while keeping the command file-input-only.

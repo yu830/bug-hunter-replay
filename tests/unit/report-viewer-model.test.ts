@@ -1,0 +1,107 @@
+import { readFile } from 'node:fs/promises';
+
+import { describe, expect, test } from 'vitest';
+
+import {
+  buildActionTimeline,
+  buildDiffSummary,
+  buildNetworkProblemRows,
+  groupIssuesByType,
+  issueSeveritySummary,
+  parseViewerDiff,
+  parseViewerReport,
+  resolveArtifactUrl,
+  toLocalFetchPath
+} from '../../src/report-viewer/model.js';
+
+describe('report viewer model', () => {
+  test('groups sample issues by type and severity', async () => {
+    const report = parseViewerReport(
+      await readFile('examples/reports/sample-report.json', 'utf8'),
+      'sample-report.json'
+    );
+    const groups = Object.fromEntries(groupIssuesByType(report).map((group) => [group.type, group.count]));
+    const severities = Object.fromEntries(
+      issueSeveritySummary(report).map((item) => [item.severity, item.count])
+    );
+
+    expect(groups).toMatchObject({
+      console_error: 5,
+      page_error: 1,
+      request_failed: 1,
+      http_5xx: 1,
+      slow_request: 2,
+      blank_page: 1,
+      action_failed: 0
+    });
+    expect(severities).toMatchObject({
+      critical: 1,
+      error: 3,
+      warning: 7,
+      info: 0
+    });
+  });
+
+  test('builds action timeline rows without losing skip reasons or screenshots', async () => {
+    const report = parseViewerReport(
+      await readFile('examples/reports/sample-report.json', 'utf8'),
+      'sample-report.json'
+    );
+    const timeline = buildActionTimeline(report, '/examples/reports/sample-report.json');
+
+    expect(timeline).toHaveLength(21);
+    expect(timeline.map((action) => action.index)).toEqual([...timeline.map((action) => action.index)].sort((a, b) => a - b));
+    expect(timeline[0]).toMatchObject({
+      id: 'action-1',
+      status: 'skipped',
+      skipReason: 'Hash-only URL skipped'
+    });
+    expect(timeline.find((action) => action.status === 'passed')).toMatchObject({
+      urlBefore: expect.stringContaining('http://127.0.0.1:4176/'),
+      screenshotAfter: expect.stringMatching(/^screenshots\/step-\d{3}-after\.png$/),
+      screenshotAfterUrl: expect.stringContaining('/examples/reports/screenshots/')
+    });
+  });
+
+  test('filters network problems for failed, HTTP error, and slow requests', async () => {
+    const report = parseViewerReport(
+      await readFile('examples/reports/sample-report.json', 'utf8'),
+      'sample-report.json'
+    );
+    const rows = buildNetworkProblemRows(report);
+    const ids = rows.map((row) => row.id);
+
+    expect(ids).toEqual(expect.arrayContaining(['network-1', 'network-20', 'network-22', 'network-24']));
+    expect(rows.map((row) => row.reason)).toEqual(
+      expect.arrayContaining(['failed', 'http_error', 'slow_request'])
+    );
+    expect(rows.every((row) => row.failedText || (row.status ?? 0) >= 400 || (row.durationMs ?? 0) > 100)).toBe(true);
+  });
+
+  test('builds sample diff summary for viewer display', async () => {
+    const diff = parseViewerDiff(await readFile('examples/reports/diff-report.json', 'utf8'), 'diff-report.json');
+    const summary = buildDiffSummary(diff);
+
+    expect(summary).toMatchObject({
+      baselineIssues: 6,
+      currentIssues: 11,
+      issueDelta: 5,
+      newIssues: 6,
+      resolvedIssues: 1,
+      persistentIssues: 5,
+      visitedPageDelta: 5,
+      actionsExecutedDelta: 11,
+      smokeRouteChanges: 0
+    });
+  });
+
+  test('keeps viewer sample paths local and rejects external or absolute paths', () => {
+    expect(toLocalFetchPath('examples/reports/sample-report.json')).toBe('/examples/reports/sample-report.json');
+    expect(toLocalFetchPath('/reports/index.json')).toBe('/reports/index.json');
+    expect(toLocalFetchPath('https://example.org/report.json')).toBeUndefined();
+    expect(toLocalFetchPath('C:\\reports\\run\\report.json')).toBeUndefined();
+    expect(resolveArtifactUrl('/examples/reports/sample-report.json', 'screenshots/initial.png')).toBe(
+      '/examples/reports/screenshots/initial.png'
+    );
+  });
+});

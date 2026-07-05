@@ -103,7 +103,7 @@ When a run writes the same `runId` again, the index replaces the old entry inste
 - Markdown and HTML renderers read the in-memory `BugHunterReport` produced by run or smoke.
 - Repro spec generation consumes the same report object and writes `repro.spec.ts`.
 - Diff mode reads two saved `report.json` files through the shared schema reader and compares normalized issue keys.
-- Future local report viewers should read `reports/index.json` first, then load individual report JSON files through `src/report/schema.ts`.
+- The local Report Viewer reads `reports/index.json` first when present, falls back to committed sample reports, and uses the browser-safe parser in `src/report/schema_core.ts` for selected local JSON files.
 
 ## Privacy
 
