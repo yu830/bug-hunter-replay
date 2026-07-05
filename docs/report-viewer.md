@@ -59,7 +59,7 @@ The viewer:
 - does not call external services;
 - does not crawl or scan targets;
 - does not weaken the existing same-origin or destructive-action safety rules;
-- does not provide MCP tools.
+- does not provide MCP tools itself; MCP mode is a separate local stdio server.
 
 ## Privacy
 
