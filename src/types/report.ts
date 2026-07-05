@@ -73,6 +73,7 @@ export interface SmokeReportSummary {
 export type BugHunterReportMode = 'scan' | 'smoke';
 
 export interface BugHunterReport {
+  schemaVersion?: number;
   mode?: BugHunterReportMode;
   runId: string;
   startUrl: string;

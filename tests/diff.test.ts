@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -160,8 +160,19 @@ describe('run diff', () => {
     const baselinePath = join(outputRoot, 'baseline.json');
     const currentPath = join(outputRoot, 'current.json');
     const diffOutput = join(outputRoot, 'diff');
+    const indexPath = join(outputRoot, 'index.json');
+    const existingIndex = JSON.stringify(
+      {
+        schemaVersion: 1,
+        updatedAt: '2026-07-05T00:00:00.000Z',
+        runs: []
+      },
+      null,
+      2
+    );
     await writeFile(baselinePath, JSON.stringify(reportFixture({ issues: [issueFixture({ message: 'old issue' })] })), 'utf8');
     await writeFile(currentPath, JSON.stringify(reportFixture({ issues: [issueFixture({ message: 'new issue' })] })), 'utf8');
+    await writeFile(indexPath, existingIndex, 'utf8');
 
     const diff = await runDiff(baselinePath, currentPath, { output: diffOutput });
     const diffJson = JSON.parse(await readFile(join(diffOutput, 'diff-report.json'), 'utf8')) as typeof diff;
@@ -171,6 +182,8 @@ describe('run diff', () => {
     expect(diffMarkdown).toContain('## New Issues');
     expect(diffMarkdown).toContain('new issue');
     expect(renderDiffMarkdown(diff)).toContain('## Resolved Issues');
+    expect(await readFile(indexPath, 'utf8')).toBe(existingIndex);
+    await expect(stat(join(diffOutput, 'index.json'))).rejects.toThrow();
   });
 });
 

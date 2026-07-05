@@ -25,6 +25,7 @@ AI 生成页面、快速 demo 和作品集项目经常出现一些小但关键�
 - Playwright repro spec 生成；
 - 关键路由 smoke mode；
 - 两次 saved report 的离线 diff；
+- 面向本地 coding agent 的 MCP tool mode；
 - Vitest 测试、阶段文档和可验证样例。
 
 ## 功能矩阵
@@ -36,6 +37,7 @@ AI 生成页面、快速 demo 和作品集项目经常出现一些小但关键�
 | 证据采集       | console error、page error、request failed、HTTP 4xx/5xx、slow request、blank page | normalized issues 和截图               |
 | `smoke`        | 不点击页面动作的快速路由健康检查                                                  | 同一套报告格式和 smoke summary         |
 | `diff`         | 离线比较两份 saved report                                                         | new / resolved / persistent issue 分组 |
+| MCP mode       | 让本地 AI coding agent 调用 smoke、scan、diff 和报告摘要                          | 结构化本地 tool result                 |
 | demo site      | 稳定可复现的本地演示目标                                                          | 可重复生成 sample reports              |
 
 ## 作品集证据
@@ -52,8 +54,13 @@ AI 生成页面、快速 demo 和作品集项目经常出现一些小但关键�
 - [示例 diff Markdown](examples/reports/diff-report.md)
 - [展示页截图](docs/images/showcase-page.png)
 - [报告截图预览](docs/images/report-overview.png)
+- [Report Viewer 截图](docs/images/report-viewer.png)
 - [架构说明](docs/architecture.md)
 - [报告格式说明](docs/report-format.md)
+- [报告 schema 与 run index 说明](docs/report-schema.md)
+- [Report Viewer 说明](docs/report-viewer.md)
+- [MCP server 说明](docs/mcp-server.md)
+- [MCP 配置示例](examples/mcp-config.json)
 - [安全边界说明](docs/safety-boundary.md)
 - [仓库审计记录](docs/repository-audit.md)
 
@@ -83,6 +90,26 @@ http://127.0.0.1:4172/reports/showcase/
 
 ![Bug Hunter Replay report overview](docs/images/report-overview.png)
 
+## 打开 Report Viewer
+
+Report Viewer 是本地查看已保存 Bug Hunter Replay artifacts 的界面。默认展示已提交的 sample report；当本地运行生成 `reports/index.json` 时，会尝试读取该索引；也可以通过浏览器文件选择器选择本地 `report.json` 或 `diff-report.json`。文件只在本地浏览器中读取，不上传。
+
+![Bug Hunter Replay Report Viewer](docs/images/report-viewer.png)
+
+在仓库根目录运行：
+
+```bash
+corepack pnpm viewer
+```
+
+然后打开：
+
+```text
+http://127.0.0.1:4174/viewer/
+```
+
+viewer 不执行托管扫描、不爬取公开网站、不部署、不发布 npm。MCP mode 是单独的本地 stdio server。
+
 ## 技术栈
 
 - Node.js 20+
@@ -90,6 +117,7 @@ http://127.0.0.1:4172/reports/showcase/
 - pnpm / Corepack
 - Commander
 - Playwright
+- MCP TypeScript SDK
 - Vitest
 - ESLint
 
@@ -169,6 +197,25 @@ diff 输出包括：
 - issues、visited pages、executed actions、smoke route status 的摘要变化。
 
 匹配规则使用 issue type、canonical URL 和 normalized signal signature 构成的稳定 key，不按数组下标或 report-local id 对比。
+
+### Local MCP Tool Mode
+
+本地 MCP server 让 AI coding agent 可以从当前 checkout 调用 Bug Hunter Replay tools：
+
+```bash
+corepack pnpm mcp:server
+```
+
+见 [docs/mcp-server.md](docs/mcp-server.md) 和 [examples/mcp-config.json](examples/mcp-config.json)。
+
+可用工具：
+
+- `bughunter_smoke`
+- `bughunter_scan`
+- `bughunter_diff`
+- `bughunter_get_report`
+
+MCP 触发的浏览器工具默认拒绝公开远程目标，只允许 localhost 和 private-network 目标；同源和危险动作 guardrails 继续生效，并以结构化 safety error 返回拒绝原因。
 
 ## Demo Site
 
@@ -306,4 +353,4 @@ corepack pnpm audit
 
 ## 项目状态
 
-已审查实现现在已合并到 `main`。它包含 Phase 1 审计文档、Phase 2-5 功能链路、本地展示产物和通过的本地验证。项目已经可以作为 local-first 工程作品被审查。它尚未发布 npm，也尚未作为公开托管 demo 部署。
+早期已审查的作品集基线已经合并到 `main`，包含 Phase 1 审计文档和 Phase 2-5 功能链路。当前产品化工作，包括本地 Report Viewer 和 MCP tool mode，位于 `codex/mcp-tool-mode`，尚未合并到 `main`。下一步应由项目总监决定：从产品化分支链向 `main` 创建 PR、保留分支链作为审查证据，或另开独立 release / 部署 / npm / CI 任务。项目尚未发布 npm，也尚未作为公开托管 demo 部署。

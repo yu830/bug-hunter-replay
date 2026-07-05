@@ -24,6 +24,7 @@ The project is designed to show practical engineering signals:
 - reproducible Playwright specs;
 - smoke testing for key routes;
 - offline diffing between saved report JSON files;
+- local MCP tool mode for coding agents;
 - Vitest coverage and staged project documentation.
 
 ## What It Can Do
@@ -35,6 +36,7 @@ The project is designed to show practical engineering signals:
 | Evidence capture | Console errors, page errors, request failures, HTTP 4xx/5xx, slow requests, blank pages                  | Normalized issues and screenshots             |
 | `smoke`          | Fast route health checks without clicking discovered actions                                             | Same report format plus smoke summary         |
 | `diff`           | Offline comparison of two saved runs                                                                     | New, resolved, persistent issue groups        |
+| MCP mode         | Local AI-agent tool access to smoke, scan, diff, and report summary                                      | Structured local tool results                 |
 | Demo site        | Deterministic local showcase routes                                                                      | Reproducible sample reports                   |
 
 ## Portfolio Evidence
@@ -51,8 +53,13 @@ Verified local evidence is committed in this repository:
 - [Sample diff Markdown](examples/reports/diff-report.md)
 - [Showcase page screenshot](docs/images/showcase-page.png)
 - [Report overview screenshot](docs/images/report-overview.png)
+- [Report Viewer screenshot](docs/images/report-viewer.png)
 - [Architecture notes](docs/architecture.md)
 - [Report format notes](docs/report-format.md)
+- [Report schema and run index notes](docs/report-schema.md)
+- [Report viewer notes](docs/report-viewer.md)
+- [MCP server notes](docs/mcp-server.md)
+- [Example MCP config](examples/mcp-config.json)
 - [Safety boundary](docs/safety-boundary.md)
 - [Repository audit](docs/repository-audit.md)
 
@@ -82,6 +89,26 @@ If port `4172` is already in use, Vite prints the alternate local URL. The `127.
 
 ![Bug Hunter Replay report overview](docs/images/report-overview.png)
 
+## Open the Report Viewer
+
+The Report Viewer is a local-only interface for saved Bug Hunter Replay artifacts. It defaults to committed sample reports, tries `reports/index.json` when that generated file exists, and lets you select local `report.json` or `diff-report.json` files in the browser. Files are read locally; they are not uploaded.
+
+![Bug Hunter Replay Report Viewer](docs/images/report-viewer.png)
+
+Start it from the repository root:
+
+```bash
+corepack pnpm viewer
+```
+
+Then open:
+
+```text
+http://127.0.0.1:4174/viewer/
+```
+
+The viewer does not run hosted scans, crawl public sites, deploy anything, or publish an npm package. MCP mode is a separate local stdio server.
+
 ## Tech Stack
 
 - Node.js 20+
@@ -89,6 +116,7 @@ If port `4172` is already in use, Vite prints the alternate local URL. The `127.
 - pnpm / Corepack
 - Commander
 - Playwright
+- MCP TypeScript SDK
 - Vitest
 - ESLint
 
@@ -120,7 +148,7 @@ Run bounded exploration from another terminal:
 corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100 --no-trace
 ```
 
-The CLI prints the generated `report.json` path under `reports/<run-id>/`.
+The CLI prints the generated `report.json` path under `reports/<run-id>/` and updates the local `reports/index.json` run registry.
 
 ## Command Reference
 
@@ -169,6 +197,25 @@ Diff mode reads local JSON reports only. It reports:
 
 Issue matching uses a stable key derived from issue type, canonical URL, and normalized signal signature. It does not compare issues by array index or report-local id.
 
+### Local MCP Tool Mode
+
+The local MCP server lets an AI coding agent call Bug Hunter Replay tools from this checkout:
+
+```bash
+corepack pnpm mcp:server
+```
+
+See [docs/mcp-server.md](docs/mcp-server.md) and [examples/mcp-config.json](examples/mcp-config.json).
+
+Available tools:
+
+- `bughunter_smoke`
+- `bughunter_scan`
+- `bughunter_diff`
+- `bughunter_get_report`
+
+MCP-triggered browser tools refuse public remote targets by default. They allow localhost and private-network targets, keep same-origin and destructive-action guardrails, and return structured safety errors instead of hiding refusals.
+
 ## Demo Site
 
 The demo site is a lightweight local Node.js HTTP server with stable routes for showcasing the capture pipeline:
@@ -190,20 +237,22 @@ corepack pnpm demo-site -- --port 4173
 
 ## Report Output
 
-Each run creates a directory under `reports/`:
+Each run creates a directory under `reports/` and updates a generated local run index:
 
 ```text
-reports/<run-id>/
-  report.json
-  report.md
-  report.html
-  repro.spec.ts
-  screenshots/
-    initial.png
-    step-001-before.png
-    step-001-after.png
-  traces/
-    trace.zip
+reports/
+  index.json
+  <run-id>/
+    report.json
+    report.md
+    report.html
+    repro.spec.ts
+    screenshots/
+      initial.png
+      step-001-before.png
+      step-001-after.png
+    traces/
+      trace.zip
 ```
 
 `traces/trace.zip` is only written when trace collection is enabled. It is enabled by default and disabled with `--no-trace`.
@@ -216,6 +265,7 @@ Artifact roles:
 - `repro.spec.ts` - editable Playwright spec with assertions for supported captured signals and `test.step` notes for unstable signals.
 - `screenshots/` - initial and before/after step screenshots.
 - `traces/trace.zip` - Playwright trace for timeline-level debugging when enabled.
+- `reports/index.json` - generated local registry for `run`, `scan`, and `smoke` outputs. It is ignored by Git by default; `diff` does not write it because diff compares saved files offline.
 
 ## Repro Spec
 
@@ -305,4 +355,4 @@ corepack pnpm audit
 
 ## Project Status
 
-The reviewed implementation is now merged into `main`. It includes the Phase 1 audit documents and the Phase 2-5 implementation chain, with local showcase artifacts and passing local validation. The project is ready for review as a local-first portfolio project. It has not been published to npm or deployed as a hosted public demo.
+The earlier reviewed portfolio baseline has been merged into `main` with the Phase 1 audit documents and Phase 2-5 implementation chain. The current productization work, including the local Report Viewer and MCP tool mode, is on `codex/mcp-tool-mode` and has not yet been merged into `main`. The next step is a project-director decision: open a PR from the productization branch line to `main`, keep the branch chain as review evidence, or start a separate release/deployment/npm/CI task. The project has not been published to npm or deployed as a hosted public demo.
