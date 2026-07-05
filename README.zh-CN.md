@@ -353,4 +353,4 @@ corepack pnpm audit
 
 ## 项目状态
 
-已审查实现现在已合并到 `main`。它包含 Phase 1 审计文档、Phase 2-5 功能链路、本地展示产物和通过的本地验证。项目已经可以作为 local-first 工程作品被审查。它尚未发布 npm，也尚未作为公开托管 demo 部署。
+早期已审查的作品集基线已经合并到 `main`，包含 Phase 1 审计文档和 Phase 2-5 功能链路。当前产品化工作，包括本地 Report Viewer 和 MCP tool mode，位于 `codex/mcp-tool-mode`，尚未合并到 `main`。下一步应由项目总监决定：从产品化分支链向 `main` 创建 PR、保留分支链作为审查证据，或另开独立 release / 部署 / npm / CI 任务。项目尚未发布 npm，也尚未作为公开托管 demo 部署。

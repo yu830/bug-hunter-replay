@@ -355,4 +355,4 @@ corepack pnpm audit
 
 ## Project Status
 
-The reviewed implementation is now merged into `main`. It includes the Phase 1 audit documents and the Phase 2-5 implementation chain, with local showcase artifacts and passing local validation. The project is ready for review as a local-first portfolio project. It has not been published to npm or deployed as a hosted public demo.
+The earlier reviewed portfolio baseline has been merged into `main` with the Phase 1 audit documents and Phase 2-5 implementation chain. The current productization work, including the local Report Viewer and MCP tool mode, is on `codex/mcp-tool-mode` and has not yet been merged into `main`. The next step is a project-director decision: open a PR from the productization branch line to `main`, keep the branch chain as review evidence, or start a separate release/deployment/npm/CI task. The project has not been published to npm or deployed as a hosted public demo.
