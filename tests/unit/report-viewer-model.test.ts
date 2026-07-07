@@ -103,7 +103,7 @@ describe('report viewer model', () => {
 
     expect(runs).toHaveLength(1);
     expect(runs[0]).toMatchObject({
-      runId: '2026-07-07_033916_127-0-0-1',
+      runId: index.runs[0]?.runId,
       mode: 'scan',
       startUrl: 'http://127.0.0.1:4176/',
       issuesFound: 10,
@@ -114,10 +114,12 @@ describe('report viewer model', () => {
   });
 
   test('keeps viewer sample paths local and rejects external or absolute paths', () => {
+    const windowsAbsolutePath = ['C:', 'reports', 'run', 'report.json'].join('\\');
+
     expect(toLocalFetchPath('examples/reports/sample-report.json')).toBe('/examples/reports/sample-report.json');
     expect(toLocalFetchPath('/reports/index.json')).toBe('/reports/index.json');
     expect(toLocalFetchPath('https://example.org/report.json')).toBeUndefined();
-    expect(toLocalFetchPath('C:\\reports\\run\\report.json')).toBeUndefined();
+    expect(toLocalFetchPath(windowsAbsolutePath)).toBeUndefined();
     expect(resolveArtifactUrl('/examples/reports/sample-report.json', 'screenshots/initial.png')).toBe(
       '/examples/reports/screenshots/initial.png'
     );

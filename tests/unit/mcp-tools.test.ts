@@ -167,6 +167,7 @@ describe('MCP tool executors', () => {
   });
 
   test('returns sanitized grouped report summary without raw event dumps', async () => {
+    const sampleReport = JSON.parse(await readFile('examples/reports/sample-report.json', 'utf8')) as BugHunterReport;
     const result = await executeGetReportTool({
       reportJsonPath: 'examples/reports/sample-report.json'
     });
@@ -174,7 +175,7 @@ describe('MCP tool executors', () => {
 
     expect(structured.run).toMatchObject({
       mode: 'scan',
-      runId: '2026-07-07_033916_127-0-0-1'
+      runId: sampleReport.runId
     });
     expect(structured.summary).toMatchObject({
       visitedPages: 8,

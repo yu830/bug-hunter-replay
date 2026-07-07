@@ -4,18 +4,18 @@
     "path": "examples/reports/diff-baseline-report.json",
     "runId": "2026-07-01_000000_phase5-baseline",
     "startUrl": "http://127.0.0.1:4176/",
-    "startedAt": "2026-07-07T08:30:47.429Z",
-    "endedAt": "2026-07-07T08:30:47.429Z",
+    "startedAt": "2026-07-07T08:53:56.752Z",
+    "endedAt": "2026-07-07T08:53:56.752Z",
     "issuesFound": 6,
     "visitedPages": 3,
     "actionsExecuted": 5
   },
   "current": {
     "path": "examples/reports/sample-report.json",
-    "runId": "2026-07-07_083047_127-0-0-1",
+    "runId": "2026-07-07_085356_127-0-0-1",
     "startUrl": "http://127.0.0.1:4176/",
-    "startedAt": "2026-07-07T08:30:47.429Z",
-    "endedAt": "2026-07-07T08:31:02.402Z",
+    "startedAt": "2026-07-07T08:53:56.752Z",
+    "endedAt": "2026-07-07T08:54:11.702Z",
     "issuesFound": 10,
     "visitedPages": 8,
     "actionsExecuted": 16
@@ -55,7 +55,7 @@
             "Plan"
           ],
           "screenshot": "screenshots/step-014-after.png",
-          "timestamp": "2026-07-07T08:30:59.723Z",
+          "timestamp": "2026-07-07T08:54:09.032Z",
           "metadata": {
             "stepId": "action-16",
             "actionPath": [
@@ -87,11 +87,11 @@
             "Trigger network error"
           ],
           "screenshot": "screenshots/step-010-after.png",
-          "timestamp": "2026-07-07T08:30:56.344Z",
+          "timestamp": "2026-07-07T08:54:05.721Z",
           "metadata": {
             "method": "GET",
             "resourceType": "fetch",
-            "durationMs": 11,
+            "durationMs": 12,
             "stepId": "action-12",
             "actionPath": [
               "Trigger network error"
@@ -122,13 +122,13 @@
             "Trigger server error"
           ],
           "screenshot": "screenshots/step-011-after.png",
-          "timestamp": "2026-07-07T08:30:57.210Z",
+          "timestamp": "2026-07-07T08:54:06.539Z",
           "metadata": {
             "method": "GET",
             "resourceType": "fetch",
             "status": 500,
             "statusText": "Internal Server Error",
-            "durationMs": 13,
+            "durationMs": 14,
             "stepId": "action-13",
             "actionPath": [
               "Trigger server error"
@@ -142,26 +142,26 @@
       "type": "slow_request",
       "severity": "warning",
       "title": "Slow request",
-      "message": "Slow request: 155ms",
+      "message": "Slow request: 161ms",
       "url": "http://127.0.0.1:4176/slow-api",
       "count": 1,
       "examples": [
         {
           "id": "issue-9",
-          "dedupeKey": "slow_request:http://127.0.0.1:4176/slow-api:slow request: 155ms",
+          "dedupeKey": "slow_request:http://127.0.0.1:4176/slow-api:slow request: 161ms",
           "type": "slow_request",
           "severity": "warning",
           "title": "Slow request",
-          "message": "Slow request: 155ms",
+          "message": "Slow request: 161ms",
           "url": "http://127.0.0.1:4176/slow-api",
           "stepId": "action-14",
           "actionPath": [
             "Trigger slow API"
           ],
           "screenshot": "screenshots/step-012-after.png",
-          "timestamp": "2026-07-07T08:30:58.186Z",
+          "timestamp": "2026-07-07T08:54:07.553Z",
           "metadata": {
-            "durationMs": 155,
+            "durationMs": 161,
             "thresholdMs": 100,
             "method": "GET",
             "resourceType": "fetch"
@@ -191,7 +191,7 @@
             "Trigger blank page"
           ],
           "screenshot": "screenshots/step-016-after.png",
-          "timestamp": "2026-07-07T08:31:01.876Z",
+          "timestamp": "2026-07-07T08:54:11.180Z",
           "metadata": {
             "textLength": 0,
             "visibleElementCount": 0
@@ -221,7 +221,7 @@
           "actionPath": [
             "Legacy route smoke"
           ],
-          "timestamp": "2026-07-07T08:30:47.429Z"
+          "timestamp": "2026-07-07T08:53:56.752Z"
         }
       ]
     }
@@ -253,7 +253,7 @@
             "Trigger console error"
           ],
           "screenshot": "screenshots/step-008-after.png",
-          "timestamp": "2026-07-07T08:30:47.429Z",
+          "timestamp": "2026-07-07T08:53:56.752Z",
           "metadata": {
             "stepId": "action-10",
             "actionPath": [
@@ -276,7 +276,7 @@
             "Trigger console error"
           ],
           "screenshot": "screenshots/step-008-after.png",
-          "timestamp": "2026-07-07T08:30:54.617Z",
+          "timestamp": "2026-07-07T08:54:04.010Z",
           "metadata": {
             "stepId": "action-10",
             "actionPath": [
@@ -312,7 +312,7 @@
             "Trigger page error"
           ],
           "screenshot": "screenshots/step-009-after.png",
-          "timestamp": "2026-07-07T08:30:47.429Z",
+          "timestamp": "2026-07-07T08:53:56.752Z",
           "metadata": {
             "stepId": "action-11",
             "actionPath": [
@@ -335,7 +335,7 @@
             "Trigger page error"
           ],
           "screenshot": "screenshots/step-009-after.png",
-          "timestamp": "2026-07-07T08:30:55.494Z",
+          "timestamp": "2026-07-07T08:54:04.873Z",
           "metadata": {
             "stepId": "action-11",
             "actionPath": [
@@ -371,7 +371,7 @@
             "Trigger network error"
           ],
           "screenshot": "screenshots/step-010-after.png",
-          "timestamp": "2026-07-07T08:30:47.429Z",
+          "timestamp": "2026-07-07T08:53:56.752Z",
           "metadata": {
             "stepId": "action-12",
             "actionPath": [
@@ -394,7 +394,7 @@
             "Trigger network error"
           ],
           "screenshot": "screenshots/step-010-after.png",
-          "timestamp": "2026-07-07T08:30:56.345Z",
+          "timestamp": "2026-07-07T08:54:05.721Z",
           "metadata": {
             "stepId": "action-12",
             "actionPath": [
@@ -430,7 +430,7 @@
             "Trigger server error"
           ],
           "screenshot": "screenshots/step-011-after.png",
-          "timestamp": "2026-07-07T08:30:47.429Z",
+          "timestamp": "2026-07-07T08:53:56.752Z",
           "metadata": {
             "stepId": "action-13",
             "actionPath": [
@@ -453,7 +453,7 @@
             "Trigger server error"
           ],
           "screenshot": "screenshots/step-011-after.png",
-          "timestamp": "2026-07-07T08:30:57.211Z",
+          "timestamp": "2026-07-07T08:54:06.539Z",
           "metadata": {
             "stepId": "action-13",
             "actionPath": [
@@ -489,7 +489,7 @@
             "Email"
           ],
           "screenshot": "screenshots/step-013-after.png",
-          "timestamp": "2026-07-07T08:30:47.429Z",
+          "timestamp": "2026-07-07T08:53:56.752Z",
           "metadata": {
             "stepId": "action-15",
             "actionPath": [
@@ -512,7 +512,7 @@
             "Email"
           ],
           "screenshot": "screenshots/step-013-after.png",
-          "timestamp": "2026-07-07T08:30:58.883Z",
+          "timestamp": "2026-07-07T08:54:08.200Z",
           "metadata": {
             "stepId": "action-15",
             "actionPath": [

@@ -12,7 +12,7 @@ describe('report reader and schema validation', () => {
   test('reads committed sample report JSON with the current schema reader', async () => {
     const report = await readBugHunterReport('examples/reports/sample-report.json');
 
-    expect(report.runId).toBe('2026-07-07_033916_127-0-0-1');
+    expect(report.runId).toEqual(expect.stringMatching(/^20\d{2}-\d{2}-\d{2}_\d{6}_127-0-0-1$/));
     expect(report.startUrl).toBe('http://127.0.0.1:4176/');
     expect(reportSchemaVersion(report)).toBe(REPORT_SCHEMA_VERSION);
     expect(report.summary.issuesFound).toBe(report.issues.length);

@@ -3,7 +3,7 @@
 ## Summary
 
 - Baseline run: 2026-07-01_000000_phase5-baseline
-- Current run: 2026-07-07_083047_127-0-0-1
+- Current run: 2026-07-07_085356_127-0-0-1
 - New issues: 5
 - Resolved issues: 1
 - Persistent issues: 5
@@ -19,7 +19,7 @@
 | console_error | warning | 1 | http://127.0.0.1:4176/ | demo plan selected |
 | request_failed | error | 1 | http://127.0.0.1:4176/network-fail | net::ERR_EMPTY_RESPONSE |
 | http_5xx | error | 1 | http://127.0.0.1:4176/server-error | Internal Server Error |
-| slow_request | warning | 1 | http://127.0.0.1:4176/slow-api | Slow request: 155ms |
+| slow_request | warning | 1 | http://127.0.0.1:4176/slow-api | Slow request: 161ms |
 | blank_page | error | 1 | http://127.0.0.1:4176/ | Blank page detected |
 
 ## Resolved Issues
