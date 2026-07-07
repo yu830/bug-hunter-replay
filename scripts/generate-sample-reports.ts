@@ -1,4 +1,4 @@
-import { cp, mkdir, rm } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Server } from 'node:http';
@@ -8,6 +8,8 @@ import { diffReports, writeDiffArtifacts } from '../src/commands/diff.js';
 import { writeHtmlReport } from '../src/report/html_report.js';
 import { writeJsonReport } from '../src/report/json_report.js';
 import { writeMarkdownReport } from '../src/report/markdown_report.js';
+import { withReportContractViews } from '../src/report/report_contract.js';
+import { runIndexEntryFromReport, RUN_INDEX_SCHEMA_VERSION } from '../src/report/run_index.js';
 import { writeReproSpec } from '../src/report/repro_spec.js';
 import { startDemoSiteServer } from '../tests/fixtures/demo-site/server.js';
 import type { BugHunterReport, CapturedIssue } from '../src/types/report.js';
@@ -15,6 +17,7 @@ import type { BugHunterReport, CapturedIssue } from '../src/types/report.js';
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const examplesRoot = join(repoRoot, 'examples', 'reports');
 const generatedRoot = join(examplesRoot, '.generated');
+const reportsRoot = join(repoRoot, 'reports');
 const sampleDemoPort = 4176;
 
 async function main(): Promise<void> {
@@ -55,6 +58,7 @@ async function main(): Promise<void> {
     await writeReproSpec(sampleReport, join(examplesRoot, 'repro.spec.ts'));
     await writeJsonReport(baselineReport, join(examplesRoot, 'diff-baseline-report.json'));
     await writeDiffArtifacts(diffReport, examplesRoot);
+    await writeSampleRunIndex(sampleReport);
 
     console.log(`Sample reports generated from ${startUrl}`);
     console.log(relative(repoRoot, join(examplesRoot, 'sample-report.json')));
@@ -70,8 +74,25 @@ async function main(): Promise<void> {
   }
 }
 
+async function writeSampleRunIndex(report: BugHunterReport): Promise<void> {
+  await mkdir(reportsRoot, { recursive: true });
+  await writeFile(
+    join(reportsRoot, 'index.json'),
+    `${JSON.stringify(
+      {
+        schemaVersion: RUN_INDEX_SCHEMA_VERSION,
+        updatedAt: report.endedAt,
+        runs: [runIndexEntryFromReport(report, 'scan')]
+      },
+      null,
+      2
+    )}\n`,
+    'utf8'
+  );
+}
+
 function normalizeSampleReport(report: BugHunterReport): BugHunterReport {
-  return {
+  return withReportContractViews({
     ...report,
     config: {
       ...report.config,
@@ -84,7 +105,7 @@ function normalizeSampleReport(report: BugHunterReport): BugHunterReport {
       reportHtmlPath: 'examples/reports/sample-report.html',
       reproSpecPath: 'examples/reports/repro.spec.ts'
     }
-  };
+  });
 }
 
 function createDiffBaselineReport(report: BugHunterReport): BugHunterReport {
@@ -106,7 +127,7 @@ function createDiffBaselineReport(report: BugHunterReport): BugHunterReport {
   };
   const issues = [...persistentIssues, resolvedIssue];
 
-  return {
+  return withReportContractViews({
     ...report,
     runId: '2026-07-01_000000_phase5-baseline',
     endedAt: report.startedAt,
@@ -126,7 +147,7 @@ function createDiffBaselineReport(report: BugHunterReport): BugHunterReport {
       reportHtmlPath: 'fixture-only:baseline-html-not-generated',
       reproSpecPath: 'fixture-only:baseline-repro-not-generated'
     }
-  };
+  });
 }
 
 function closeServer(server: Server): Promise<void> {

@@ -51,8 +51,12 @@ Verified local evidence is committed in this repository:
 - [Sample diff Markdown](examples/reports/diff-report.md)
 - [Showcase page screenshot](docs/images/showcase-page.png)
 - [Report overview screenshot](docs/images/report-overview.png)
+- [Report Viewer screenshot](docs/images/report-viewer.png)
 - [Architecture notes](docs/architecture.md)
 - [Report format notes](docs/report-format.md)
+- [Report schema and run index notes](docs/report-schema.md)
+- [Report viewer notes](docs/report-viewer.md)
+- [Limitations and non-goals](docs/limitations.md)
 - [Safety boundary](docs/safety-boundary.md)
 - [Repository audit](docs/repository-audit.md)
 
@@ -81,6 +85,26 @@ If port `4172` is already in use, Vite prints the alternate local URL. The `127.
 ## Report Preview
 
 ![Bug Hunter Replay report overview](docs/images/report-overview.png)
+
+## Open the Report Viewer
+
+The Report Viewer is a local-only interface for saved Bug Hunter Replay artifacts. It defaults to the committed sample run index at `reports/index.json`, falls back to committed sample reports, and lets you select local `report.json` or `diff-report.json` files in the browser. Files are read locally; they are not uploaded.
+
+![Bug Hunter Replay Report Viewer](docs/images/report-viewer.png)
+
+Start it from the repository root:
+
+```bash
+corepack pnpm viewer
+```
+
+Then open:
+
+```text
+http://127.0.0.1:4174/viewer/
+```
+
+The viewer does not run hosted scans, crawl public sites, deploy anything, or publish an npm package.
 
 ## Tech Stack
 
@@ -120,7 +144,7 @@ Run bounded exploration from another terminal:
 corepack pnpm dev -- run http://127.0.0.1:4173/ --max-depth 2 --max-actions 16 --slow-threshold 100 --no-trace
 ```
 
-The CLI prints the generated `report.json` path under `reports/<run-id>/`.
+The CLI prints the generated `report.json` path under `reports/<run-id>/` and updates the local `reports/index.json` run registry.
 
 ## Command Reference
 
@@ -169,6 +193,10 @@ Diff mode reads local JSON reports only. It reports:
 
 Issue matching uses a stable key derived from issue type, canonical URL, and normalized signal signature. It does not compare issues by array index or report-local id.
 
+### Future Agent Tooling
+
+MCP tool mode is planned for a later phase and is not part of this Report Viewer milestone.
+
 ## Demo Site
 
 The demo site is a lightweight local Node.js HTTP server with stable routes for showcasing the capture pipeline:
@@ -190,20 +218,22 @@ corepack pnpm demo-site -- --port 4173
 
 ## Report Output
 
-Each run creates a directory under `reports/`:
+Each run creates a directory under `reports/` and updates a generated local run index:
 
 ```text
-reports/<run-id>/
-  report.json
-  report.md
-  report.html
-  repro.spec.ts
-  screenshots/
-    initial.png
-    step-001-before.png
-    step-001-after.png
-  traces/
-    trace.zip
+reports/
+  index.json
+  <run-id>/
+    report.json
+    report.md
+    report.html
+    repro.spec.ts
+    screenshots/
+      initial.png
+      step-001-before.png
+      step-001-after.png
+    traces/
+      trace.zip
 ```
 
 `traces/trace.zip` is only written when trace collection is enabled. It is enabled by default and disabled with `--no-trace`.
@@ -216,6 +246,7 @@ Artifact roles:
 - `repro.spec.ts` - editable Playwright spec with assertions for supported captured signals and `test.step` notes for unstable signals.
 - `screenshots/` - initial and before/after step screenshots.
 - `traces/trace.zip` - Playwright trace for timeline-level debugging when enabled.
+- `reports/index.json` - local run registry for `run`, `scan`, and `smoke` outputs. The repository commits a sanitized sample index for the viewer; generated run directories remain ignored by Git. `diff` does not write the index because diff compares saved files offline.
 
 ## Repro Spec
 
@@ -305,4 +336,4 @@ corepack pnpm audit
 
 ## Project Status
 
-The reviewed implementation is now merged into `main`. It includes the Phase 1 audit documents and the Phase 2-5 implementation chain, with local showcase artifacts and passing local validation. The project is ready for review as a local-first portfolio project. It has not been published to npm or deployed as a hosted public demo.
+This repository is a local-first toolkit, not a hosted service. The CLI, local Report Viewer, committed sample artifacts, report schema reader, run index writer, and diff mode are implemented in the repository. It has not been published to npm or deployed as a hosted public demo, scanner, crawler, or production QA platform.

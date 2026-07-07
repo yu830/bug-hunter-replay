@@ -9,7 +9,10 @@ import { captureActionScreenshot } from '../capture/screenshot.js';
 import { writeHtmlReport } from '../report/html_report.js';
 import { writeJsonReport } from '../report/json_report.js';
 import { writeMarkdownReport } from '../report/markdown_report.js';
+import { buildReportActionTimeline, buildReportIssueGroups } from '../report/report_contract.js';
 import { writeReproSpec } from '../report/repro_spec.js';
+import { updateRunIndex } from '../report/run_index.js';
+import { REPORT_SCHEMA_VERSION } from '../report/schema.js';
 import { collectVisitedPages } from '../report/visited_pages.js';
 import { createRunDirectory } from '../storage/run-directory.js';
 import type { ActionStep } from '../types/action.js';
@@ -189,6 +192,7 @@ export async function runSmoke(
   const routesSkipped = routesWithIssueCounts.filter((route) => route.status === 'skipped').length;
   const endedAt = new Date();
   const report: BugHunterReport = {
+    schemaVersion: REPORT_SCHEMA_VERSION,
     mode: 'smoke',
     runId: runDirectory.runId,
     startUrl,
@@ -201,6 +205,8 @@ export async function runSmoke(
       issuesFound: issues.length,
       networkEventsCaptured: networkEvents.length
     },
+    issueGroups: buildReportIssueGroups(issues),
+    actionTimeline: buildReportActionTimeline(actions),
     visitedPages: collectVisitedPages(startUrl, actions),
     actions,
     issues,
@@ -233,6 +239,7 @@ export async function runSmoke(
     writeHtmlReport(report, reportHtmlPath),
     writeReproSpec(report, reproSpecPath)
   ]);
+  await updateRunIndex(report, 'smoke');
 
   return report;
 }

@@ -13,7 +13,23 @@ export default tseslint.config(
       sourceType: 'module',
       globals: {
         console: 'readonly',
-        process: 'readonly'
+        document: 'readonly',
+        Event: 'readonly',
+        fetch: 'readonly',
+        FileReader: 'readonly',
+        HTMLButtonElement: 'readonly',
+        HTMLDivElement: 'readonly',
+        HTMLElement: 'readonly',
+        HTMLHeadingElement: 'readonly',
+        HTMLInputElement: 'readonly',
+        HTMLPreElement: 'readonly',
+        HTMLSpanElement: 'readonly',
+        KeyboardEvent: 'readonly',
+        Node: 'readonly',
+        process: 'readonly',
+        Response: 'readonly',
+        Text: 'readonly',
+        window: 'readonly'
       }
     },
     rules: {

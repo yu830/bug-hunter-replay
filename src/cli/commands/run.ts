@@ -10,7 +10,10 @@ import { attachBrowserRecorder, createNavigationErrorEvent } from '../../core/re
 import { writeHtmlReport } from '../../report/html_report.js';
 import { writeJsonReport } from '../../report/json_report.js';
 import { writeMarkdownReport } from '../../report/markdown_report.js';
+import { buildReportActionTimeline, buildReportIssueGroups } from '../../report/report_contract.js';
 import { writeReproSpec } from '../../report/repro_spec.js';
+import { updateRunIndex } from '../../report/run_index.js';
+import { REPORT_SCHEMA_VERSION } from '../../report/schema.js';
 import { collectVisitedPages } from '../../report/visited_pages.js';
 import type { ActionStep } from '../../types/action.js';
 import { DEFAULT_RUN_CONFIG, type BugHunterRunConfig } from '../../types/config.js';
@@ -108,6 +111,7 @@ export async function runBugHunter(
   });
   const endedAt = new Date();
   const report: BugHunterReport = {
+    schemaVersion: REPORT_SCHEMA_VERSION,
     mode: 'scan',
     runId: runDirectory.runId,
     startUrl,
@@ -120,6 +124,8 @@ export async function runBugHunter(
       issuesFound: issues.length,
       networkEventsCaptured: networkEvents.length
     },
+    issueGroups: buildReportIssueGroups(issues),
+    actionTimeline: buildReportActionTimeline(actions),
     visitedPages: collectVisitedPages(startUrl, actions),
     actions,
     issues,
@@ -141,6 +147,7 @@ export async function runBugHunter(
     writeHtmlReport(report, reportHtmlPath),
     writeReproSpec(report, reproSpecPath)
   ]);
+  await updateRunIndex(report, 'scan');
 
   return report;
 }

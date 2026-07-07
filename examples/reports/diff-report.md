@@ -3,11 +3,11 @@
 ## Summary
 
 - Baseline run: 2026-07-01_000000_phase5-baseline
-- Current run: 2026-07-01_153548_127-0-0-1
-- New issues: 6
+- Current run: 2026-07-07_100823_127-0-0-1
+- New issues: 5
 - Resolved issues: 1
 - Persistent issues: 5
-- Issue delta: +5
+- Issue delta: +4
 - Visited page delta: +5
 - Actions executed delta: +11
 - Smoke route changes: 0
@@ -17,10 +17,9 @@
 | Type | Severity | Count | URL | Message |
 | --- | --- | ---: | --- | --- |
 | console_error | warning | 1 | http://127.0.0.1:4176/ | demo plan selected |
-| slow_request | warning | 1 | http://127.0.0.1:4176/ | Slow request: 3995ms |
 | request_failed | error | 1 | http://127.0.0.1:4176/network-fail | net::ERR_EMPTY_RESPONSE |
 | http_5xx | error | 1 | http://127.0.0.1:4176/server-error | Internal Server Error |
-| slow_request | warning | 1 | http://127.0.0.1:4176/slow-api | Slow request: 167ms |
+| slow_request | warning | 1 | http://127.0.0.1:4176/slow-api | Slow request: 152ms |
 | blank_page | error | 1 | http://127.0.0.1:4176/ | Blank page detected |
 
 ## Resolved Issues

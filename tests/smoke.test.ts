@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterEach, describe, expect, test } from 'vitest';
 
 import { buildSmokeTargets, parseSmokeRoutes, runSmoke } from '../src/commands/smoke.js';
+import { readRunIndex } from '../src/report/run_index.js';
 import { startDemoSiteServer } from './fixtures/demo-site/server.js';
 import type { Server } from 'node:http';
 import type { BugHunterReport } from '../src/types/report.js';
@@ -140,6 +141,22 @@ describe('smoke mode report generation', () => {
     expect(htmlReport).toContain('smoke');
     expect(htmlReport).toContain('Smoke routes checked');
     expect(htmlReport).toContain('Smoke Routes');
+
+    const index = await readRunIndex(join(outputRoot, 'index.json'));
+    expect(index.runs).toHaveLength(1);
+    expect(index.runs[0]).toMatchObject({
+      runId: persistedReport.runId,
+      mode: 'smoke',
+      startUrl,
+      issuesFound: persistedReport.summary.issuesFound,
+      actionsDiscovered: 0,
+      actionsExecuted: 0,
+      networkEventsCaptured: persistedReport.summary.networkEventsCaptured,
+      reportJsonPath: persistedReport.artifacts.reportJsonPath,
+      reportMarkdownPath: persistedReport.artifacts.reportMarkdownPath,
+      reportHtmlPath: persistedReport.artifacts.reportHtmlPath,
+      reproSpecPath: persistedReport.artifacts.reproSpecPath
+    });
   });
 });
 

@@ -109,5 +109,5 @@ as run and smoke reports.
 This document covers the current safety defaults. Evidence capture, report
 generation, repro specs, and smoke mode must not weaken these defaults. Diff
 mode is limited to offline report comparison. Automated baselining, CI gating,
-hosted portfolio pages, and deployment polish are outside this safety boundary
-unless explicitly scoped in a reviewed phase.
+hosted portfolio pages, agent-facing tools, and deployment polish are outside
+this safety boundary unless explicitly scoped in a reviewed phase.

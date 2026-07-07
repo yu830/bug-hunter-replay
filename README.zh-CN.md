@@ -52,8 +52,11 @@ AI 生成页面、快速 demo 和作品集项目经常出现一些小但关键�
 - [示例 diff Markdown](examples/reports/diff-report.md)
 - [展示页截图](docs/images/showcase-page.png)
 - [报告截图预览](docs/images/report-overview.png)
+- [Report Viewer 截图](docs/images/report-viewer.png)
 - [架构说明](docs/architecture.md)
 - [报告格式说明](docs/report-format.md)
+- [报告 schema 与 run index 说明](docs/report-schema.md)
+- [Report Viewer 说明](docs/report-viewer.md)
 - [安全边界说明](docs/safety-boundary.md)
 - [仓库审计记录](docs/repository-audit.md)
 
@@ -82,6 +85,26 @@ http://127.0.0.1:4172/reports/showcase/
 ## 报告预览
 
 ![Bug Hunter Replay report overview](docs/images/report-overview.png)
+
+## 打开 Report Viewer
+
+Report Viewer 是本地查看已保存 Bug Hunter Replay artifacts 的界面。默认展示已提交的 sample report；当本地运行生成 `reports/index.json` 时，会尝试读取该索引；也可以通过浏览器文件选择器选择本地 `report.json` 或 `diff-report.json`。文件只在本地浏览器中读取，不上传。
+
+![Bug Hunter Replay Report Viewer](docs/images/report-viewer.png)
+
+在仓库根目录运行：
+
+```bash
+corepack pnpm viewer
+```
+
+然后打开：
+
+```text
+http://127.0.0.1:4174/viewer/
+```
+
+viewer 不执行托管扫描、不爬取公开网站、不部署、不发布 npm。
 
 ## 技术栈
 
@@ -169,6 +192,10 @@ diff 输出包括：
 - issues、visited pages、executed actions、smoke route status 的摘要变化。
 
 匹配规则使用 issue type、canonical URL 和 normalized signal signature 构成的稳定 key，不按数组下标或 report-local id 对比。
+
+### 未来 Agent Tooling
+
+MCP tool mode 计划放到后续阶段，不属于本次 Report Viewer milestone。
 
 ## Demo Site
 
@@ -306,4 +333,4 @@ corepack pnpm audit
 
 ## 项目状态
 
-已审查实现现在已合并到 `main`。它包含 Phase 1 审计文档、Phase 2-5 功能链路、本地展示产物和通过的本地验证。项目已经可以作为 local-first 工程作品被审查。它尚未发布 npm，也尚未作为公开托管 demo 部署。
+本仓库是 local-first toolkit，不是 hosted service。当前已实现 CLI、本地 Report Viewer、committed sample artifacts、report schema reader、run index writer 和 diff mode。项目尚未发布 npm，也尚未作为公开托管 demo、scanner、crawler 或 production QA platform 部署。

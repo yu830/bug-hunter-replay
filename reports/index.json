@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-07-07T10:08:38.672Z",
+  "runs": [
+    {
+      "runId": "2026-07-07_100823_127-0-0-1",
+      "mode": "scan",
+      "target": "http://127.0.0.1:4176/",
+      "startUrl": "http://127.0.0.1:4176/",
+      "startedAt": "2026-07-07T10:08:23.569Z",
+      "endedAt": "2026-07-07T10:08:38.672Z",
+      "issuesFound": 10,
+      "actionsDiscovered": 21,
+      "actionsExecuted": 16,
+      "networkEventsCaptured": 30,
+      "artifactPaths": {
+        "reportJsonPath": "examples/reports/sample-report.json",
+        "reportMarkdownPath": "examples/reports/sample-report.md",
+        "reportHtmlPath": "examples/reports/sample-report.html",
+        "reproSpecPath": "examples/reports/repro.spec.ts"
+      },
+      "reportJsonPath": "examples/reports/sample-report.json",
+      "reportMarkdownPath": "examples/reports/sample-report.md",
+      "reportHtmlPath": "examples/reports/sample-report.html",
+      "reproSpecPath": "examples/reports/repro.spec.ts"
+    }
+  ]
+}
