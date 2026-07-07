@@ -72,6 +72,8 @@ export function validateReport(value: unknown, label: string): BugHunterReport {
   const issues = requireArray(value, 'issues', label);
 
   issues.forEach((issue, index) => validateIssue(issue, `${label}.issues[${index}]`));
+  validateOptionalIssueGroups(value, label);
+  validateOptionalActionTimeline(value, label);
   validateOptionalArtifacts(value, label);
   validateOptionalSmoke(value, label);
 
@@ -96,6 +98,70 @@ function validateIssue(value: unknown, label: string): void {
   requireString(value, 'title', label);
   requireString(value, 'message', label);
   requireString(value, 'url', label);
+}
+
+function validateOptionalIssueGroups(value: Record<string, unknown>, label: string): void {
+  if (!('issueGroups' in value)) {
+    return;
+  }
+
+  requireArray(value, 'issueGroups', label).forEach((group, index) => {
+    const groupLabel = `${label}.issueGroups[${index}]`;
+    if (!isRecord(group)) {
+      throw new Error(`${groupLabel} must be an object`);
+    }
+
+    const type = requireString(group, 'type', groupLabel);
+    if (!ISSUE_TYPES.has(type as CapturedIssueType)) {
+      throw new Error(`${groupLabel}.type has unsupported issue type '${type}'`);
+    }
+    const highestSeverity = requireString(group, 'highestSeverity', groupLabel);
+    if (!ISSUE_SEVERITIES.has(highestSeverity as CapturedIssueSeverity)) {
+      throw new Error(`${groupLabel}.highestSeverity has unsupported severity '${highestSeverity}'`);
+    }
+    requireNumber(group, 'count', groupLabel);
+    requireArray(group, 'issueIds', groupLabel).forEach((issueId, issueIndex) =>
+      requireArrayString(issueId, `${groupLabel}.issueIds[${issueIndex}]`)
+    );
+    if ('severityCounts' in group && !isRecord(group.severityCounts)) {
+      throw new Error(`${groupLabel}.severityCounts must be an object`);
+    }
+  });
+}
+
+function validateOptionalActionTimeline(value: Record<string, unknown>, label: string): void {
+  if (!('actionTimeline' in value)) {
+    return;
+  }
+
+  requireArray(value, 'actionTimeline', label).forEach((action, index) => {
+    const actionLabel = `${label}.actionTimeline[${index}]`;
+    if (!isRecord(action)) {
+      throw new Error(`${actionLabel} must be an object`);
+    }
+
+    requireString(action, 'id', actionLabel);
+    requireNumber(action, 'index', actionLabel);
+    requireString(action, 'type', actionLabel);
+    requireString(action, 'label', actionLabel);
+    requireString(action, 'status', actionLabel);
+    requireString(action, 'urlBefore', actionLabel);
+    if ('urlAfter' in action) {
+      requireString(action, 'urlAfter', actionLabel);
+    }
+    if ('screenshotBefore' in action) {
+      requireString(action, 'screenshotBefore', actionLabel);
+    }
+    if ('screenshotAfter' in action) {
+      requireString(action, 'screenshotAfter', actionLabel);
+    }
+    if ('skipReason' in action) {
+      requireString(action, 'skipReason', actionLabel);
+    }
+    if ('errorMessage' in action) {
+      requireString(action, 'errorMessage', actionLabel);
+    }
+  });
 }
 
 function validateOptionalArtifacts(value: Record<string, unknown>, label: string): void {

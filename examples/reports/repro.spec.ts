@@ -162,32 +162,7 @@ test('reproduces issue-6 console_error', async ({ page }) => {
   expect(consoleErrors.some(message => message.includes('demo plan selected'))).toBe(true);
 });
 
-test('reproduces issue-7 slow_request', async ({ page }) => {
-  const consoleErrors: string[] = [];
-  const pageErrors: string[] = [];
-  const failedRequests: string[] = [];
-  const responseStatuses: Array<{ url: string; status: number }> = [];
-  const requestStarts = new Map<string, number>();
-  const slowRequests: Array<{ url: string; durationMs: number }> = [];
-  page.on('console', msg => {
-    if (msg.type() === 'error') consoleErrors.push(msg.text());
-  });
-  page.on('pageerror', error => pageErrors.push(error.message));
-  page.on('request', request => requestStarts.set(request.url(), Date.now()));
-  page.on('requestfailed', request => failedRequests.push(request.url()));
-  page.on('response', response => {
-    responseStatuses.push({ url: response.url(), status: response.status() });
-    const startedAt = requestStarts.get(response.url());
-    if (startedAt !== undefined) slowRequests.push({ url: response.url(), durationMs: Date.now() - startedAt });
-  });
-
-  await page.goto('http://127.0.0.1:4176/');
-  await page.waitForTimeout(300);
-  await page.screenshot({ path: 'repro-screenshot.png', fullPage: true });
-  expect(slowRequests.some(request => request.durationMs > 100)).toBe(true);
-});
-
-test('reproduces issue-8 request_failed', async ({ page }) => {
+test('reproduces issue-7 request_failed', async ({ page }) => {
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
   const failedRequests: string[] = [];
@@ -213,7 +188,7 @@ test('reproduces issue-8 request_failed', async ({ page }) => {
   expect(failedRequests.length).toBeGreaterThan(0);
 });
 
-test('reproduces issue-9 http_5xx', async ({ page }) => {
+test('reproduces issue-8 http_5xx', async ({ page }) => {
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
   const failedRequests: string[] = [];
@@ -239,7 +214,7 @@ test('reproduces issue-9 http_5xx', async ({ page }) => {
   expect(responseStatuses.some(response => response.status === 500)).toBe(true);
 });
 
-test('reproduces issue-10 slow_request', async ({ page }) => {
+test('reproduces issue-9 slow_request', async ({ page }) => {
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
   const failedRequests: string[] = [];
@@ -265,7 +240,7 @@ test('reproduces issue-10 slow_request', async ({ page }) => {
   expect(slowRequests.some(request => request.durationMs > 100)).toBe(true);
 });
 
-test('reproduces issue-11 blank_page', async ({ page }) => {
+test('reproduces issue-10 blank_page', async ({ page }) => {
   const consoleErrors: string[] = [];
   const pageErrors: string[] = [];
   const failedRequests: string[] = [];

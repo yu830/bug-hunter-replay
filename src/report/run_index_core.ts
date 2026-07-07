@@ -5,6 +5,7 @@ export type RunIndexMode = 'run' | 'scan' | 'smoke';
 export interface RunIndexEntry {
   runId: string;
   mode: RunIndexMode;
+  target: string;
   startUrl: string;
   startedAt: string;
   endedAt: string;
@@ -12,6 +13,15 @@ export interface RunIndexEntry {
   actionsDiscovered: number;
   actionsExecuted: number;
   networkEventsCaptured: number;
+  artifactPaths: RunIndexArtifactPaths;
+  reportJsonPath: string;
+  reportMarkdownPath: string;
+  reportHtmlPath: string;
+  reproSpecPath: string;
+  tracePath?: string;
+}
+
+export interface RunIndexArtifactPaths {
   reportJsonPath: string;
   reportMarkdownPath: string;
   reportHtmlPath: string;
@@ -47,38 +57,117 @@ export function validateRunIndex(value: unknown, label: string): RunIndex {
     throw new Error(`${label}.schemaVersion ${schemaVersion} is not supported`);
   }
 
-  requireString(value, 'updatedAt', label);
-  const runs = requireArray(value, 'runs', label);
-  runs.forEach((run, index) => validateRunIndexEntry(run, `${label}.runs[${index}]`));
+  const updatedAt = requireString(value, 'updatedAt', label);
+  const runs = requireArray(value, 'runs', label).map((run, index) =>
+    validateRunIndexEntry(run, `${label}.runs[${index}]`)
+  );
 
-  return value as unknown as RunIndex;
+  return {
+    schemaVersion,
+    updatedAt,
+    runs
+  };
 }
 
-function validateRunIndexEntry(value: unknown, label: string): void {
+function validateRunIndexEntry(value: unknown, label: string): RunIndexEntry {
   if (!isRecord(value)) {
     throw new Error(`${label} must be an object`);
   }
 
-  requireString(value, 'runId', label);
+  const runId = requireString(value, 'runId', label);
   const mode = requireString(value, 'mode', label);
   if (mode !== 'run' && mode !== 'scan' && mode !== 'smoke') {
     throw new Error(`${label}.mode has unsupported mode '${mode}'`);
   }
 
-  requireString(value, 'startUrl', label);
-  requireString(value, 'startedAt', label);
-  requireString(value, 'endedAt', label);
-  requireNumber(value, 'issuesFound', label);
-  requireNumber(value, 'actionsDiscovered', label);
-  requireNumber(value, 'actionsExecuted', label);
-  requireNumber(value, 'networkEventsCaptured', label);
-  requireString(value, 'reportJsonPath', label);
-  requireString(value, 'reportMarkdownPath', label);
-  requireString(value, 'reportHtmlPath', label);
-  requireString(value, 'reproSpecPath', label);
+  const startUrl = requireString(value, 'startUrl', label);
+  const target = 'target' in value ? requireString(value, 'target', label) : startUrl;
+  const startedAt = requireString(value, 'startedAt', label);
+  const endedAt = requireString(value, 'endedAt', label);
+  const issuesFound = requireNumber(value, 'issuesFound', label);
+  const actionsDiscovered = requireNumber(value, 'actionsDiscovered', label);
+  const actionsExecuted = requireNumber(value, 'actionsExecuted', label);
+  const networkEventsCaptured = requireNumber(value, 'networkEventsCaptured', label);
+  const reportJsonPath = requireString(value, 'reportJsonPath', label);
+  const reportMarkdownPath = requireString(value, 'reportMarkdownPath', label);
+  const reportHtmlPath = requireString(value, 'reportHtmlPath', label);
+  const reproSpecPath = requireString(value, 'reproSpecPath', label);
+  const artifactPaths =
+    'artifactPaths' in value
+      ? validateArtifactPaths(requireRecord(value, 'artifactPaths', label), `${label}.artifactPaths`)
+      : { reportJsonPath, reportMarkdownPath, reportHtmlPath, reproSpecPath };
+
   if ('tracePath' in value) {
-    requireString(value, 'tracePath', label);
+    const tracePath = requireString(value, 'tracePath', label);
+    return {
+      runId,
+      mode,
+      target,
+      startUrl,
+      startedAt,
+      endedAt,
+      issuesFound,
+      actionsDiscovered,
+      actionsExecuted,
+      networkEventsCaptured,
+      artifactPaths: { ...artifactPaths, tracePath: artifactPaths.tracePath ?? tracePath },
+      reportJsonPath,
+      reportMarkdownPath,
+      reportHtmlPath,
+      reproSpecPath,
+      tracePath
+    };
   }
+
+  return {
+    runId,
+    mode,
+    target,
+    startUrl,
+    startedAt,
+    endedAt,
+    issuesFound,
+    actionsDiscovered,
+    actionsExecuted,
+    networkEventsCaptured,
+    artifactPaths,
+    reportJsonPath,
+    reportMarkdownPath,
+    reportHtmlPath,
+    reproSpecPath
+  };
+}
+
+function validateArtifactPaths(value: Record<string, unknown>, label: string): RunIndexArtifactPaths {
+  const reportJsonPath = requireString(value, 'reportJsonPath', label);
+  const reportMarkdownPath = requireString(value, 'reportMarkdownPath', label);
+  const reportHtmlPath = requireString(value, 'reportHtmlPath', label);
+  const reproSpecPath = requireString(value, 'reproSpecPath', label);
+  if ('tracePath' in value) {
+    return {
+      reportJsonPath,
+      reportMarkdownPath,
+      reportHtmlPath,
+      reproSpecPath,
+      tracePath: requireString(value, 'tracePath', label)
+    };
+  }
+
+  return {
+    reportJsonPath,
+    reportMarkdownPath,
+    reportHtmlPath,
+    reproSpecPath
+  };
+}
+
+function requireRecord(source: Record<string, unknown>, key: string, label: string): Record<string, unknown> {
+  const value = source[key];
+  if (!isRecord(value)) {
+    throw new Error(`${label}.${key} must be an object`);
+  }
+
+  return value;
 }
 
 function requireArray(source: Record<string, unknown>, key: string, label: string): unknown[] {

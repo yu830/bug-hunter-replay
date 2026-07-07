@@ -29,6 +29,8 @@ Required core fields for the current reader:
 - `startUrl`: URL supplied to `run`, `scan`, or `smoke`.
 - `startedAt` / `endedAt`: ISO timestamps for the validation run.
 - `summary`: aggregate counts for discovered actions, executed actions, issues found, and captured network events.
+- `issueGroups`: optional generated grouping by issue type, count, highest severity, issue ids, and severity counts.
+- `actionTimeline`: optional generated compact timeline with action id, index, type, label, status, URL transition, screenshot references, skip reason, and error message.
 - `visitedPages`: URLs reached or checked during the run.
 - `actions`: action timeline. In smoke mode this records route navigation actions only.
 - `issues`: normalized issue list.
@@ -67,7 +69,7 @@ Smoke mode does not click discovered page actions and does not bypass login or c
 reports/index.json
 ```
 
-The index is a generated runtime artifact and remains ignored by Git by default. Tests use temporary output directories instead of committing generated indexes.
+The index is a generated runtime artifact for day-to-day runs. The repository also commits a sanitized sample `reports/index.json` that points to committed sample reports so the local Report Viewer works from a clean checkout. Tests use temporary output directories for writer behavior.
 
 Current index shape:
 
@@ -78,6 +80,7 @@ Current index shape:
   runs: Array<{
     runId: string,
     mode: 'run' | 'scan' | 'smoke',
+    target: string,
     startUrl: string,
     startedAt: string,
     endedAt: string,
@@ -85,6 +88,13 @@ Current index shape:
     actionsDiscovered: number,
     actionsExecuted: number,
     networkEventsCaptured: number,
+    artifactPaths: {
+      reportJsonPath: string,
+      reportMarkdownPath: string,
+      reportHtmlPath: string,
+      reproSpecPath: string,
+      tracePath?: string
+    },
     reportJsonPath: string,
     reportMarkdownPath: string,
     reportHtmlPath: string,

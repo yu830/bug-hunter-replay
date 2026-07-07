@@ -9,8 +9,10 @@ import {
   groupIssuesByType,
   issueSeveritySummary,
   parseViewerDiff,
+  parseViewerRunIndex,
   parseViewerReport,
   resolveArtifactUrl,
+  runsFromIndex,
   toLocalFetchPath
 } from '../../src/report-viewer/model.js';
 
@@ -30,14 +32,14 @@ describe('report viewer model', () => {
       page_error: 1,
       request_failed: 1,
       http_5xx: 1,
-      slow_request: 2,
+      slow_request: 1,
       blank_page: 1,
       action_failed: 0
     });
     expect(severities).toMatchObject({
       critical: 1,
       error: 3,
-      warning: 7,
+      warning: 6,
       info: 0
     });
   });
@@ -71,7 +73,7 @@ describe('report viewer model', () => {
     const rows = buildNetworkProblemRows(report);
     const ids = rows.map((row) => row.id);
 
-    expect(ids).toEqual(expect.arrayContaining(['network-1', 'network-20', 'network-22', 'network-24']));
+    expect(ids).toEqual(expect.arrayContaining(['network-20', 'network-22', 'network-24']));
     expect(rows.map((row) => row.reason)).toEqual(
       expect.arrayContaining(['failed', 'http_error', 'slow_request'])
     );
@@ -84,14 +86,30 @@ describe('report viewer model', () => {
 
     expect(summary).toMatchObject({
       baselineIssues: 6,
-      currentIssues: 11,
-      issueDelta: 5,
-      newIssues: 6,
+      currentIssues: 10,
+      issueDelta: 4,
+      newIssues: 5,
       resolvedIssues: 1,
       persistentIssues: 5,
       visitedPageDelta: 5,
       actionsExecutedDelta: 11,
       smokeRouteChanges: 0
+    });
+  });
+
+  test('loads the committed run index into viewer run rows', async () => {
+    const index = parseViewerRunIndex(await readFile('reports/index.json', 'utf8'), 'reports/index.json');
+    const runs = runsFromIndex(index);
+
+    expect(runs).toHaveLength(1);
+    expect(runs[0]).toMatchObject({
+      runId: '2026-07-07_033916_127-0-0-1',
+      mode: 'scan',
+      startUrl: 'http://127.0.0.1:4176/',
+      issuesFound: 10,
+      actionsExecuted: 16,
+      reportJsonPath: 'examples/reports/sample-report.json',
+      sourceLabel: 'reports/index.json'
     });
   });
 

@@ -57,9 +57,18 @@ export async function readRunIndex(indexPath: string): Promise<RunIndex> {
 }
 
 export function runIndexEntryFromReport(report: BugHunterReport, mode: RunIndexMode): RunIndexEntry {
+  const artifactPaths = {
+    reportJsonPath: report.artifacts.reportJsonPath,
+    reportMarkdownPath: report.artifacts.reportMarkdownPath,
+    reportHtmlPath: report.artifacts.reportHtmlPath,
+    reproSpecPath: report.artifacts.reproSpecPath,
+    ...(report.artifacts.tracePath ? { tracePath: report.artifacts.tracePath } : {})
+  };
+
   return {
     runId: report.runId,
     mode,
+    target: report.startUrl,
     startUrl: report.startUrl,
     startedAt: report.startedAt,
     endedAt: report.endedAt,
@@ -67,10 +76,11 @@ export function runIndexEntryFromReport(report: BugHunterReport, mode: RunIndexM
     actionsDiscovered: report.summary.actionsDiscovered,
     actionsExecuted: report.summary.actionsExecuted,
     networkEventsCaptured: report.summary.networkEventsCaptured,
-    reportJsonPath: report.artifacts.reportJsonPath,
-    reportMarkdownPath: report.artifacts.reportMarkdownPath,
-    reportHtmlPath: report.artifacts.reportHtmlPath,
-    reproSpecPath: report.artifacts.reproSpecPath,
+    artifactPaths,
+    reportJsonPath: artifactPaths.reportJsonPath,
+    reportMarkdownPath: artifactPaths.reportMarkdownPath,
+    reportHtmlPath: artifactPaths.reportHtmlPath,
+    reproSpecPath: artifactPaths.reproSpecPath,
     ...(report.artifacts.tracePath ? { tracePath: report.artifacts.tracePath } : {})
   };
 }

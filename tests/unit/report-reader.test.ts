@@ -12,12 +12,32 @@ describe('report reader and schema validation', () => {
   test('reads committed sample report JSON with the current schema reader', async () => {
     const report = await readBugHunterReport('examples/reports/sample-report.json');
 
-    expect(report.runId).toBe('2026-07-01_153548_127-0-0-1');
+    expect(report.runId).toBe('2026-07-07_033916_127-0-0-1');
     expect(report.startUrl).toBe('http://127.0.0.1:4176/');
     expect(reportSchemaVersion(report)).toBe(REPORT_SCHEMA_VERSION);
     expect(report.summary.issuesFound).toBe(report.issues.length);
     expect(report.visitedPages.length).toBeGreaterThan(0);
     expect(report.artifacts.reportJsonPath).toEqual(expect.any(String));
+    expect(report.issueGroups).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: 'console_error',
+          count: 5,
+          highestSeverity: 'warning',
+          issueIds: expect.arrayContaining(['issue-1'])
+        })
+      ])
+    );
+    expect(report.actionTimeline).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: 'action-1',
+          index: 0,
+          status: 'skipped',
+          urlBefore: 'http://127.0.0.1:4176/'
+        })
+      ])
+    );
   });
 
   test('keeps reports without schemaVersion readable as legacy v1 reports', () => {

@@ -51,7 +51,8 @@ MCP `bughunter_diff` and `bughunter_get_report` are also offline: they read loca
 - Evidence capture: `src/capture/console_capture.ts`, `src/capture/network_capture.ts`, `src/capture/page_error.ts`, `src/capture/screenshot.ts`, `src/core/recorder.ts`
 - Issue analysis: `src/core/analyzer.ts`, `src/core/blank-page.ts`
 - Report writers: `src/report/json_report.ts`, `src/report/markdown_report.ts`, `src/report/html_report.ts`, `src/report/repro_spec.ts`, `src/report/visited_pages.ts`
-- Report schema and reader: `src/report/schema.ts`, backed by `src/types/report.ts`
+- Report schema and reader: `src/report/schema.ts`, `src/report/schema_core.ts`, backed by `src/types/report.ts`
+- Report contract views: `src/report/report_contract.ts`
 - Run index helper: `src/report/run_index.ts`
 - Report renderers: `src/reporters/markdown.ts`, `src/reporters/html.ts`, `src/reporters/repro-spec.ts`
 - Run directory helper: `src/storage/run-directory.ts`
@@ -119,11 +120,11 @@ reports/
     traces/trace.zip
 ```
 
-`reports/index.json` is a generated local registry of browser validation runs. It records compact run metadata and artifact paths so the local Report Viewer can list runs without scanning every report directory. It is ignored by Git by default.
+`reports/index.json` is a local registry of browser validation runs. It records compact run metadata and grouped artifact paths so the local Report Viewer can list runs without scanning every report directory. The repository commits a sanitized sample index that points at `examples/reports/`; generated run directories remain ignored by Git.
 
 `traces/trace.zip` is optional and can contain sensitive page snapshots. The committed portfolio examples live under `examples/reports/` instead of `reports/` so they can be reviewed without running the CLI first.
 
-The local Report Viewer is a Vite-served static frontend. It defaults to committed sample artifacts, tries `reports/index.json` when present, and can read user-selected local report JSON or diff JSON files through the browser file picker. It does not upload artifacts, call external services, or run browser validation. MCP mode is a separate local stdio server.
+The local Report Viewer is a Vite-served static frontend. It defaults to the committed sample run index, falls back to committed sample artifacts, and can read user-selected local report JSON or diff JSON files through the browser file picker. It does not upload artifacts, call external services, or run browser validation. MCP mode is a separate local stdio server.
 
 Diff mode writes these files when `--output` is provided:
 

@@ -179,12 +179,12 @@ export function runFromIndexEntry(entry: RunIndexEntry): ViewerRun {
   return {
     runId: entry.runId,
     mode: entry.mode,
-    startUrl: entry.startUrl,
+    startUrl: entry.target || entry.startUrl,
     startedAt: entry.startedAt,
     endedAt: entry.endedAt,
     issuesFound: entry.issuesFound,
     actionsExecuted: entry.actionsExecuted,
-    reportJsonPath: entry.reportJsonPath,
+    reportJsonPath: entry.artifactPaths?.reportJsonPath ?? entry.reportJsonPath,
     sourceLabel: 'reports/index.json'
   };
 }

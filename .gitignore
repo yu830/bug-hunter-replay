@@ -2,6 +2,7 @@ node_modules/
 dist/
 coverage/
 /reports/*
+!/reports/index.json
 !/reports/showcase/
 /reports/showcase/*
 !/reports/showcase/index.html

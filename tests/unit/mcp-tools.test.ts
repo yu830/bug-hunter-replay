@@ -150,14 +150,14 @@ describe('MCP tool executors', () => {
     expect(result.isError).toBeUndefined();
     expect(structured.summary).toMatchObject({
       baselineIssues: 6,
-      currentIssues: 11,
-      issueDelta: 5,
-      newIssues: 6,
+      currentIssues: 10,
+      issueDelta: 4,
+      newIssues: 5,
       resolvedIssues: 1,
       persistentIssues: 5,
       smokeRouteChanges: 0
     });
-    expect(structured.newIssues).toMatchObject({ count: 6 });
+    expect(structured.newIssues).toMatchObject({ count: 5 });
     await expect(stat(resolve(outputDirectory, 'diff-report.json'))).resolves.toMatchObject({
       size: expect.any(Number)
     });
@@ -174,18 +174,18 @@ describe('MCP tool executors', () => {
 
     expect(structured.run).toMatchObject({
       mode: 'scan',
-      runId: '2026-07-01_153548_127-0-0-1'
+      runId: '2026-07-07_033916_127-0-0-1'
     });
     expect(structured.summary).toMatchObject({
       visitedPages: 8,
       actionsDiscovered: 21,
       actionsExecuted: 16,
-      issuesFound: 11,
+      issuesFound: 10,
       networkEventsCaptured: 30
     });
     expect(structured.issueSummary).toMatchObject({
-      total: 11,
-      byType: expect.objectContaining({ console_error: 5, slow_request: 2 })
+      total: 10,
+      byType: expect.objectContaining({ console_error: 5, slow_request: 1 })
     });
     expect(structured).not.toHaveProperty('events');
     expect(structured).not.toHaveProperty('networkEvents');

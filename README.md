@@ -58,6 +58,7 @@ Verified local evidence is committed in this repository:
 - [Report format notes](docs/report-format.md)
 - [Report schema and run index notes](docs/report-schema.md)
 - [Report viewer notes](docs/report-viewer.md)
+- [Limitations and non-goals](docs/limitations.md)
 - [MCP server notes](docs/mcp-server.md)
 - [Example MCP config](examples/mcp-config.json)
 - [Safety boundary](docs/safety-boundary.md)
@@ -91,7 +92,7 @@ If port `4172` is already in use, Vite prints the alternate local URL. The `127.
 
 ## Open the Report Viewer
 
-The Report Viewer is a local-only interface for saved Bug Hunter Replay artifacts. It defaults to committed sample reports, tries `reports/index.json` when that generated file exists, and lets you select local `report.json` or `diff-report.json` files in the browser. Files are read locally; they are not uploaded.
+The Report Viewer is a local-only interface for saved Bug Hunter Replay artifacts. It defaults to the committed sample run index at `reports/index.json`, falls back to committed sample reports, and lets you select local `report.json` or `diff-report.json` files in the browser. Files are read locally; they are not uploaded.
 
 ![Bug Hunter Replay Report Viewer](docs/images/report-viewer.png)
 
@@ -265,7 +266,7 @@ Artifact roles:
 - `repro.spec.ts` - editable Playwright spec with assertions for supported captured signals and `test.step` notes for unstable signals.
 - `screenshots/` - initial and before/after step screenshots.
 - `traces/trace.zip` - Playwright trace for timeline-level debugging when enabled.
-- `reports/index.json` - generated local registry for `run`, `scan`, and `smoke` outputs. It is ignored by Git by default; `diff` does not write it because diff compares saved files offline.
+- `reports/index.json` - local run registry for `run`, `scan`, and `smoke` outputs. The repository commits a sanitized sample index for the viewer; generated run directories remain ignored by Git. `diff` does not write the index because diff compares saved files offline.
 
 ## Repro Spec
 
@@ -355,4 +356,4 @@ corepack pnpm audit
 
 ## Project Status
 
-The earlier reviewed portfolio baseline has been merged into `main` with the Phase 1 audit documents and Phase 2-5 implementation chain. The current productization work, including the local Report Viewer and MCP tool mode, is on `codex/mcp-tool-mode` and has not yet been merged into `main`. The next step is a project-director decision: open a PR from the productization branch line to `main`, keep the branch chain as review evidence, or start a separate release/deployment/npm/CI task. The project has not been published to npm or deployed as a hosted public demo.
+This repository is a local-first toolkit, not a hosted service. The CLI, local Report Viewer, committed sample artifacts, report schema reader, run index writer, diff mode, and local MCP stdio tool mode are implemented in the repository. It has not been published to npm or deployed as a hosted public demo, scanner, crawler, or production QA platform.

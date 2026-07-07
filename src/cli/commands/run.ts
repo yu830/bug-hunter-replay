@@ -10,6 +10,7 @@ import { attachBrowserRecorder, createNavigationErrorEvent } from '../../core/re
 import { writeHtmlReport } from '../../report/html_report.js';
 import { writeJsonReport } from '../../report/json_report.js';
 import { writeMarkdownReport } from '../../report/markdown_report.js';
+import { buildReportActionTimeline, buildReportIssueGroups } from '../../report/report_contract.js';
 import { writeReproSpec } from '../../report/repro_spec.js';
 import { updateRunIndex } from '../../report/run_index.js';
 import { REPORT_SCHEMA_VERSION } from '../../report/schema.js';
@@ -123,6 +124,8 @@ export async function runBugHunter(
       issuesFound: issues.length,
       networkEventsCaptured: networkEvents.length
     },
+    issueGroups: buildReportIssueGroups(issues),
+    actionTimeline: buildReportActionTimeline(actions),
     visitedPages: collectVisitedPages(startUrl, actions),
     actions,
     issues,

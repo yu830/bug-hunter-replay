@@ -28,7 +28,7 @@ corepack pnpm viewer:build
 
 The viewer tries these sources in order:
 
-1. `reports/index.json`, when it exists from real local `run`, `scan`, or `smoke` output.
+1. `reports/index.json`. The repository commits a sanitized sample index for review, and local `run`, `scan`, or `smoke` commands update the same file in day-to-day use.
 2. The committed sample report at `examples/reports/sample-report.json`.
 3. User-selected local `report.json` files through the browser file picker.
 
@@ -38,7 +38,7 @@ It also loads committed sample diff and repro artifacts:
 - `examples/reports/diff-report.md`
 - `examples/reports/repro.spec.ts`
 
-Sample artifacts are explicitly samples. They are not a generated runtime `reports/index.json`.
+Sample artifacts are explicitly samples. The committed `reports/index.json` points to those samples and does not prove a hosted service, public crawler, or production scan history.
 
 ## Viewer Surfaces
 

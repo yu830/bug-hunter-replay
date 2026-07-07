@@ -45,6 +45,28 @@ export interface BugHunterReportArtifacts {
   screenshots: string[];
 }
 
+export interface BugHunterIssueGroup {
+  type: CapturedIssueType;
+  count: number;
+  highestSeverity: CapturedIssueSeverity;
+  issueIds: string[];
+  severityCounts: Partial<Record<CapturedIssueSeverity, number>>;
+}
+
+export interface BugHunterActionTimelineItem {
+  id: string;
+  index: number;
+  type: string;
+  label: string;
+  status: string;
+  urlBefore: string;
+  urlAfter?: string;
+  screenshotBefore?: string;
+  screenshotAfter?: string;
+  skipReason?: string;
+  errorMessage?: string;
+}
+
 export type SmokeRouteStatus = 'passed' | 'failed' | 'skipped';
 
 export interface SmokeRouteResult {
@@ -81,6 +103,8 @@ export interface BugHunterReport {
   endedAt: string;
   config: BugHunterRunConfig;
   summary: BugHunterReportSummary;
+  issueGroups?: BugHunterIssueGroup[];
+  actionTimeline?: BugHunterActionTimelineItem[];
   visitedPages: string[];
   actions: ActionStep[];
   issues: CapturedIssue[];

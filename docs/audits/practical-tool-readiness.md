@@ -5,7 +5,9 @@ frontend validation. The next productization goal should be to turn it into a
 practical toolkit for AI-generated web apps and fast-moving frontend demos,
 without changing its safety posture or marketing it as a security scanner.
 
-This audit is documentation-only. It does not modify implementation behavior.
+This audit began as a documentation-only productization review. The current
+branch adds implementation for report schema views, a sample run index, and
+local Report Viewer readiness while preserving the original safety boundary.
 
 ## Scope Reviewed
 
@@ -84,19 +86,20 @@ the product architecture grows.
 
 ## Current Gaps For Practical Usage
 
-### No Persistent Run Index
+### Run Index Is Local-Only
 
-Runs write isolated directories under `reports/<run-id>/`, but there is no
-tracked `reports/index.json` or equivalent run registry. A user cannot easily
-open a history of prior runs, sort by target, compare recent runs, or find the
-latest report without manually browsing directories.
+Runs now maintain `reports/index.json` with `runId`, mode, target, timestamps,
+summary counts, and artifact paths. The repository commits a sanitized sample
+index so the Report Viewer works from a clean checkout. This does not prove a
+hosted run history, cloud database, or production monitoring backend.
 
-### No Interactive Report Viewer
+### Local Report Viewer Is Static
 
-The static HTML report is useful as a portable artifact, but it is still a
-single generated document. There is no local report viewer that can load a
-reports directory, switch between runs, group issues interactively, filter by
-severity, inspect screenshots, or open diff output in a dashboard.
+The Report Viewer is a local Vite-served static frontend. It can load the
+sample run index, committed sample reports, user-selected report JSON, user-
+selected diff JSON, screenshots referenced by local paths, and repro spec
+text. It does not run scans itself, upload artifacts, crawl public pages, or
+provide online dashboard functionality.
 
 ### No Issue-Centric Dashboard
 
@@ -113,12 +116,12 @@ stable SDK surface. Programmatic users must import internal command functions
 or parse CLI output. This increases coupling and makes later MCP or IDE
 integration harder.
 
-### No MCP Or Server Mode
+### MCP Mode Is Local Stdio Only
 
-AI coding agents cannot yet call Bug Hunter Replay as a local tool. There is
-no MCP server exposing structured tools for smoke checks, bounded scans, diffs,
-or sanitized report summaries. This limits the project as an agentic
-validation utility.
+The repository has local MCP stdio tools for smoke, scan, diff, and report
+summary workflows. These tools reuse existing CLI/core paths and preserve the
+same authorized-target and same-origin safety language. This does not prove a
+hosted MCP gateway, team server, cloud service, or production scanner.
 
 ### Limited Seeded Evaluation
 
@@ -130,9 +133,21 @@ refactors.
 
 ### Limited Frontend UX
 
-The committed showcase page is a good portfolio entry point, but the actual
-tool UX remains CLI-first. There is no local UI for repeated review work,
-dashboard navigation, artifact browsing, or guided reproduction commands.
+The Report Viewer provides a practical local review surface, but it remains a
+static local artifact browser. It does not yet support persistent notes,
+triage state, cross-run search, multi-user review, or automated remediation.
+
+## Claim Boundary Notes
+
+- CLI: implemented for local `run` / `scan`, `smoke`, and offline `diff`.
+- Local Report Viewer: implemented as a Vite-served static viewer for saved
+  artifacts and committed samples.
+- MCP mode: implemented as local stdio tools, not a hosted server or public
+  API.
+- Future MCP/server work: any hosted gateway, persistent service, or team
+  workflow would need separate implementation, security review, and evidence.
+- Production scanner: not implemented and not claimed.
+- Online availability: not implemented and not claimed.
 
 ## Safety Boundaries To Preserve
 
@@ -298,8 +313,7 @@ Acceptance criteria:
 
 Deliverables:
 
-- Vite + React + TypeScript report viewer, if dependency impact remains
-  reasonable.
+- Vite + TypeScript static report viewer.
 - Runs list from `reports/index.json` or selected report directory.
 - Issue dashboard grouped by type and severity.
 - Action timeline with before/after screenshots where available.
@@ -368,7 +382,8 @@ Acceptance criteria:
 
 ## Recommended Next Step
 
-Proceed with Phase 2.2 only after this audit is reviewed. The first practical
-implementation slice should be small: stabilize report schema reading, add a
-run index writer, and keep all existing CLI behavior passing before building
-the viewer or MCP server.
+Open this implementation branch for review after the local validation gate
+passes. Do not market the project as a security scanner, hosted service,
+online page, or production QA platform. Future work should focus on small
+evidence-backed improvements such as more seeded fixtures, viewer regression
+tests, or clearer MCP smoke validation.
