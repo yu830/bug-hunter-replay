@@ -121,7 +121,10 @@ integration harder.
 The repository has local MCP stdio tools for smoke, scan, diff, and report
 summary workflows. These tools reuse existing CLI/core paths and preserve the
 same authorized-target and same-origin safety language. This does not prove a
-hosted MCP gateway, team server, cloud service, or production scanner.
+hosted MCP gateway, team server, cloud service, or production scanner. The
+current tests cover the SDK tool registry and tool executor behavior, while an
+end-to-end external client launching the stdio process remains a useful
+additional validation step.
 
 ### Limited Seeded Evaluation
 
@@ -142,8 +145,9 @@ triage state, cross-run search, multi-user review, or automated remediation.
 - CLI: implemented for local `run` / `scan`, `smoke`, and offline `diff`.
 - Local Report Viewer: implemented as a Vite-served static viewer for saved
   artifacts and committed samples.
-- MCP mode: implemented as local stdio tools, not a hosted server or public
-  API.
+- MCP mode: implemented as local tool adapters with a stdio entrypoint, not a
+  hosted server or public API. Keep it out of Report Viewer resume wording
+  unless the claim is specifically about local MCP tooling and cites its tests.
 - Future MCP/server work: any hosted gateway, persistent service, or team
   workflow would need separate implementation, security review, and evidence.
 - Production scanner: not implemented and not claimed.

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-07-07T03:39:32.884Z",
+  "updatedAt": "2026-07-07T08:31:02.402Z",
   "runs": [
     {
-      "runId": "2026-07-07_033916_127-0-0-1",
+      "runId": "2026-07-07_083047_127-0-0-1",
       "mode": "scan",
       "target": "http://127.0.0.1:4176/",
       "startUrl": "http://127.0.0.1:4176/",
-      "startedAt": "2026-07-07T03:39:16.069Z",
-      "endedAt": "2026-07-07T03:39:32.884Z",
+      "startedAt": "2026-07-07T08:30:47.429Z",
+      "endedAt": "2026-07-07T08:31:02.402Z",
       "issuesFound": 10,
       "actionsDiscovered": 21,
       "actionsExecuted": 16,
