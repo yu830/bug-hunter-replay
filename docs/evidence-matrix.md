@@ -33,15 +33,15 @@ Classification values:
 | Viewer issue dashboard. | supported by code and tests | `src/report-viewer/main.ts`; `src/report-viewer/model.ts`; `tests/unit/report-viewer-model.test.ts` | Type and severity grouping. |
 | Viewer action timeline. | supported by code and tests | `src/report-viewer/main.ts`; `src/report-viewer/model.ts`; `tests/unit/report-viewer-model.test.ts` | Includes skip reasons and screenshot references. |
 | Viewer network summary. | supported by code and tests | `src/report-viewer/main.ts`; `src/report-viewer/model.ts`; `tests/unit/report-viewer-model.test.ts` | Failed, HTTP error, and slow request rows. |
-| Viewer repro spec panel. | supported by code but not tested | `src/report-viewer/main.ts`; `docs/report-viewer.md`; `examples/reports/repro.spec.ts` | Static sample load exists; arbitrary selected-report repro loading is not directly covered. |
+| Viewer repro spec panel. | supported by code and tests | `src/report-viewer/main.ts`; `src/report-viewer/model.ts`; `tests/unit/report-viewer-model.test.ts`; `docs/report-viewer.md`; `examples/reports/repro.spec.ts` | Repro text is resolved from the selected report when fetchable; uploaded or non-fetchable reports show an unavailable message instead of reusing sample text. |
 | Viewer diff panel. | supported by code and tests | `src/report-viewer/main.ts`; `src/report-viewer/model.ts`; `tests/unit/report-viewer-model.test.ts`; `examples/reports/diff-report.json` | Summary/list view, not a visual DOM diff. |
 | Viewer uploads reports. | contradicted | `docs/report-viewer.md`; `src/report-viewer/main.ts` | It reads local files; no upload path exists. |
 | Viewer runs scans. | contradicted | `docs/report-viewer.md`; `src/report-viewer/main.ts` | It only reads saved artifacts and selected JSON files. |
-| MCP tool adapters for smoke, scan, diff, and get_report exist. | supported by code and tests | `src/mcp/tools.ts`; `src/mcp/safety.ts`; `tests/unit/mcp-tools.test.ts` | Real local tool adapters, outside safe Phase 1 resume wording. |
-| MCP stdio process startup exists. | supported by code but not tested | `src/mcp/server.ts`; `package.json`; `docs/mcp-server.md`; `examples/mcp-config.json` | No end-to-end stdio client smoke was part of the reported validation. |
-| Hosted MCP gateway or team MCP service exists. | unsupported | Not present in source or docs. | Local stdio process only. |
+| MCP tool mode is part of this Report Viewer milestone. | planned | Not included in this Phase 1 PR after scope cleanup. | Keep for a future branch such as `codex/bughunter-phase2-mcp-tools`. |
+| MCP implementation artifacts exist in this branch. | unsupported | Not present after scope cleanup. | Removed to keep PR #3 focused on Report Viewer and run index. |
+| Hosted MCP gateway or team MCP service exists. | unsupported | Not present in source or docs. | No hosted or team service is claimed. |
 | Hosted online scanner exists. | contradicted | `README.md`; `docs/limitations.md`; `docs/report-viewer.md` | No deployment claim. |
-| Public crawler service exists. | contradicted | `docs/safety-boundary.md`; `src/crawler/*`; `src/mcp/safety.ts` | Authorized local/owned targets only. |
+| Public crawler service exists. | contradicted | `docs/safety-boundary.md`; `src/crawler/*` | Authorized local/owned targets only. |
 | Production security scanner exists. | contradicted | `README.md`; `docs/limitations.md`; `docs/safety-boundary.md` | Local validation toolkit only. |
 | Login bypass, exploit testing, payment testing, or destructive action automation is implemented. | contradicted | `docs/safety-boundary.md`; `src/actions/safe_action_filter.ts`; tests | These are explicitly out of scope. |
 | Cloud/team dashboard exists. | unsupported | No multi-user storage, auth, or hosted backend. | Local static viewer only. |
@@ -54,4 +54,4 @@ Bug Hunter Replay currently supports a local CLI for authorized frontend validat
 
 ## Claims To Avoid
 
-Avoid claiming hosted scanning, public crawling, production security scanning, login bypass, exploit testing, cloud/team dashboards, online availability, npm publication, or MCP production service behavior.
+Avoid claiming hosted scanning, public crawling, production security scanning, login bypass, exploit testing, cloud/team dashboards, online availability, npm publication, MCP tool mode in Phase 1, or MCP production service behavior.

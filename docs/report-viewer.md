@@ -2,7 +2,7 @@
 
 The Report Viewer is a local-first interface for inspecting Bug Hunter Replay artifacts. It is a Vite-served static frontend that reads local repository files and user-selected JSON files in the browser.
 
-It is not a hosted scanner, SaaS dashboard, upload service, MCP server, deployment, or npm release.
+It is not a hosted scanner, SaaS dashboard, upload service, agent tool server, deployment, or npm release.
 
 ## Start Locally
 
@@ -32,11 +32,11 @@ The viewer tries these sources in order:
 2. The committed sample report at `examples/reports/sample-report.json`.
 3. User-selected local `report.json` files through the browser file picker.
 
-It also loads committed sample diff and repro artifacts:
+It also loads committed sample diff artifacts and the repro spec for the currently selected report when that spec path is fetchable from the local browser context:
 
 - `examples/reports/diff-report.json`
 - `examples/reports/diff-report.md`
-- `examples/reports/repro.spec.ts`
+- `examples/reports/repro.spec.ts` for the committed sample report
 
 Sample artifacts are explicitly samples. The committed `reports/index.json` points to those samples and does not prove a hosted service, public crawler, or production scan history.
 
@@ -47,7 +47,7 @@ Sample artifacts are explicitly samples. The committed `reports/index.json` poin
 - Action timeline: action id, type, label, selector, depth, status, skip reason, before/after URLs, and screenshot paths.
 - Network panel: failed, HTTP error, and slow request rows with method, URL, status, duration, failure text, and resource type.
 - Diff viewer: new, resolved, persistent issue groups and summary deltas from saved diff output.
-- Repro panel: local Playwright command for `repro.spec.ts` and optional trace helper command when `tracePath` exists.
+- Repro panel: local Playwright command for the selected report's `reproSpecPath`, optional trace helper command when `tracePath` exists, and repro spec text only when that spec can be fetched locally.
 
 ## Local Boundary
 
@@ -59,7 +59,7 @@ The viewer:
 - does not call external services;
 - does not crawl or scan targets;
 - does not weaken the existing same-origin or destructive-action safety rules;
-- does not provide MCP tools itself; MCP mode is a separate local stdio server.
+- does not provide agent-facing tools in this milestone.
 
 ## Privacy
 

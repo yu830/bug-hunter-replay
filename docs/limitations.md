@@ -9,7 +9,6 @@ Bug Hunter Replay is a local-first validation toolkit for authorized frontend de
 - CLI `diff` for offline comparison of saved JSON reports.
 - JSON, Markdown, HTML, screenshot, optional trace, repro spec, diff, and run index artifacts.
 - Local Vite Report Viewer for committed samples, local run indexes, selected report JSON files, selected diff JSON files, and repo-local repro spec display.
-- Local stdio MCP tool mode for agent-triggered authorized checks.
 
 ## Not Implemented
 
@@ -20,6 +19,7 @@ Bug Hunter Replay is a local-first validation toolkit for authorized frontend de
 - Security vulnerability verification or exploit generation.
 - Multi-tenant storage, team dashboards, user accounts, or cloud synchronization.
 - npm package publication.
+- MCP tool mode in this Report Viewer milestone. Agent-facing tools are planned for a later phase.
 
 ## Safety Boundary
 

@@ -113,18 +113,15 @@ long report.
 
 The code already has separable modules, but there is no declared public API or
 stable SDK surface. Programmatic users must import internal command functions
-or parse CLI output. This increases coupling and makes later MCP or IDE
+or parse CLI output. This increases coupling and makes later agent-tool or IDE
 integration harder.
 
-### MCP Mode Is Local Stdio Only
+### Agent Tool Mode Is Future Work
 
-The repository has local MCP stdio tools for smoke, scan, diff, and report
-summary workflows. These tools reuse existing CLI/core paths and preserve the
-same authorized-target and same-origin safety language. This does not prove a
-hosted MCP gateway, team server, cloud service, or production scanner. The
-current tests cover the SDK tool registry and tool executor behavior, while an
-end-to-end external client launching the stdio process remains a useful
-additional validation step.
+This Report Viewer milestone does not include agent-facing tools. A future
+branch may add local MCP-style tools for smoke, scan, diff, and report summary
+workflows, but that work needs separate implementation, path-safety review,
+tool tests, and end-to-end stdio validation before it can be claimed.
 
 ### Limited Seeded Evaluation
 
@@ -145,11 +142,8 @@ triage state, cross-run search, multi-user review, or automated remediation.
 - CLI: implemented for local `run` / `scan`, `smoke`, and offline `diff`.
 - Local Report Viewer: implemented as a Vite-served static viewer for saved
   artifacts and committed samples.
-- MCP mode: implemented as local tool adapters with a stdio entrypoint, not a
-  hosted server or public API. Keep it out of Report Viewer resume wording
-  unless the claim is specifically about local MCP tooling and cites its tests.
-- Future MCP/server work: any hosted gateway, persistent service, or team
-  workflow would need separate implementation, security review, and evidence.
+- Agent-facing tool mode: planned for a later phase and not part of this
+  Report Viewer milestone.
 - Production scanner: not implemented and not claimed.
 - Online availability: not implemented and not claimed.
 
@@ -199,8 +193,8 @@ Ownership:
 - report schema validation
 
 The core layer should not depend on Commander or terminal formatting. It
-should expose TypeScript functions that can be called by the CLI, viewer, MCP
-server, or optional SDK.
+should expose TypeScript functions that can be called by the CLI, viewer, a
+future agent-tool server, or optional SDK.
 
 ### CLI Package Or CLI Module
 
@@ -234,7 +228,7 @@ Ownership:
 The viewer must be local-first and should work with committed sample reports
 before supporting arbitrary directories.
 
-### Optional MCP Server
+### Optional Future Agent Tool Server
 
 Ownership:
 
@@ -244,8 +238,8 @@ Ownership:
   explicit owned-remote override is configured
 - structured errors
 
-The MCP server should call the same core APIs as the CLI and must not weaken
-existing safety filters.
+Any future agent-tool server should call the same core APIs as the CLI and must
+not weaken existing safety filters.
 
 ### Optional SDK
 
@@ -344,19 +338,18 @@ Acceptance criteria:
 - Viewer does not upload reports or require login.
 - Viewer does not claim hosted scanning.
 
-### Phase 2.4: Local MCP Tool Mode
+### Future Phase: Local Agent Tool Mode
 
 Deliverables:
 
-- MCP server entrypoint.
+- local stdio server entrypoint.
 - `bughunter_smoke` tool.
 - `bughunter_scan` tool.
 - `bughunter_diff` tool.
 - `bughunter_get_report` tool.
 - Conservative URL safety checks for agent-triggered runs.
-- `docs/mcp-server.md`.
-- `examples/mcp-config.json`.
-- README MCP usage section.
+- client config example.
+- README usage section.
 
 Validation:
 
@@ -370,7 +363,7 @@ corepack pnpm typecheck
 Additional validation when feasible:
 
 ```bash
-# Tool-list smoke test through the local MCP runtime
+# Tool-list smoke test through the local runtime
 # smoke tool against the existing demo site
 # diff tool against committed sample reports
 # unsafe remote target refusal
@@ -382,7 +375,7 @@ Acceptance criteria:
 - Agent tools return structured paths and summaries.
 - Unsafe remote targets are rejected by default.
 - Existing destructive-action filters are reused, not bypassed.
-- MCP mode remains local-first and authorized-use only.
+- agent-facing tool mode remains local-first and authorized-use only.
 
 ## Recommended Next Step
 
@@ -390,4 +383,4 @@ Open this implementation branch for review after the local validation gate
 passes. Do not market the project as a security scanner, hosted service,
 online page, or production QA platform. Future work should focus on small
 evidence-backed improvements such as more seeded fixtures, viewer regression
-tests, or clearer MCP smoke validation.
+tests, or separately scoped agent-tool validation.

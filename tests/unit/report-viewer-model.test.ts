@@ -6,12 +6,15 @@ import {
   buildActionTimeline,
   buildDiffSummary,
   buildNetworkProblemRows,
+  buildReproSpecCommand,
   groupIssuesByType,
   issueSeveritySummary,
   parseViewerDiff,
   parseViewerRunIndex,
   parseViewerReport,
+  REPRO_SPEC_UNAVAILABLE_MESSAGE,
   resolveArtifactUrl,
+  resolveReproSpecFetchPath,
   runsFromIndex,
   toLocalFetchPath
 } from '../../src/report-viewer/model.js';
@@ -122,6 +125,57 @@ describe('report viewer model', () => {
     expect(toLocalFetchPath(windowsAbsolutePath)).toBeUndefined();
     expect(resolveArtifactUrl('/examples/reports/sample-report.json', 'screenshots/initial.png')).toBe(
       '/examples/reports/screenshots/initial.png'
+    );
+  });
+
+  test('resolves sample report repro spec text from the sample artifact', async () => {
+    const report = parseViewerReport(
+      await readFile('examples/reports/sample-report.json', 'utf8'),
+      'sample-report.json'
+    );
+    const fetchPath = resolveReproSpecFetchPath(report, '/examples/reports/sample-report.json');
+
+    expect(fetchPath).toBe('/examples/reports/repro.spec.ts');
+    await expect(readFile('examples/reports/repro.spec.ts', 'utf8')).resolves.toContain('test(');
+    expect(buildReproSpecCommand(report)).toBe(
+      'corepack pnpm exec playwright test examples/reports/repro.spec.ts'
+    );
+  });
+
+  test('does not reuse sample repro text for a selected non-sample report', async () => {
+    const sample = parseViewerReport(
+      await readFile('examples/reports/sample-report.json', 'utf8'),
+      'sample-report.json'
+    );
+    const report = {
+      ...sample,
+      runId: 'custom-run',
+      artifacts: {
+        ...sample.artifacts,
+        reportJsonPath: 'reports/custom-run/report.json',
+        reproSpecPath: 'repro.spec.ts'
+      }
+    };
+
+    expect(resolveReproSpecFetchPath(report, '/reports/custom-run/report.json')).toBe(
+      '/reports/custom-run/repro.spec.ts'
+    );
+    expect(resolveReproSpecFetchPath(report, '/reports/custom-run/report.json')).not.toBe(
+      '/examples/reports/repro.spec.ts'
+    );
+    expect(buildReproSpecCommand(report)).toBe('corepack pnpm exec playwright test repro.spec.ts');
+  });
+
+  test('does not reuse sample repro text for an uploaded local report', async () => {
+    const report = parseViewerReport(
+      await readFile('examples/reports/sample-report.json', 'utf8'),
+      'uploaded-report.json'
+    );
+
+    expect(resolveReproSpecFetchPath(report, undefined)).toBeUndefined();
+    expect(REPRO_SPEC_UNAVAILABLE_MESSAGE).toContain('Repro spec text unavailable for this run');
+    expect(buildReproSpecCommand(report)).toBe(
+      'corepack pnpm exec playwright test examples/reports/repro.spec.ts'
     );
   });
 });

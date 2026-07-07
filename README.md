@@ -24,7 +24,6 @@ The project is designed to show practical engineering signals:
 - reproducible Playwright specs;
 - smoke testing for key routes;
 - offline diffing between saved report JSON files;
-- local MCP tool mode for coding agents;
 - Vitest coverage and staged project documentation.
 
 ## What It Can Do
@@ -36,7 +35,6 @@ The project is designed to show practical engineering signals:
 | Evidence capture | Console errors, page errors, request failures, HTTP 4xx/5xx, slow requests, blank pages                  | Normalized issues and screenshots             |
 | `smoke`          | Fast route health checks without clicking discovered actions                                             | Same report format plus smoke summary         |
 | `diff`           | Offline comparison of two saved runs                                                                     | New, resolved, persistent issue groups        |
-| MCP mode         | Local AI-agent tool access to smoke, scan, diff, and report summary                                      | Structured local tool results                 |
 | Demo site        | Deterministic local showcase routes                                                                      | Reproducible sample reports                   |
 
 ## Portfolio Evidence
@@ -59,8 +57,6 @@ Verified local evidence is committed in this repository:
 - [Report schema and run index notes](docs/report-schema.md)
 - [Report viewer notes](docs/report-viewer.md)
 - [Limitations and non-goals](docs/limitations.md)
-- [MCP server notes](docs/mcp-server.md)
-- [Example MCP config](examples/mcp-config.json)
 - [Safety boundary](docs/safety-boundary.md)
 - [Repository audit](docs/repository-audit.md)
 
@@ -108,7 +104,7 @@ Then open:
 http://127.0.0.1:4174/viewer/
 ```
 
-The viewer does not run hosted scans, crawl public sites, deploy anything, or publish an npm package. MCP mode is a separate local stdio server.
+The viewer does not run hosted scans, crawl public sites, deploy anything, or publish an npm package.
 
 ## Tech Stack
 
@@ -117,7 +113,6 @@ The viewer does not run hosted scans, crawl public sites, deploy anything, or pu
 - pnpm / Corepack
 - Commander
 - Playwright
-- MCP TypeScript SDK
 - Vitest
 - ESLint
 
@@ -198,24 +193,9 @@ Diff mode reads local JSON reports only. It reports:
 
 Issue matching uses a stable key derived from issue type, canonical URL, and normalized signal signature. It does not compare issues by array index or report-local id.
 
-### Local MCP Tool Mode
+### Future Agent Tooling
 
-The local MCP server lets an AI coding agent call Bug Hunter Replay tools from this checkout:
-
-```bash
-corepack pnpm mcp:server
-```
-
-See [docs/mcp-server.md](docs/mcp-server.md) and [examples/mcp-config.json](examples/mcp-config.json).
-
-Available tools:
-
-- `bughunter_smoke`
-- `bughunter_scan`
-- `bughunter_diff`
-- `bughunter_get_report`
-
-MCP-triggered browser tools refuse public remote targets by default. They allow localhost and private-network targets, keep same-origin and destructive-action guardrails, and return structured safety errors instead of hiding refusals.
+MCP tool mode is planned for a later phase and is not part of this Report Viewer milestone.
 
 ## Demo Site
 
@@ -356,4 +336,4 @@ corepack pnpm audit
 
 ## Project Status
 
-This repository is a local-first toolkit, not a hosted service. The CLI, local Report Viewer, committed sample artifacts, report schema reader, run index writer, diff mode, and local MCP stdio tool mode are implemented in the repository. It has not been published to npm or deployed as a hosted public demo, scanner, crawler, or production QA platform.
+This repository is a local-first toolkit, not a hosted service. The CLI, local Report Viewer, committed sample artifacts, report schema reader, run index writer, and diff mode are implemented in the repository. It has not been published to npm or deployed as a hosted public demo, scanner, crawler, or production QA platform.

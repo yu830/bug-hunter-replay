@@ -133,6 +133,9 @@ export interface RunDiffReport {
   persistentIssues: DiffIssue[];
 }
 
+export const REPRO_SPEC_UNAVAILABLE_MESSAGE =
+  'Repro spec text unavailable for this run. Use the command/path shown in the report artifacts.';
+
 export function parseViewerReport(raw: string, label: string): BugHunterReport {
   return parseReportJson(raw, label);
 }
@@ -187,6 +190,21 @@ export function runFromIndexEntry(entry: RunIndexEntry): ViewerRun {
     reportJsonPath: entry.artifactPaths?.reportJsonPath ?? entry.reportJsonPath,
     sourceLabel: 'reports/index.json'
   };
+}
+
+export function buildReproSpecCommand(report: BugHunterReport): string {
+  return `corepack pnpm exec playwright test ${report.artifacts.reproSpecPath}`;
+}
+
+export function resolveReproSpecFetchPath(
+  report: BugHunterReport,
+  reportPath: string | undefined
+): string | undefined {
+  if (!reportPath) {
+    return undefined;
+  }
+
+  return resolveArtifactUrl(reportPath, report.artifacts.reproSpecPath);
 }
 
 export function groupIssuesByType(report: BugHunterReport, reportPath?: string): IssueGroup[] {

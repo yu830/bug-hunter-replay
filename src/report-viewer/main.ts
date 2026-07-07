@@ -3,6 +3,7 @@ import {
   buildDiffIssueLists,
   buildDiffSummary,
   buildNetworkProblemRows,
+  buildReproSpecCommand,
   formatCount,
   groupIssuesByType,
   issueSeveritySummary,
@@ -10,6 +11,8 @@ import {
   parseViewerDiff,
   parseViewerReport,
   parseViewerRunIndex,
+  REPRO_SPEC_UNAVAILABLE_MESSAGE,
+  resolveReproSpecFetchPath,
   runFromReport,
   runsFromIndex,
   toLocalFetchPath,
@@ -43,7 +46,6 @@ interface ViewerState {
 
 const SAMPLE_REPORT_PATH = '/examples/reports/sample-report.json';
 const SAMPLE_DIFF_PATH = '/examples/reports/diff-report.json';
-const SAMPLE_REPRO_PATH = '/examples/reports/repro.spec.ts';
 const LOCAL_INDEX_PATH = '/reports/index.json';
 
 const tabs: Array<{ id: ActiveTab; label: string }> = [
@@ -106,7 +108,7 @@ void boot();
 
 async function boot(): Promise<void> {
   renderShell();
-  await Promise.all([loadSampleDiff(), loadSampleRepro()]);
+  await loadSampleDiff();
   await loadLocalIndex({ preferIndexReport: true });
 
   if (!state.report) {
@@ -155,7 +157,7 @@ async function loadReportFromPath(path: string, sourceLabel: string): Promise<vo
 
   const raw = await fetchText(fetchPath);
   const report = parseViewerReport(raw, fetchPath);
-  setCurrentReport(report, fetchPath, sourceLabel);
+  await setCurrentReport(report, fetchPath, sourceLabel);
 }
 
 async function loadReportFile(input: HTMLInputElement): Promise<void> {
@@ -167,7 +169,7 @@ async function loadReportFile(input: HTMLInputElement): Promise<void> {
   try {
     const raw = await file.text();
     const report = parseViewerReport(raw, file.name);
-    setCurrentReport(report, undefined, `local file: ${file.name}`);
+    await setCurrentReport(report, undefined, `local file: ${file.name}`);
   } catch (error) {
     state.sourceStatus = errorMessage(error);
     renderAll();
@@ -202,15 +204,7 @@ async function loadSampleDiff(): Promise<void> {
   }
 }
 
-async function loadSampleRepro(): Promise<void> {
-  try {
-    state.reproText = await fetchText(SAMPLE_REPRO_PATH);
-  } catch {
-    state.reproText = '';
-  }
-}
-
-function setCurrentReport(report: BugHunterReport, reportPath: string | undefined, sourceLabel: string): void {
+async function setCurrentReport(report: BugHunterReport, reportPath: string | undefined, sourceLabel: string): Promise<void> {
   state.report = report;
   state.reportPath = reportPath;
   state.selectedIssueId = report.issues[0]?.id;
@@ -218,7 +212,21 @@ function setCurrentReport(report: BugHunterReport, reportPath: string | undefine
   state.selectedSeverity = 'all';
   state.sourceStatus = `Loaded ${sourceLabel}: ${report.runId}`;
   state.runs = mergeRuns([runFromReport(report, sourceLabel)], state.runs);
+  state.reproText = await loadReproTextForReport(report, reportPath);
   renderAll();
+}
+
+async function loadReproTextForReport(report: BugHunterReport, reportPath: string | undefined): Promise<string> {
+  const fetchPath = resolveReproSpecFetchPath(report, reportPath);
+  if (!fetchPath) {
+    return '';
+  }
+
+  try {
+    return await fetchText(fetchPath);
+  } catch {
+    return '';
+  }
 }
 
 function setCurrentDiff(raw: string, label: string): void {
@@ -491,9 +499,13 @@ function renderDiff(container: HTMLElement): void {
 
 function renderRepro(container: HTMLElement): void {
   const report = state.report;
-  const reproPath = report?.artifacts?.reproSpecPath ?? 'examples/reports/repro.spec.ts';
-  const command = `corepack pnpm exec playwright test ${reproPath}`;
-  const tracePath = report?.artifacts?.tracePath;
+  if (!report) {
+    container.append(emptyState('No report loaded.'));
+    return;
+  }
+
+  const command = buildReproSpecCommand(report);
+  const tracePath = report.artifacts.tracePath;
 
   container.append(commandBlock('Run repro spec', command));
   if (tracePath) {
@@ -504,7 +516,7 @@ function renderRepro(container: HTMLElement): void {
 
   const pre = document.createElement('pre');
   pre.className = 'code-block repro-code';
-  pre.textContent = state.reproText || 'Repro spec sample could not be loaded.';
+  pre.textContent = state.reproText || REPRO_SPEC_UNAVAILABLE_MESSAGE;
   container.append(pre);
 }
 

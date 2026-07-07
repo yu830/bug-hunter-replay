@@ -20,7 +20,7 @@ This phase does not make Bug Hunter Replay a hosted scanner, public crawler, pro
 - Report contract additions: schema version, issue groups, action timeline, artifact paths, and run summary fields.
 - Run index implementation: `reports/index.json`, writer, parser, compatibility behavior, and tests.
 - Local Report Viewer: Vite static viewer, model layer, committed sample report loading, run list, issue dashboard, action timeline, network panel, diff panel, and repro panel.
-- MCP claim boundary: local MCP source/docs/tests are present, but MCP is not part of the Phase 1 Report Viewer safe resume claim.
+- MCP claim boundary: MCP source/docs/tests are intentionally not part of this Phase 1 Report Viewer PR after scope cleanup.
 - Safety language: authorized targets, same-origin behavior, destructive-action refusal, no hosted scanner, no public crawler, no exploit testing.
 
 ## Supported Claims
@@ -46,34 +46,31 @@ This phase does not make Bug Hunter Replay a hosted scanner, public crawler, pro
 | Viewer supports an action timeline. | supported by code and tests | `src/report-viewer/main.ts`; `src/report-viewer/model.ts`; `tests/unit/report-viewer-model.test.ts` | Includes status, URLs, skip reasons, and screenshot paths. |
 | Viewer supports network problem rows. | supported by code and tests | `src/report-viewer/main.ts`; `src/report-viewer/model.ts`; `tests/unit/report-viewer-model.test.ts` | It summarizes failed, HTTP error, and slow requests. |
 | Viewer supports artifact references. | supported by code and tests | `src/report-viewer/model.ts`; `src/report-viewer/main.ts`; `tests/unit/report-viewer-model.test.ts` | Screenshot URLs are resolved for local paths; this is not a general artifact file browser. |
-| Viewer supports repro spec display. | supported by code but not tested | `src/report-viewer/main.ts`; `viewer/index.html`; `docs/report-viewer.md` | The committed repro text is loaded into a panel; dynamic repro loading for arbitrary selected reports is not separately tested. |
+| Viewer supports repro spec display. | supported by code and tests | `src/report-viewer/main.ts`; `src/report-viewer/model.ts`; `tests/unit/report-viewer-model.test.ts`; `viewer/index.html`; `docs/report-viewer.md` | The committed sample can show sample repro text; non-fetchable and uploaded reports show an unavailable message instead of reusing sample text. |
 | Viewer supports diff report display. | supported by code and tests | `src/report-viewer/main.ts`; `src/report-viewer/model.ts`; `tests/unit/report-viewer-model.test.ts`; `examples/reports/diff-report.json` | It renders summary and issue lists, not a visual side-by-side DOM diff. |
-| MCP tool adapters are implemented. | supported by code and tests | `src/mcp/tools.ts`; `src/mcp/safety.ts`; `tests/unit/mcp-tools.test.ts`; `docs/mcp-server.md` | This is real local MCP tooling, but it is outside the Report Viewer safe resume claim. |
-| MCP stdio server entrypoint exists and is documented. | supported by code but not tested | `src/mcp/server.ts`; `package.json`; `docs/mcp-server.md`; `examples/mcp-config.json` | Tests use SDK in-memory transport for tool listing, not an end-to-end stdio process smoke. |
+| MCP tool mode is included in this Phase 1 PR. | planned | Not included after scope cleanup. | Keep for a future branch such as `codex/bughunter-phase2-mcp-tools`. |
 
 ## Unsupported Or Unsafe Claims
 
 | Claim | Classification | Evidence | Safe wording |
 |---|---|---|---|
 | Hosted online scanner is available. | contradicted | `README.md`; `docs/limitations.md`; `docs/report-viewer.md` | "Local-first CLI and local viewer." |
-| Public crawler service is available. | contradicted | `docs/safety-boundary.md`; `src/crawler/*`; `src/mcp/safety.ts` | "Authorized local or owned targets only." |
+| Public crawler service is available. | contradicted | `docs/safety-boundary.md`; `src/crawler/*` | "Authorized local or owned targets only." |
 | Production security scanner or vulnerability verifier. | contradicted | `README.md`; `docs/limitations.md`; `docs/safety-boundary.md` | "Local frontend validation and debugging evidence toolkit." |
 | Login bypass, exploit testing, payment testing, or destructive workflow testing. | contradicted | `docs/safety-boundary.md`; `src/actions/safe_action_filter.ts`; tests | "Same-origin and destructive-action guardrails remain enabled." |
 | Cloud/team dashboard or hosted run history. | unsupported | No server-side storage, user accounts, or deployment in this branch. | "Local static Report Viewer and local sample run index." |
 | Online availability. | unsupported | No verified deployment evidence. | "Run locally with Vite." |
 | Report Viewer runs scans by itself. | contradicted | `docs/report-viewer.md`; `src/report-viewer/main.ts` | "Viewer reads saved artifacts and selected JSON files." |
-| Phase 1 resume claim should include MCP tool mode. | unsupported | MCP exists in branch, but this phase review target is Report Viewer/run index. | Keep resume wording focused on viewer/run-index/report contracts. |
-| End-to-end stdio MCP runtime was smoke-tested in this audit before validation. | not inspectable | Source and unit tests exist; no stdio process smoke result was present in the reported validation list. | "MCP tool adapters are implemented and tested; stdio process smoke remains a validation gap unless run separately." |
+| Phase 1 resume claim should include MCP tool mode. | unsupported | MCP implementation, docs, config, and tests are intentionally removed from this PR. | Keep resume wording focused on viewer/run-index/report contracts. |
+| End-to-end stdio MCP runtime was smoke-tested in this audit before validation. | not inspectable | No MCP runtime is included in this Phase 1 PR. | Validate in a separate MCP-focused phase before making any MCP claim. |
 
 ## MCP Claim Boundary
 
-MCP mode is not merely a doc-only claim: this branch includes `src/mcp/server.ts`, `src/mcp/tools.ts`, `src/mcp/safety.ts`, `docs/mcp-server.md`, `examples/mcp-config.json`, and `tests/unit/mcp-tools.test.ts`.
-
-However, the safe Phase 1 Report Viewer claim should not include MCP mode. The tests prove SDK tool registration and tool executor behavior with in-memory transport. They do not, by themselves, prove an end-to-end external client launching the stdio process from `corepack pnpm mcp:server`.
+MCP tool mode is planned for a later phase and is not part of this Report Viewer milestone. This PR should not include MCP implementation files, MCP docs, MCP config examples, MCP-specific tests, MCP package dependencies, or README claims that present MCP as implemented.
 
 ## Safe Resume Wording
 
-Bug Hunter Replay：将本地前端验证 CLI 扩展为可审计的 Report Viewer 与 run index 工作流，支持读取已保存的 report.json / diff-report.json、展示 runs list、issue dashboard、action timeline、network summary、repro spec 和 diff 摘要；补充 schema / run index 校验、样例报告与测试，明确仅面向授权本地或自有目标，不声称在线扫描、安全扫描器、MCP 生产服务或云端团队仪表盘。
+Bug Hunter Replay：构建 local-first Playwright 验证工具链，保留 run / smoke / diff CLI，并新增 saved-run index 与本地 Report Viewer；支持样例报告中的 issue 分组、action timeline、artifact 路径、repro spec 与 diff 摘要展示，配套 schema 文档、viewer build 和单元测试。
 
 ## Audit Boundary
 

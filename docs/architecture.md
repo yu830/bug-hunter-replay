@@ -9,17 +9,16 @@ It is not a hosted service, SaaS dashboard, vulnerability scanner, exploitation 
 - `bug-hunter run <url>` / `bug-hunter scan <url>`: bounded same-origin exploration with safe action execution.
 - `bug-hunter smoke <url>`: explicit route navigation checks without discovered action execution.
 - `bug-hunter diff <baseline-report-json> <current-report-json>`: offline comparison of two saved JSON reports.
-- `corepack pnpm mcp:server`: local stdio MCP server for agent-triggered smoke, scan, diff, and report summary tools.
 
 The CLI is defined in `src/cli/index.ts`. The `run` command delegates to `src/cli/commands/run.ts`; `smoke` delegates to `src/commands/smoke.ts`; `diff` delegates to `src/commands/diff.ts`.
 
-The CLI and MCP layers are intentionally thin: they parse/validate inputs, enforce the appropriate safety boundary, call the run/smoke/diff/report modules, and return artifact locations. Report schema validation, run index maintenance, rendering, capture, and safety logic stay in lower-level modules so local UI and agent-tool surfaces can reuse them without changing command behavior.
+The CLI layer is intentionally thin: it parses and validates inputs, enforces the appropriate safety boundary, calls the run/smoke/diff/report modules, and returns artifact locations. Report schema validation, run index maintenance, rendering, capture, and safety logic stay in lower-level modules so local UI surfaces can reuse them without changing command behavior.
 
 ## Runtime Data Flow
 
 ```text
 URL or report input
-  -> CLI or local MCP input validation
+  -> CLI input validation
   -> run/scan bounded crawl or smoke route navigation
   -> Playwright browser context
   -> console/page/network capture
@@ -34,16 +33,12 @@ URL or report input
 
 `diff` starts from existing `report.json` files. It does not open a browser, make network requests, crawl pages, follow artifact links, execute repro specs, or update the run index.
 
-MCP `bughunter_diff` and `bughunter_get_report` are also offline: they read local report files inside the workspace and return structured summaries without launching Playwright.
-
 ## Module Map
 
 - CLI: `src/cli/index.ts`
 - Full run command: `src/cli/commands/run.ts`
 - Smoke command: `src/commands/smoke.ts`
 - Diff command: `src/commands/diff.ts`
-- MCP stdio entrypoint: `src/mcp/server.ts`
-- MCP tool adapters: `src/mcp/tools.ts`, `src/mcp/safety.ts`
 - Bounded crawl helpers: `src/crawler/bounded_bfs.ts`, `src/crawler/same_origin.ts`, `src/crawler/url_filter.ts`
 - Action discovery and execution: `src/core/action-discovery.ts`, `src/core/action-executor.ts`, `src/core/explorer.ts`
 - Safety filter: `src/actions/safe_action_filter.ts` and `src/core/safety.ts`
@@ -80,17 +75,6 @@ MCP `bughunter_diff` and `bughunter_get_report` are also offline: they read loca
 
 Slow-request matching ignores exact duration so the same endpoint remains persistent when timing changes from one run to the next.
 
-### MCP Tool Mode
-
-MCP mode exposes four local tools:
-
-- `bughunter_smoke`
-- `bughunter_scan`
-- `bughunter_diff`
-- `bughunter_get_report`
-
-The MCP server uses stdio and does not start an HTTP service. Browser-running tools reject public remote targets by default, require same-origin behavior, and reuse existing `runSmoke` / `runBugHunter` paths rather than accepting arbitrary selectors or action steps. Offline tools reuse `runDiff` and `readBugHunterReport`.
-
 ## Safety Boundaries
 
 - Same-origin exploration is enabled by default.
@@ -101,8 +85,6 @@ The MCP server uses stdio and does not start an HTTP service. Browser-running to
 - The tool does not bypass login, solve authentication, submit destructive forms, upload files, or perform cross-origin exploration by default.
 
 Diff mode inherits the safety boundary by being offline: it only compares files that already exist.
-
-MCP mode adds an agent-facing boundary: localhost and private-network targets are allowed by default, public remote targets require both `BUGHUNTER_ALLOW_REMOTE_OWNED=1` and `allowRemoteOwned: true`, and report paths must stay inside the current workspace.
 
 ## Artifact Lifecycle
 
@@ -124,7 +106,7 @@ reports/
 
 `traces/trace.zip` is optional and can contain sensitive page snapshots. The committed portfolio examples live under `examples/reports/` instead of `reports/` so they can be reviewed without running the CLI first.
 
-The local Report Viewer is a Vite-served static frontend. It defaults to the committed sample run index, falls back to committed sample artifacts, and can read user-selected local report JSON or diff JSON files through the browser file picker. It does not upload artifacts, call external services, or run browser validation. MCP mode is a separate local stdio server.
+The local Report Viewer is a Vite-served static frontend. It defaults to the committed sample run index, falls back to committed sample artifacts, and can read user-selected local report JSON or diff JSON files through the browser file picker. It does not upload artifacts, call external services, or run browser validation.
 
 Diff mode writes these files when `--output` is provided:
 
@@ -139,7 +121,7 @@ Diff mode writes these files when `--output` is provided:
 - Add issue types in `src/types/report.ts` and `src/core/analyzer.ts`, then update report and diff tests.
 - Add report schema changes through `src/report/schema.ts` and document compatibility in `docs/report-schema.md`.
 - Add local viewer display logic in `src/report-viewer/model.ts` first so transforms stay testable outside the DOM.
-- Add MCP tools in `src/mcp/tools.ts` while keeping browser execution routed through existing run/smoke APIs.
+- Add future agent-facing tools in a separate phase while keeping browser execution routed through existing run/smoke APIs.
 - Add safer action handling in `src/actions/safe_action_filter.ts` and `src/core/safety.ts`.
 - Add new report renderers beside existing renderer wrappers instead of embedding large formatting logic in the CLI.
 - Add more diff summary fields in `src/commands/diff.ts` while keeping the command file-input-only.

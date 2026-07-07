@@ -79,46 +79,6 @@ Operators are expected to stop if they do not own or have explicit authorization
 for the target. Diff mode reads existing local report files only and does not
 open a browser, crawl, execute actions, or make network requests.
 
-## MCP Tool Boundary
-
-MCP mode is a local stdio tool server for coding agents. It is not a hosted
-scanner and does not start an HTTP service.
-
-MCP-triggered browser tools reject unsafe targets before browser launch.
-
-Allowed by default:
-
-- `localhost`
-- `127.0.0.1`
-- `::1`
-- private IPv4 ranges: `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`
-
-Rejected by default:
-
-- public remote hosts such as `https://example.com`
-- unknown DNS names outside localhost/private-network
-- non-HTTP(S) URLs
-
-Owned remote targets require both an environment variable and an explicit tool
-input:
-
-```bash
-BUGHUNTER_ALLOW_REMOTE_OWNED=1
-```
-
-```json
-{
-  "allowRemoteOwned": true
-}
-```
-
-MCP scan mode does not permit agent-triggered `sameOriginOnly: false`. It keeps
-same-origin exploration enabled, keeps destructive-action filters active, does
-not submit unknown forms, and does not interact with password or file inputs.
-
-MCP report/diff file paths are constrained to the current workspace so the MCP
-server cannot be used as a broad local file reader.
-
 ## Repro And Smoke Boundaries
 
 - `repro.spec.ts` is generated from an authorized local run and should only be
@@ -149,5 +109,5 @@ as run and smoke reports.
 This document covers the current safety defaults. Evidence capture, report
 generation, repro specs, and smoke mode must not weaken these defaults. Diff
 mode is limited to offline report comparison. Automated baselining, CI gating,
-hosted portfolio pages, and deployment polish are outside this safety boundary
-unless explicitly scoped in a reviewed phase.
+hosted portfolio pages, agent-facing tools, and deployment polish are outside
+this safety boundary unless explicitly scoped in a reviewed phase.
