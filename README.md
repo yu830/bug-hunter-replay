@@ -118,6 +118,8 @@ The viewer does not run hosted scans, crawl public sites, deploy anything, or pu
 
 ## Quick Start
 
+For a practical local walkthrough, see [Usage Guide](docs/usage-guide.md). For learning and interview prep, also see [Value Proposition](docs/value-proposition.md), [Interview Notes](docs/interview-notes.md), [Usage Checklist](docs/usage-checklist.md), and [Usage Walkthrough](examples/usage-walkthrough.md).
+
 Install dependencies and build:
 
 ```bash
